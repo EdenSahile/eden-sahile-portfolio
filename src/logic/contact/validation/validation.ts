@@ -9,7 +9,7 @@ export type ContactFields = {
 /** Une entrée par champ en faute. Un objet vide vaut « formulaire valide ». */
 export type ContactErrors = Partial<Record<keyof ContactFields, string>>
 
-export const MESSAGE_MIN_LENGTH = 20
+export const MESSAGE_MIN_LENGTH = 10
 
 // Volontairement permissif : il écarte les fautes de frappe, pas les adresses exotiques.
 // Seul l'envoi réel prouve qu'une adresse existe.
