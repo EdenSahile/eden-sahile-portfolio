@@ -32,6 +32,7 @@ Ce sont elles, bien plus que la palette, qui évitent l'effet « site généré 
 - **Aucune carte.** Pas de bloc posé sur un fond légèrement plus clair pour délimiter une zone.
 - **Aucune ombre portée.** Jamais de `shadow-*`.
 - **Aucun arrondi sur les images.** La règle est déjà posée dans `globals.css`, ne pas la contredire localement. Les boutons en pastille (`rounded-full`) et le bouton de retour en haut (`rounded-[10px]`) sont les seuls arrondis du site.
+  - **L'exception du portrait de la page Parcours passe par un conteneur, pas par une classe sur l'image.** La règle `img { border-radius: 0 }` de `globals.css` écrase tout `rounded-*` posé sur une balise `img`, sans aucun message. Pour arrondir une image, envelopper le `<Image>` dans un `<div className="overflow-hidden rounded-full">`. Constaté sur `CareerIntro.tsx` : le portrait est resté carré jusqu'à ce qu'on regarde la page.
 - **Les séparations se font au filet d'un pixel**, en `border-rule`. Les filets de section de la page Parcours font 2 px et sont en accent : deux épaisseurs, deux niveaux de hiérarchie, pas plus.
 - **Le fond est uniforme.** Pas de dégradé, pas de halo, pas de texture.
 

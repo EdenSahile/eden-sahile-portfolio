@@ -53,7 +53,9 @@ Les poser dans Vercel pour **Production et Preview**. Vérifier ensuite qu'elles
 
 Ouvrir l'URL déployée et **envoyer un vrai message par le formulaire**, puis confirmer qu'il est arrivé dans la boîte. Ce n'est pas la même chose que « la page s'affiche » : une variable absente ou mal nommée donne un site parfaitement normal dont le formulaire échoue en silence. C'est l'échec le plus fréquent.
 
-Vérifier aussi, dans le code livré au navigateur, que l'adresse n'apparaît nulle part : `grep -r "edensahile" .next/static/` ne doit rien remonter.
+Vérifier aussi, dans le code livré au navigateur, qu'aucune adresse email n'apparaît : `grep -rhoE '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}' .next/static/ | sort -u` ne doit renvoyer que le placeholder `camille.dupont@exemple.fr` du champ email, et rien d'autre.
+
+**Ne pas chercher « edensahile »** : le slug du profil LinkedIn est affiché volontairement sur l'accueil et entre donc dans le bundle par `src/data/home.ts`. Ce contrôle-là crierait au loup à chaque passage. C'est une **adresse email** qu'on traque, pas un nom.
 
 ### 4. Le domaine, si besoin
 
