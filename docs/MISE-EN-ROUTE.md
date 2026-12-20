@@ -18,6 +18,7 @@ sections, bouton de retour en haut).
 | Images | `public/images/`, versionnées dans le dépôt |
 | Vidéos | YouTube non répertorié, lecteur chargé au clic (`VideoDemo.tsx` fourni) |
 | Formulaire | route API Next.js, adresse en variable d'environnement serveur |
+| Service d'envoi | **Brevo**, appelé par son API REST, sans SDK. Clé API distincte de celle de Maison Buna, pour pouvoir en révoquer une sans casser l'autre |
 | Thème | **mode sombre uniquement**. Un mode clair a été construit puis abandonné (voir §6) |
 | Design | fond `#121211`, texte `#F2F2EE`, accent citron `#CFF245`, filets `#2A2A27` |
 | Typographie | Instrument Serif (titres) + Instrument Sans (reste) |
@@ -140,8 +141,18 @@ aplat citron avec texte sombre.
 ```
 src/app/api/contact/route.ts      la route POST, côté serveur uniquement
 src/logic/contact/validation/     validation pure, testée
-.env.local                        CONTACT_EMAIL et la clé du service d'envoi
+.env.example                      le gabarit, commité, sans aucune valeur
+.env.local                        les vraies valeurs, jamais commité
 ```
+
+**Les 3 variables, aux noms exacts.** Aucune n'est préfixée `NEXT_PUBLIC_` : ce préfixe les
+ferait entrer dans le bundle envoyé au navigateur.
+
+| Variable | Ce qu'elle porte |
+|---|---|
+| `BREVO_API_KEY` | la clé API Brevo, onglet SMTP & API |
+| `CONTACT_EMAIL` | l'adresse qui reçoit les messages |
+| `CONTACT_SENDER_EMAIL` | l'expéditeur, qui doit être **vérifié dans Brevo**, sans quoi Brevo refuse l'envoi |
 
 **Trois règles non négociables**
 
@@ -154,7 +165,15 @@ src/logic/contact/validation/     validation pure, testée
 3. Prévoir une protection anti-robot. Un champ piège masqué suffit pour commencer ;
    un service comme Turnstile si le spam arrive.
 
-Service d'envoi : Resend s'intègre en quelques lignes sur Vercel. À décider au moment voulu.
+**Service d'envoi : Brevo**, déjà utilisé sur Maison Buna, donc avec un expéditeur vérifié.
+Appelé par un `POST` JSON sur `https://api.brevo.com/v3/smtp/email`, avec la clé dans
+l'en-tête `api-key`. **Pas de SDK** : l'appel tient en un `fetch`, et le projet a peu de
+dépendances.
+
+**Quand une variable manque**, la route ne plante pas : elle écrit dans le journal du serveur
+le nom des variables absentes, jamais leur valeur, et répond `503` avec « L'envoi est
+momentanément indisponible. Réessaie plus tard. ». Le serveur de développement continue de
+tourner. C'est l'état normal tant que la clé n'est pas posée sur Vercel.
 
 ---
 
