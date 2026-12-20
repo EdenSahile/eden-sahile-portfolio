@@ -36,6 +36,16 @@ images. Les séparations se font au filet d'un pixel. C'est cette contrainte qui
 Cette section est le contrat. Si une de ces lignes n'est pas vraie dans le site intégré,
 l'intégration n'est pas finie.
 
+**Sur la liste des projets et les valeurs du filtre, c'est cette section qui fait foi, plus
+la maquette.** Les 2 ont divergé volontairement : `maquettes/projets.html` montre 6 projets
+dont un « Starter kit Claude Code » retiré depuis parce qu'il n'est pas finalisé, et des
+puces de filtre issues d'un vocabulaire de tags abandonné. La maquette garde la main sur
+**l'apparence**, elle ne l'a plus sur **ce contenu-là**. Un écart entre les 2 sur ces 2 points
+précis n'est pas une dérive d'intégration, c'est la mise à jour attendue.
+
+**Les 7 projets du site** : FlowDiff, StoryPilot AI, Maison Buna, Agent service client,
+Automatisation QA, Kommit, Crazy Burger.
+
 ### Commun aux quatre pages
 
 - **En-tête** : pastille citron avec un « E », nom « Eden Sahilé », navigation
@@ -70,12 +80,19 @@ l'intégration n'est pas finie.
 ### Projets (liste)
 
 - **Recherche par nom**, champ contrôlé, insensible à la casse.
-- **Filtre par tag**, sélection unique, valeurs : Tous, Agent IA, RAG, Claude Code,
-  Automatisation, Mission client, Outil interne. Le tag actif est en aplat citron, les autres
-  en contour. **Hauteur minimale 44 px** sur chaque puce.
+- **Filtre par tag**, sélection unique, valeurs : Tous, puis les 7 tags de
+  `src/data/tags.ts` dans leur ordre de déclaration : Produit IA, Agent IA, RAG,
+  Automatisation, Full stack, B2B, Code manuel. Le tag actif est en aplat citron, les autres
+  en contour. **Hauteur minimale 44 px** sur chaque puce. Aucun tag n'est vide et aucun projet
+  n'est sans tag : une puce qui ne renvoie rien est un défaut.
 - La recherche et le tag **se combinent**.
 - **État vide** quand aucun projet ne correspond.
-- Chaque ligne porte deux liens : « Voir la démo » et « En savoir plus ».
+- **Aucune image sur cette page, pour aucun projet**, comme la maquette : chaque ligne garde
+  son cadre vide en `bg-surface` bordé de `border-rule`. Remplir 3 cadres sur 7 donnerait une
+  page qui a l'air cassée. Les images restent sur l'accueil et sur les fiches détail.
+- Chaque ligne porte **« En savoir plus », toujours**, précédé des liens propres au projet
+  (`links`), de 0 à 3. Un projet sans lien n'affiche que « En savoir plus » : il n'y a pas
+  2 emplacements fixes.
 
 ### Détail d'un projet
 
@@ -141,15 +158,15 @@ Service d'envoi : Resend s'intègre en quelques lignes sur Vercel. À décider a
 
 ---
 
-## 3. La configuration Claude Code : ce qui est fait, ce qui reste
+## 3. La configuration Claude Code : le relevé des décisions
 
-**Tout est déjà adapté.** Le dossier `docs/claude-a-remplacer/` contient les fichiers
-réécrits, avec l'arborescence de `.claude/`. Il suffit de copier son contenu par-dessus.
+**Tout est adapté, en place et vérifié.** Les fichiers réécrits ont été copiés dans
+`.claude/`, et le dossier `docs/claude-a-remplacer/` qui les portait n'existe plus.
 
-Cette section n'est donc plus une liste de travaux : c'est le relevé des décisions, pour
-qu'on sache pourquoi chaque fichier est dans l'état où il est.
+Cette section n'est pas une liste de travaux : c'est le relevé des décisions, pour qu'on
+sache pourquoi chaque fichier est dans l'état où il est.
 
-### Fourni réécrit, à copier
+### Réécrit pour ce projet
 
 | Fichier | Ce qui a changé |
 |---|---|
@@ -162,11 +179,13 @@ qu'on sache pourquoi chaque fichier est dans l'état où il est.
 | `rules/imports.md` | le câblage de l'alias passe de trois réglages Vite à un seul, `paths` dans `tsconfig.json` |
 | `rules/perimetre-frontend.md` | paragraphe backend retiré. **Ajout** : `.env.local` ne se recopie jamais ailleurs |
 | `rules/tests.md` | sections Backend et End-to-end retirées. **Ajout** : le périmètre réel, deux fonctions et sept tests |
-| `skills/write-ui/SKILL.md` | étape 1 remplacée : lit `maquettes/` au lieu d'appeler Figma. Toute la section MCP retirée. Étapes 2 à 5 conservées |
+| `skills/write-ui/SKILL.md` | étape 1 remplacée : lit `maquettes/` au lieu d'appeler Figma. Toute la section MCP retirée. Étapes 2 à 5 conservées. **Complété** : les rules `files.md`, `imports.md`, `code-naming.md`, `button.md` et `commentaires.md` y sont citées, et chaque compte de la maquette (4 pages, 15 expériences, 7 formations) est adossé à son fichier source pour servir de somme de contrôle |
 | `skills/setup-cd/SKILL.md` | **réécrit**, pas adapté : ses deux plus grosses sections étaient le piège des variables `VITE_` et l'auth cross-origin avec un backend Render. Vercel détecte Next.js tout seul, ce qui reste tient en cinq étapes |
 | `skills/open-pr/SKILL.md` | `dev` devient `main`, référence à Vite retirée, paragraphe e2e retiré |
 | `skills/merge-pr/SKILL.md` | **toute la moitié Notion retirée** : identifiant de base, extraction du token de branche, passage en `TO TEST`. Le garde-fou de merge est conservé, c'est ce qui valait la peine |
 | `skills/review-code/SKILL.md` | `dev` devient `main`, Notion et e2e retirés. **Ajout** : quatre zones à surveiller propres à ce projet, dont la fuite de l'adresse de contact côté client |
+| `skills/setup-ci/SKILL.md` | **le verdict précédent de ce document était faux.** Il annonçait « vérifié ligne à ligne, rien à y toucher », alors que 3 traces Kommit subsistaient : l'entrée « ticket Notion », l'exemple `CI kommit-backend`, et une question sur les niveaux de test proposant intégration et e2e. Corrigé : ce projet n'a que de l'unitaire Vitest sur `src/logic/`, écrit en dur. La règle Postgres / `DATABASE_URL` / migration est retirée, et les occurrences de branche sont passées à `main`. La question « vers quelle branche vont tes PR ? » disparaît aussi : la §0 et `open-pr` la fixent déjà, la poser créait un risque de divergence |
+| `agents/code-reviewer.md` | **absent des tableaux précédents, et jamais adapté.** Il comparait face à `dev`, une branche qui n'existait pas : `/review-code` aurait planté au premier usage. Corrigé : comparaison face à `main`, exemples de défauts refaits sur ce projet, résumé de `ui.md` inversé (il prescrivait shadcn, la rule l'interdit), les 12 rules citées au lieu de 6, et 8 points de vigilance propres à ce site remplaçant ceux qui visaient un backend et Better Auth |
 | `settings.json` | **c'est celui d'Eden, inchangé.** Il manquait au dossier copié : sans lui, aucun hook ne se déclenche |
 
 ### À garder tel quel, sans y toucher
@@ -176,7 +195,6 @@ qu'on sache pourquoi chaque fichier est dans l'état où il est.
 | `rules/commentaires.md` | ne dépend d'aucune stack |
 | `rules/pnpm.md` | idem |
 | `rules/tests-arrange-act-assert.md` | idem |
-| `skills/setup-ci/SKILL.md` | **vérifié ligne à ligne** : il lit les scripts réels du `package.json`, demande la branche cible au lieu de la coder en dur, et gère déjà les incompatibilités Node et TypeScript. Rien à y toucher |
 | `hooks/lint.sh` | **vérifié**. Fonctionne à une condition : accepter ESLint quand `create-next-app` le propose, sinon `pnpm lint` n'existe pas |
 | `hooks/fix-ci.sh` | surveille la CI et ouvre une session de correction. Indépendant de la stack |
 | `hooks/protect-tests.sh` | **ne pas le retirer** : il protège les tests pendant la session lancée par `fix-ci.sh`, qui l'active en posant `IS_FIX_CI_SESSION`. Les deux vont ensemble |
@@ -186,7 +204,7 @@ qu'on sache pourquoi chaque fichier est dans l'état où il est.
 | Fichier | Pourquoi |
 |---|---|
 | `rules/figma-design-to-code.md` | il n'y a pas de Figma ici. La source est le HTML de `maquettes/` |
-| `skills/write-tests`, `write-code` | ce projet a **sept tests et deux fonctions**. `write-tests` orchestre trois sous-agents dont deux n'auraient rien à faire. La discipline test-first est conservée, elle, dans les étapes 6 et 7 ci-dessous |
+| `skills/write-tests`, `write-code` | ce projet a **sept tests et deux fonctions**. `write-tests` orchestre trois sous-agents dont deux n'auraient rien à faire. La discipline test-first est conservée, elle, dans les étapes 5 et 6 ci-dessous |
 | `skills/run-ticket`, `start-ticket` | ils déroulent un workflow de ticket Notion. Il n'y a pas de tickets ici |
 | agents `test-planner`, `unit-test-writer`, `smoke-test-writer`, `e2e-test-writer` | même raison. **Le risque n'est pas la lenteur mais l'invention** : un planificateur de tests à qui on donne deux fonctions en trouvera dix à tester, et chacune sera à maintenir |
 | agents `mockup-code-fetcher`, `mockup-flow-describer` | ils n'existent que pour aller chercher du Figma |
@@ -230,6 +248,22 @@ deux sources ne se devine depuis l'autre.
 
 ## 5. L'ordre des commandes dans Claude Code
 
+**La logique passe avant l'interface, et la CI avant le plus gros changement.** Les étapes 5
+et 6 ne dépendent pas des maquettes : les faire d'abord permet à la CI d'exister au moment
+où `/write-ui` arrive, au lieu de la poser après coup sur du travail déjà livré.
+
+### Rythme des branches
+
+Le §0 impose de travailler sur branche, avec PR vers `main`. Cela ne veut pas dire une PR
+par étape, ce qui serait ingérable. Quatre branches suffisent :
+
+| Branche | Étapes |
+|---|---|
+| `chore/socle` | 1 à 4 : projet, configuration, thème, modèle de contenu |
+| `feat/logique` | 5 à 7 : filtre, formulaire, CI |
+| `feat/interface` | 8 à 10 : intégration, vidéo, finitions |
+| `chore/deploiement` | 11 à 12 : déploiement, revue, contrôle final |
+
 ### Étape 1 : Créer le projet
 
 ```
@@ -238,30 +272,41 @@ Pas de shadcn, pas de bibliothèque de composants.
 Initialise git et fais un premier commit.
 ```
 
+Répondre **oui** à ESLint (sinon pas de `pnpm lint`, et le hook `lint.sh` échoue), **oui** au
+dossier `src/` (toute l'architecture en dépend) et **oui** à l'alias `@/*`.
+
 Puis à la main : créer le dépôt sur GitHub et le pousser.
 
 ### Étape 2 : Poser la configuration
 
-Copier le contenu de `docs/claude-a-remplacer/` par-dessus `.claude/`. L'arborescence
-correspond déjà, rien à renommer. Cela remplace neuf rules, cinq skills, et **ajoute le
-`settings.json` qui manquait** : sans lui, aucun hook ne se déclenche.
+**Fait.** `.claude/` est en place : 12 rules, 6 skills, l'agent `code-reviewer`, les 3 hooks
+et le `settings.json` sans lequel aucun hook ne se déclenche. Le dossier
+`docs/claude-a-remplacer/` qui portait les fichiers réécrits n'existe plus, il n'y a donc
+plus rien à copier.
 
-Vérifier ensuite que les trois hooks sont exécutables :
-
-```
-chmod +x .claude/hooks/*.sh
-```
+Reste à vérifier une seule fois que les 3 hooks sont exécutables (`ls -l .claude/hooks/`
+doit montrer `x`).
 
 La section 3 dit ce qui a changé dans chaque fichier, et pourquoi.
 
-### Étape 3 : Le thème
+### Étape 3 : Le thème et les polices
 
-Poser le `globals.css` fourni dans `src/app/`, puis :
+**Fait.** `src/app/globals.css` porte le thème, en remplacement de celui que
+`create-next-app` avait généré, et les polices sont câblées. La commande qui a servi, pour
+mémoire :
 
 ```
-Lis src/app/globals.css. Configure next/font pour Instrument Serif et Instrument Sans,
-en les branchant sur les variables --font-display et --font-sans du thème.
+Configure next/font pour Instrument Serif et Instrument Sans.
+Instrument Serif doit charger normal ET italique : le titre de l'accueil utilise une
+italique, qui serait sinon synthétisée par le navigateur.
 Ne charge pas les polices par un lien Google Fonts.
+
+Attention au conflit de variables : next/font pose sa variable sur <html> via une classe,
+et Tailwind pose les tokens @theme sur :root, qui est le même élément. Même spécificité,
+donc l'ordre des feuilles de style tranche, et il n'est pas garanti. Passe par un nom
+intermédiaire (--font-instrument-serif) que --font-display consomme ensuite.
+
+Mets aussi lang="fr" et le titre réel de la page.
 ```
 
 **Règle de token** : une valeur qui revient trois fois ou plus est un token. Un cas unique
@@ -277,7 +322,43 @@ url de dépôt, image de couverture, médias.
 Crée les 6 fichiers avec le contenu que je te donnerai, un par un.
 ```
 
-### Étape 5 : Intégrer les pages
+### Étape 5 : La logique de filtre, avec ses tests
+
+```
+Écris d'abord les tests, dans src/logic/projects/filter/filter.test.ts, en Vitest,
+selon .claude/rules/tests-arrange-act-assert.md. Ils doivent couvrir :
+1. une recherche vide et le tag "Tous" renvoient tous les projets
+2. la recherche filtre sur le nom, sans tenir compte de la casse
+3. un tag ne renvoie que les projets qui le portent
+4. recherche et tag se combinent
+Puis écris filter.ts jusqu'à les faire passer au vert.
+```
+
+C'est ici que Vitest entre dans le projet, et donc que le script `pnpm test` apparaît.
+
+### Étape 6 : Le formulaire de contact
+
+```
+Lis la section 2 de docs/MISE-EN-ROUTE.md.
+Écris d'abord src/logic/contact/validation/validation.test.ts : champs obligatoires,
+format d'email, longueur minimale du message. Puis validation.ts.
+Crée ensuite la route src/app/api/contact/route.ts, qui valide à nouveau côté serveur
+et envoie le message à l'adresse lue dans la variable d'environnement CONTACT_EMAIL.
+L'adresse ne doit jamais atteindre le bundle client.
+Ajoute un champ piège masqué contre les robots.
+```
+
+### Étape 7 : La CI
+
+```
+/setup-ci
+```
+
+**Placée ici et pas plus tard** : les trois scripts existent enfin (`lint`, `build`, `test`),
+et tout ce qui suit, à commencer par l'intégration des maquettes, sera couvert au lieu de
+partir sans filet.
+
+### Étape 8 : Intégrer les pages
 
 Les maquettes sont déjà dans `maquettes/` : quatre pages en HTML autonome, avec leurs images
 et un `LISEZMOI.md`. Rien à exporter.
@@ -290,67 +371,54 @@ Le skill lit les maquettes et la section 1 de ce document, analyse, puis **prés
 de fichiers et s'arrête pour validation** avant d'écrire la moindre ligne. C'est cet arrêt
 qui compte : ne pas le sauter.
 
-### Étape 6 : La logique de filtre, avec ses tests
-
-```
-Écris d'abord les tests, dans src/logic/projects/filter/filter.test.ts, en Vitest,
-selon .claude/rules/tests-arrange-act-assert.md. Ils doivent couvrir :
-1. une recherche vide et le tag "Tous" renvoient tous les projets
-2. la recherche filtre sur le nom, sans tenir compte de la casse
-3. un tag ne renvoie que les projets qui le portent
-4. recherche et tag se combinent
-Puis écris filter.ts jusqu'à les faire passer au vert.
-```
-
-### Étape 7 : Le formulaire de contact
-
-```
-Lis la section 2 de docs/MISE-EN-ROUTE.md.
-Écris d'abord src/logic/contact/validation/validation.test.ts : champs obligatoires,
-format d'email, longueur minimale du message. Puis validation.ts.
-Crée ensuite la route src/app/api/contact/route.ts, qui valide à nouveau côté serveur
-et envoie le message à l'adresse lue dans la variable d'environnement CONTACT_EMAIL.
-L'adresse ne doit jamais atteindre le bundle client.
-Ajoute un champ piège masqué contre les robots.
-```
-
-### Étape 8 : Le lecteur vidéo
+### Étape 9 : Le lecteur vidéo
 
 Poser `VideoDemo.tsx` dans `src/components/ui/`, puis :
 
 ```
 Branche VideoDemo sur la page de détail d'un projet, pour les projets qui ont une vidéo.
-Remplace la balise img par le composant Image de Next.js et configure ce qu'il faut.
-Utilise l'icône Play de lucide-react à la place du SVG écrit à la main.
+Utilise next/image avec la prop fill : le parent est déjà en position relative.
 ```
 
-### Étape 9 : Les finitions que la maquette ne peut pas faire
+### Étape 10 : Les finitions que la maquette ne peut pas faire
 
 ```
 1. Sur la page Parcours, ajoute un IntersectionObserver qui passe en citron la puce de
    la section visible dans la barre collante.
-2. Remplace les SVG écrits à la main par leurs équivalents lucide-react, en particulier
-   la flèche du bouton de retour en haut (ArrowUpIcon).
+2. Vérifie qu'aucun SVG écrit à la main ne subsiste : tous doivent venir de lucide-react.
 3. Pour les ancres, utilise scroll-margin-top en CSS. La maquette utilise une ancre
    décalée par position relative, qui était un contournement du canvas et n'a pas lieu
    d'être ici.
 4. Ajoute scroll-behavior: smooth, sous garde prefers-reduced-motion.
 ```
 
-### Étape 10 : CI, déploiement, revue
+### Étape 11 : Déploiement, revue, PR
 
-```
-/setup-ci
-```
 ```
 /setup-cd
 ```
+
+**Brancher le verrou de publication sur la commande de build de Vercel**, et pas ailleurs :
+
+```
+Build Command :  pnpm check:publication && pnpm build
+```
+
+`scripts/checkPublication.mjs` refuse la publication tant qu'un marqueur `[À RÉDIGER]`
+subsiste dans `src/`, ou qu'une image référencée dans `src/data/projects/` est absente de
+`public/`. Il sort en 1, ce qui interrompt le build Vercel : **le site ne part pas en ligne.**
+
+Ce verrou ne va **ni dans `pnpm build`**, lancé en local à longueur de journée, **ni dans la
+CI des PR** : toutes les PR seraient rouges tant que les 7 fiches ne sont pas écrites, et
+`merge-pr` refuse une CI rouge. Ce n'est pas un contrôle de qualité du code, c'est un verrou
+de publication, et il n'a de sens qu'au moment de publier.
+
 ```
 /review-code
 ```
 Corriger les constats bloquants, puis `/open-pr`, et après CI verte `/merge-pr`.
 
-### Étape 11 : Le contrôle final
+### Étape 12 : Le contrôle final
 
 L'étape 5 de `write-ui` a déjà fait la comparaison visuelle, la passe responsive et la passe
 accessibilité. Ce contrôle-ci est la relecture de fin, sur le site assemblé et déployé :
@@ -363,6 +431,17 @@ Lance le site en local et vérifie, avec Playwright :
    recherche, filtres, accordéons, navigation de sections, envoi du formulaire
 3. la console, en corrigeant toutes les erreurs et tous les avertissements
 4. qu'aucune adresse email en clair n'apparaît dans le bundle client
+```
+
+**Les 2 vérifications de contenu ne se font plus à la main ici.** Elles vivaient dans cette
+étape, c'était une erreur d'ordre : l'étape 11 déploie, donc le site serait parti en ligne
+avec ses marqueurs et le contrôle serait arrivé après coup. Elles sont désormais dans
+`scripts/checkPublication.mjs`, branché sur la commande de build de Vercel à l'étape 11.
+
+Le lancer quand même une fois ici, pour lire son état :
+
+```
+pnpm check:publication
 ```
 
 ---
@@ -393,21 +472,28 @@ d'ancre doit suivre par media query.
 
 **Aucun arrondi sur les images.** La règle est déjà dans `globals.css`.
 
+**next/font et les tokens Tailwind se disputent la même variable.** next/font pose la sienne
+sur `<html>` via une classe, Tailwind pose les tokens `@theme` sur `:root`, qui est le même
+élément. Spécificité identique, donc c'est l'ordre des feuilles de style qui tranche, et il
+n'est pas garanti. Si `globals.css` gagne, `--font-display` vaut une chaîne littérale qui
+n'est chargée nulle part et le site retombe sur Georgia **sans le moindre message**. Toujours
+passer par un nom intermédiaire.
+
 ---
 
-## 7. Ce qui reste non vérifié
+## 7. Ce que je dois encore fournir
 
-Les skills `setup-ci`, `setup-cd`, `open-pr`, `merge-pr` et `review-code`, ainsi que les
-hooks `lint.sh`, `fix-ci.sh` et `protect-tests.sh`, ont été **lus intégralement** le
-20 décembre. Les verdicts de la section 3 reposent donc sur leur code, plus sur leur
-description.
+Les fichiers de `src/data/projects/` sont en place, mais 4 éléments ne peuvent venir que
+d'Eden. Ils sont listés ici pour qu'aucun ne se perde entre 2 sessions. Les textes manquants,
+eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
+`pnpm check:publication` les compte tout seul.
 
-**Une seule exception : l'agent `code-reviewer`.** Il n'a pas été ouvert. Comme les skills
-qui l'entourent, il compare probablement face à `dev` en dur, et peut mentionner les smokes
-ou Playwright. À vérifier en l'ouvrant, ou à faire corriger par Claude Code :
+| À fournir | Où ça se pose | Sans ça |
+|---|---|---|
+| L'**identifiant YouTube** de la démo de l'agent de service client, et son **image d'affiche** | `agentServiceClient.ts`, champ `detail.media` | la fiche n'a pas de bloc vidéo. `detail.media` reste un tableau **vide**, volontairement : un identifiant marqué `[À RÉDIGER]` afficherait une iframe en erreur au milieu de la fiche, et l'affiche n'existe pas non plus |
+| La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc `pnpm check:publication` interrompt le build Vercel |
+| La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
+| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets, elle, n'affiche d'image pour personne (§1), donc elle n'est pas concernée |
 
-```
-Lis .claude/agents/code-reviewer.md et signale tout ce qui suppose la branche dev,
-un backend, Vite, Notion, des tests e2e ou des smokes. Propose les corrections
-sans les appliquer.
-```
+Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
+les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destination.

@@ -34,8 +34,8 @@
      Générées en font-display et font-sans.
      À charger avec next/font, pas par un lien Google Fonts.                 */
 
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans:    "Instrument Sans", system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans:    var(--font-instrument-sans), system-ui, sans-serif;
 
   /* --- Tailles de texte ---------------------------------------------------
      Le préfixe est --text-*, jamais --font-size-*.
