@@ -1,3 +1,6 @@
+import { ArrowLeftIcon } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
 import ProductDecisions from '@/components/pages/ProjectDetail/ProductDecisions'
 import ProjectGallery from '@/components/pages/ProjectDetail/ProjectGallery'
 import ProjectMeta from '@/components/pages/ProjectDetail/ProjectMeta'
@@ -19,9 +22,16 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
 
   return (
     <main className="flex-1">
-      <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[56px] px-[40px] pt-[64px] pb-[56px]">
+      <div className="mx-auto max-w-[1200px] px-[40px] pt-[40px]">
+        <Link href="/projets" className="inline-flex items-center gap-[10px] text-meta text-subtle">
+          <ArrowLeftIcon className="size-4" aria-hidden="true" />
+          {PROJECTS_SCREEN.detail.backLabel}
+        </Link>
+      </div>
+
+      <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[56px] px-[40px] pt-[24px] pb-[56px]">
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[22px]">
-          <h1 className="font-display text-[66px] leading-[1.02] font-normal tracking-[-0.03em]">
+          <h1 className="text-[66px] leading-[1.02] font-normal tracking-[-0.04em]">
             {project.name}
           </h1>
           <p className="max-w-[46ch] text-lead leading-[1.65] text-prose">{detail.tagline}</p>
@@ -55,6 +65,19 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
           <ProjectMeta meta={detail.meta} />
         </aside>
       </section>
+
+      {project.cardImage ? (
+        <div className="mx-auto max-w-[1200px] px-[40px] pb-[72px]">
+          <Image
+            src={project.cardImage}
+            alt={`${project.name}, capture principale`}
+            width={1175}
+            height={661}
+            sizes="(min-width: 1200px) 1120px, 100vw"
+            className="aspect-16/9 w-full border border-rule object-cover object-left-top"
+          />
+        </div>
+      ) : null}
 
       <section className="mx-auto flex max-w-[1200px] flex-col gap-[56px] px-[40px] pb-[72px]">
         <div className="flex flex-col gap-[18px]">

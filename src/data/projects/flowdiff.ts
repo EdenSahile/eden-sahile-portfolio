@@ -44,13 +44,9 @@ const flowdiff: Project = {
       'Claude',
       'Vercel',
     ],
-    media: [
-      {
-        kind: 'image',
-        src: '/images/flowdiff-tableau-de-bord.png',
-        alt: 'Tableau de bord de FlowDiff',
-      },
-    ],
+    // L'image principale est affichée en bandeau depuis cardImage : la répéter
+    // ici la ferait apparaître 2 fois sur la même fiche.
+    media: [],
   },
 }
 

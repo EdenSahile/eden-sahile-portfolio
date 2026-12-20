@@ -34,7 +34,7 @@ export default function AccordionRow({
       >
         <span className="block w-[220px] flex-[0_0_220px]">{aside}</span>
         <span className="block min-w-0 flex-[999_1_380px]">{main}</span>
-        <span aria-hidden="true" className="block text-subtle">
+        <span aria-hidden="true" className="block shrink-0 text-accent">
           {isOpen ? <MinusIcon className="size-5" /> : <PlusIcon className="size-5" />}
         </span>
       </button>
