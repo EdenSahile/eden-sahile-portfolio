@@ -186,7 +186,7 @@ qu'on sache pourquoi chaque fichier est dans l'état où il est.
 | Fichier | Pourquoi |
 |---|---|
 | `rules/figma-design-to-code.md` | il n'y a pas de Figma ici. La source est le HTML de `maquettes/` |
-| `skills/write-tests`, `write-code` | ce projet a **sept tests et deux fonctions**. `write-tests` orchestre trois sous-agents dont deux n'auraient rien à faire. La discipline test-first est conservée, elle, dans les étapes 6 et 7 ci-dessous |
+| `skills/write-tests`, `write-code` | ce projet a **sept tests et deux fonctions**. `write-tests` orchestre trois sous-agents dont deux n'auraient rien à faire. La discipline test-first est conservée, elle, dans les étapes 5 et 6 ci-dessous |
 | `skills/run-ticket`, `start-ticket` | ils déroulent un workflow de ticket Notion. Il n'y a pas de tickets ici |
 | agents `test-planner`, `unit-test-writer`, `smoke-test-writer`, `e2e-test-writer` | même raison. **Le risque n'est pas la lenteur mais l'invention** : un planificateur de tests à qui on donne deux fonctions en trouvera dix à tester, et chacune sera à maintenir |
 | agents `mockup-code-fetcher`, `mockup-flow-describer` | ils n'existent que pour aller chercher du Figma |
@@ -230,6 +230,22 @@ deux sources ne se devine depuis l'autre.
 
 ## 5. L'ordre des commandes dans Claude Code
 
+**La logique passe avant l'interface, et la CI avant le plus gros changement.** Les étapes 5
+et 6 ne dépendent pas des maquettes : les faire d'abord permet à la CI d'exister au moment
+où `/write-ui` arrive, au lieu de la poser après coup sur du travail déjà livré.
+
+### Rythme des branches
+
+Le §0 impose de travailler sur branche, avec PR vers `main`. Cela ne veut pas dire une PR
+par étape, ce qui serait ingérable. Quatre branches suffisent :
+
+| Branche | Étapes |
+|---|---|
+| `chore/socle` | 1 à 4 : projet, configuration, thème, modèle de contenu |
+| `feat/logique` | 5 à 7 : filtre, formulaire, CI |
+| `feat/interface` | 8 à 10 : intégration, vidéo, finitions |
+| `chore/deploiement` | 11 à 12 : déploiement, revue, contrôle final |
+
 ### Étape 1 : Créer le projet
 
 ```
@@ -237,6 +253,9 @@ Crée un projet Next.js avec l'App Router, TypeScript et Tailwind, dans le dossi
 Pas de shadcn, pas de bibliothèque de composants.
 Initialise git et fais un premier commit.
 ```
+
+Répondre **oui** à ESLint (sinon pas de `pnpm lint`, et le hook `lint.sh` échoue), **oui** au
+dossier `src/` (toute l'architecture en dépend) et **oui** à l'alias `@/*`.
 
 Puis à la main : créer le dépôt sur GitHub et le pousser.
 
@@ -246,22 +265,27 @@ Copier le contenu de `docs/claude-a-remplacer/` par-dessus `.claude/`. L'arbores
 correspond déjà, rien à renommer. Cela remplace neuf rules, cinq skills, et **ajoute le
 `settings.json` qui manquait** : sans lui, aucun hook ne se déclenche.
 
-Vérifier ensuite que les trois hooks sont exécutables :
-
-```
-chmod +x .claude/hooks/*.sh
-```
+Vérifier que les trois hooks sont exécutables (`ls -l .claude/hooks/` doit montrer `x`).
 
 La section 3 dit ce qui a changé dans chaque fichier, et pourquoi.
 
-### Étape 3 : Le thème
+### Étape 3 : Le thème et les polices
 
-Poser le `globals.css` fourni dans `src/app/`, puis :
+Poser le `globals.css` fourni dans `src/app/`, en **remplacement** de celui que
+`create-next-app` a généré. Puis :
 
 ```
-Lis src/app/globals.css. Configure next/font pour Instrument Serif et Instrument Sans,
-en les branchant sur les variables --font-display et --font-sans du thème.
+Configure next/font pour Instrument Serif et Instrument Sans.
+Instrument Serif doit charger normal ET italique : le titre de l'accueil utilise une
+italique, qui serait sinon synthétisée par le navigateur.
 Ne charge pas les polices par un lien Google Fonts.
+
+Attention au conflit de variables : next/font pose sa variable sur <html> via une classe,
+et Tailwind pose les tokens @theme sur :root, qui est le même élément. Même spécificité,
+donc l'ordre des feuilles de style tranche, et il n'est pas garanti. Passe par un nom
+intermédiaire (--font-instrument-serif) que --font-display consomme ensuite.
+
+Mets aussi lang="fr" et le titre réel de la page.
 ```
 
 **Règle de token** : une valeur qui revient trois fois ou plus est un token. Un cas unique
@@ -277,7 +301,43 @@ url de dépôt, image de couverture, médias.
 Crée les 6 fichiers avec le contenu que je te donnerai, un par un.
 ```
 
-### Étape 5 : Intégrer les pages
+### Étape 5 : La logique de filtre, avec ses tests
+
+```
+Écris d'abord les tests, dans src/logic/projects/filter/filter.test.ts, en Vitest,
+selon .claude/rules/tests-arrange-act-assert.md. Ils doivent couvrir :
+1. une recherche vide et le tag "Tous" renvoient tous les projets
+2. la recherche filtre sur le nom, sans tenir compte de la casse
+3. un tag ne renvoie que les projets qui le portent
+4. recherche et tag se combinent
+Puis écris filter.ts jusqu'à les faire passer au vert.
+```
+
+C'est ici que Vitest entre dans le projet, et donc que le script `pnpm test` apparaît.
+
+### Étape 6 : Le formulaire de contact
+
+```
+Lis la section 2 de docs/MISE-EN-ROUTE.md.
+Écris d'abord src/logic/contact/validation/validation.test.ts : champs obligatoires,
+format d'email, longueur minimale du message. Puis validation.ts.
+Crée ensuite la route src/app/api/contact/route.ts, qui valide à nouveau côté serveur
+et envoie le message à l'adresse lue dans la variable d'environnement CONTACT_EMAIL.
+L'adresse ne doit jamais atteindre le bundle client.
+Ajoute un champ piège masqué contre les robots.
+```
+
+### Étape 7 : La CI
+
+```
+/setup-ci
+```
+
+**Placée ici et pas plus tard** : les trois scripts existent enfin (`lint`, `build`, `test`),
+et tout ce qui suit, à commencer par l'intégration des maquettes, sera couvert au lieu de
+partir sans filet.
+
+### Étape 8 : Intégrer les pages
 
 Les maquettes sont déjà dans `maquettes/` : quatre pages en HTML autonome, avec leurs images
 et un `LISEZMOI.md`. Rien à exporter.
@@ -290,58 +350,29 @@ Le skill lit les maquettes et la section 1 de ce document, analyse, puis **prés
 de fichiers et s'arrête pour validation** avant d'écrire la moindre ligne. C'est cet arrêt
 qui compte : ne pas le sauter.
 
-### Étape 6 : La logique de filtre, avec ses tests
-
-```
-Écris d'abord les tests, dans src/logic/projects/filter/filter.test.ts, en Vitest,
-selon .claude/rules/tests-arrange-act-assert.md. Ils doivent couvrir :
-1. une recherche vide et le tag "Tous" renvoient tous les projets
-2. la recherche filtre sur le nom, sans tenir compte de la casse
-3. un tag ne renvoie que les projets qui le portent
-4. recherche et tag se combinent
-Puis écris filter.ts jusqu'à les faire passer au vert.
-```
-
-### Étape 7 : Le formulaire de contact
-
-```
-Lis la section 2 de docs/MISE-EN-ROUTE.md.
-Écris d'abord src/logic/contact/validation/validation.test.ts : champs obligatoires,
-format d'email, longueur minimale du message. Puis validation.ts.
-Crée ensuite la route src/app/api/contact/route.ts, qui valide à nouveau côté serveur
-et envoie le message à l'adresse lue dans la variable d'environnement CONTACT_EMAIL.
-L'adresse ne doit jamais atteindre le bundle client.
-Ajoute un champ piège masqué contre les robots.
-```
-
-### Étape 8 : Le lecteur vidéo
+### Étape 9 : Le lecteur vidéo
 
 Poser `VideoDemo.tsx` dans `src/components/ui/`, puis :
 
 ```
 Branche VideoDemo sur la page de détail d'un projet, pour les projets qui ont une vidéo.
-Remplace la balise img par le composant Image de Next.js et configure ce qu'il faut.
-Utilise l'icône Play de lucide-react à la place du SVG écrit à la main.
+Utilise next/image avec la prop fill : le parent est déjà en position relative.
 ```
 
-### Étape 9 : Les finitions que la maquette ne peut pas faire
+### Étape 10 : Les finitions que la maquette ne peut pas faire
 
 ```
 1. Sur la page Parcours, ajoute un IntersectionObserver qui passe en citron la puce de
    la section visible dans la barre collante.
-2. Remplace les SVG écrits à la main par leurs équivalents lucide-react, en particulier
-   la flèche du bouton de retour en haut (ArrowUpIcon).
+2. Vérifie qu'aucun SVG écrit à la main ne subsiste : tous doivent venir de lucide-react.
 3. Pour les ancres, utilise scroll-margin-top en CSS. La maquette utilise une ancre
    décalée par position relative, qui était un contournement du canvas et n'a pas lieu
    d'être ici.
 4. Ajoute scroll-behavior: smooth, sous garde prefers-reduced-motion.
 ```
 
-### Étape 10 : CI, déploiement, revue
+### Étape 11 : Déploiement, revue, PR
 
-```
-/setup-ci
-```
 ```
 /setup-cd
 ```
@@ -350,7 +381,7 @@ Utilise l'icône Play de lucide-react à la place du SVG écrit à la main.
 ```
 Corriger les constats bloquants, puis `/open-pr`, et après CI verte `/merge-pr`.
 
-### Étape 11 : Le contrôle final
+### Étape 12 : Le contrôle final
 
 L'étape 5 de `write-ui` a déjà fait la comparaison visuelle, la passe responsive et la passe
 accessibilité. Ce contrôle-ci est la relecture de fin, sur le site assemblé et déployé :
@@ -392,6 +423,13 @@ d'ancre doit suivre par media query.
 **Les cibles tactiles sont à 44 px minimum**, y compris les puces de filtre.
 
 **Aucun arrondi sur les images.** La règle est déjà dans `globals.css`.
+
+**next/font et les tokens Tailwind se disputent la même variable.** next/font pose la sienne
+sur `<html>` via une classe, Tailwind pose les tokens `@theme` sur `:root`, qui est le même
+élément. Spécificité identique, donc c'est l'ordre des feuilles de style qui tranche, et il
+n'est pas garanti. Si `globals.css` gagne, `--font-display` vaut une chaîne littérale qui
+n'est chargée nulle part et le site retombe sur Georgia **sans le moindre message**. Toujours
+passer par un nom intermédiaire.
 
 ---
 
