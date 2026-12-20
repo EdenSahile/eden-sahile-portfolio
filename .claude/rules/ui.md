@@ -38,7 +38,9 @@ Ce sont elles, bien plus que la palette, qui évitent l'effet « site généré 
 
 ## Interaction et accessibilité
 
-- **44 px de hauteur minimale** pour tout élément cliquable, y compris les puces de filtre et les petits boutons d'icône.
+- **2 seuils de taille de cible, selon l'élément.** Les 2 viennent de WCAG, et **aucun n'exempte les liens texte** : l'exception « inline » du critère 2.5.8 ne vise que les cibles situées **dans une phrase**, dont la taille est contrainte par l'interligne du texte qui les entoure. Un lien de navigation ou de pied de page est une cible autonome, il n'est pas couvert.
+  - **44 px** pour les boutons, les puces de filtre et les boutons d'icône seule. C'est le critère **2.5.5, niveau AAA** : on le vise là où l'élément a déjà du rembourrage et où ça ne coûte rien.
+  - **24 px minimum** pour tout autre élément cliquable, **liens texte compris**. C'est le critère **2.5.8, niveau AA**, le plancher applicable à un site public.
 - **Un bouton d'icône seule porte un `aria-label`** décrivant l'action, pas l'icône : « Remonter en haut de la page », pas « flèche ».
 - **Le focus reste visible.** Ne jamais poser `outline: none` sans anneau de remplacement.
 - **Toute transition passe sous `prefers-reduced-motion`.** Un visiteur qui a désactivé les animations ne doit en voir aucune.

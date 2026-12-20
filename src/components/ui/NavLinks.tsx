@@ -14,7 +14,11 @@ export default function NavLinks() {
         const isActive = href === '/#contact' ? false : pathname.startsWith(href)
 
         return (
-          <Link key={href} href={href} className={isActive ? 'text-accent' : 'text-muted'}>
+          <Link
+            key={href}
+            href={href}
+            className={`inline-flex min-h-6 items-center ${isActive ? 'text-accent' : 'text-muted'}`}
+          >
             {label}
           </Link>
         )
