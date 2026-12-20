@@ -397,6 +397,22 @@ Utilise next/image avec la prop fill : le parent est déjà en position relative
 ```
 /setup-cd
 ```
+
+**Brancher le verrou de publication sur la commande de build de Vercel**, et pas ailleurs :
+
+```
+Build Command :  pnpm check:publication && pnpm build
+```
+
+`scripts/checkPublication.mjs` refuse la publication tant qu'un marqueur `[À RÉDIGER]`
+subsiste dans `src/`, ou qu'une image référencée dans `src/data/projects/` est absente de
+`public/`. Il sort en 1, ce qui interrompt le build Vercel : **le site ne part pas en ligne.**
+
+Ce verrou ne va **ni dans `pnpm build`**, lancé en local à longueur de journée, **ni dans la
+CI des PR** : toutes les PR seraient rouges tant que les 7 fiches ne sont pas écrites, et
+`merge-pr` refuse une CI rouge. Ce n'est pas un contrôle de qualité du code, c'est un verrou
+de publication, et il n'a de sens qu'au moment de publier.
+
 ```
 /review-code
 ```
@@ -417,16 +433,15 @@ Lance le site en local et vérifie, avec Playwright :
 4. qu'aucune adresse email en clair n'apparaît dans le bundle client
 ```
 
-**Deux vérifications bloquantes avant tout déploiement**, à passer en plus de ce qui précède :
+**Les 2 vérifications de contenu ne se font plus à la main ici.** Elles vivaient dans cette
+étape, c'était une erreur d'ordre : l'étape 11 déploie, donc le site serait parti en ligne
+avec ses marqueurs et le contrôle serait arrivé après coup. Elles sont désormais dans
+`scripts/checkPublication.mjs`, branché sur la commande de build de Vercel à l'étape 11.
+
+Le lancer quand même une fois ici, pour lire son état :
 
 ```
-1. grep -rn "À RÉDIGER" src/   doit ne rien renvoyer.
-   Tant qu'un marqueur subsiste, du texte de remplissage partirait en ligne.
-
-2. chaque fichier image référencé dans src/data/projects/ doit exister sur le disque.
-   Relever les chemins des champs cardImage et media[].src, et vérifier que
-   public/<chemin> existe pour chacun. Un chemin cassé passe au travers du grep
-   ci-dessus et ne se voit qu'une fois le site en ligne.
+pnpm check:publication
 ```
 
 ---
@@ -470,13 +485,13 @@ passer par un nom intermédiaire.
 
 Les fichiers de `src/data/projects/` sont en place, mais 4 éléments ne peuvent venir que
 d'Eden. Ils sont listés ici pour qu'aucun ne se perde entre 2 sessions. Les textes manquants,
-eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]` et le contrôle de
-l'étape 12 les compte tout seul.
+eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
+`pnpm check:publication` les compte tout seul.
 
 | À fournir | Où ça se pose | Sans ça |
 |---|---|---|
 | L'**identifiant YouTube** de la démo de l'agent de service client, et son **image d'affiche** | `agentServiceClient.ts`, champ `detail.media` | la fiche n'a pas de bloc vidéo. `detail.media` reste un tableau **vide**, volontairement : un identifiant marqué `[À RÉDIGER]` afficherait une iframe en erreur au milieu de la fiche, et l'affiche n'existe pas non plus |
-| La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc le contrôle de l'étape 12 bloque le déploiement |
+| La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc `pnpm check:publication` interrompt le build Vercel |
 | La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
 | Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets, elle, n'affiche d'image pour personne (§1), donc elle n'est pas concernée |
 
