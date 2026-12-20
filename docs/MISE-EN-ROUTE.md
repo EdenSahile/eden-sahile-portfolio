@@ -465,6 +465,13 @@ CI des PR** : toutes les PR seraient rouges tant que les 7 fiches ne sont pas é
 `merge-pr` refuse une CI rouge. Ce n'est pas un contrôle de qualité du code, c'est un verrou
 de publication, et il n'a de sens qu'au moment de publier.
 
+**Remettre dans `merge-pr` la vérification du déploiement**, une fois qu'il existe vraiment.
+Le skill portait une étape « le merge sur `main` déclenche un déploiement Vercel, donner
+l'URL de production et vérifier que le site répond ». Elle a été **retirée** parce qu'avant
+cette étape-ci, elle annonçait un déploiement qui n'avait pas lieu. Elle reprend tout son
+sens une fois `/setup-cd` passé : la remettre alors, conditionnée à l'existence du
+déploiement, et non comme une affirmation systématique.
+
 ```
 /review-code
 ```
@@ -549,3 +556,27 @@ eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 
 Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
 les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destination.
+
+---
+
+## 8. Ce qui reste à ajuster dans la configuration
+
+Distinct de la §7 : celle-ci se vide à mesure qu'Eden fournit des fichiers, celle-là porte des
+corrections à faire dans `.claude/`. Aucune n'est urgente, aucune ne doit se perdre.
+
+### La grille de gravité de `code-reviewer.md` sous-estime l'accessibilité
+
+Constaté sur la revue de `chore/socle` : l'agent a classé **« `VideoDemo` perd le focus
+clavier au passage à l'iframe » en 💡**, au même niveau qu'un triangle de lecture trop petit
+d'un pixel. Or `ui.md` exige que **le focus reste visible**, et un visiteur au clavier qui
+lance la vidéo se retrouvait renvoyé en haut du document sans savoir où il était. Le défaut a
+dû être reclassé à la main en ⚠️ pour être corrigé.
+
+La cause est dans la grille elle-même : ses 3 niveaux se lisent « ce que coûte le fait de ne
+pas corriger », et ce coût est évalué en gêne de lecture du code, pas en gêne d'usage du
+site. Une régression d'accessibilité tombe donc mécaniquement en bas du classement.
+
+**À ajuster** : écrire dans la section « Gravité » qu'un manquement d'accessibilité
+(focus perdu ou invisible, nom accessible absent, cible sous 44 px, transition hors
+`prefers-reduced-motion`) **n'est jamais 💡**. Il vaut au minimum ⚠️, et ⛔ quand il rend une
+fonction inutilisable au clavier ou au lecteur d'écran.
