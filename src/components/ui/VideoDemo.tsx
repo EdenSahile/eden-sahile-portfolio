@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { PlayIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type VideoDemoProps = {
   /** La partie qui suit « v= » dans l'URL YouTube. */
@@ -21,11 +21,18 @@ export default function VideoDemo({
   label = "Lire la démo",
 }: VideoDemoProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // Le bouton cliqué disparaît avec son focus : sans ça le clavier repart du haut du document.
+  useEffect(() => {
+    if (isPlaying) iframeRef.current?.focus();
+  }, [isPlaying]);
 
   if (isPlaying) {
     return (
       <div className="aspect-video w-full bg-surface">
         <iframe
+          ref={iframeRef}
           src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"

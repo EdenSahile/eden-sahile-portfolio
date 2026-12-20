@@ -5,6 +5,8 @@ const flowdiff: Project = {
   name: 'FlowDiff',
   cardTagline:
     'Plateforme B2B de commande de livres pour libraires. Remises croisées, TVA du livre, règles de commandabilité, messages EDI EDIFACT.',
+  featuredTagline:
+    'Plateforme B2B de commande de livres pour libraires. Remises croisées, TVA du livre, règles de commandabilité, messages EDI EDIFACT. Assistant RAG en cours d’intégration.',
   tags: ['B2B', 'Full stack'],
   buildApproach:
     '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',

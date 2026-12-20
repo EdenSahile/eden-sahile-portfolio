@@ -279,18 +279,21 @@ Puis à la main : créer le dépôt sur GitHub et le pousser.
 
 ### Étape 2 : Poser la configuration
 
-Copier le contenu de `docs/claude-a-remplacer/` par-dessus `.claude/`. L'arborescence
-correspond déjà, rien à renommer. Cela remplace neuf rules, cinq skills, et **ajoute le
-`settings.json` qui manquait** : sans lui, aucun hook ne se déclenche.
+**Fait.** `.claude/` est en place : 12 rules, 6 skills, l'agent `code-reviewer`, les 3 hooks
+et le `settings.json` sans lequel aucun hook ne se déclenche. Le dossier
+`docs/claude-a-remplacer/` qui portait les fichiers réécrits n'existe plus, il n'y a donc
+plus rien à copier.
 
-Vérifier que les trois hooks sont exécutables (`ls -l .claude/hooks/` doit montrer `x`).
+Reste à vérifier une seule fois que les 3 hooks sont exécutables (`ls -l .claude/hooks/`
+doit montrer `x`).
 
 La section 3 dit ce qui a changé dans chaque fichier, et pourquoi.
 
 ### Étape 3 : Le thème et les polices
 
-Poser le `globals.css` fourni dans `src/app/`, en **remplacement** de celui que
-`create-next-app` a généré. Puis :
+**Fait.** `src/app/globals.css` porte le thème, en remplacement de celui que
+`create-next-app` avait généré, et les polices sont câblées. La commande qui a servi, pour
+mémoire :
 
 ```
 Configure next/font pour Instrument Serif et Instrument Sans.
@@ -460,3 +463,22 @@ sur `<html>` via une classe, Tailwind pose les tokens `@theme` sur `:root`, qui 
 n'est pas garanti. Si `globals.css` gagne, `--font-display` vaut une chaîne littérale qui
 n'est chargée nulle part et le site retombe sur Georgia **sans le moindre message**. Toujours
 passer par un nom intermédiaire.
+
+---
+
+## 7. Ce que je dois encore fournir
+
+Les fichiers de `src/data/projects/` sont en place, mais 4 éléments ne peuvent venir que
+d'Eden. Ils sont listés ici pour qu'aucun ne se perde entre 2 sessions. Les textes manquants,
+eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]` et le contrôle de
+l'étape 12 les compte tout seul.
+
+| À fournir | Où ça se pose | Sans ça |
+|---|---|---|
+| L'**identifiant YouTube** de la démo de l'agent de service client, et son **image d'affiche** | `agentServiceClient.ts`, champ `detail.media` | la fiche n'a pas de bloc vidéo. `detail.media` reste un tableau **vide**, volontairement : un identifiant marqué `[À RÉDIGER]` afficherait une iframe en erreur au milieu de la fiche, et l'affiche n'existe pas non plus |
+| La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc le contrôle de l'étape 12 bloque le déploiement |
+| La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
+| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets, elle, n'affiche d'image pour personne (§1), donc elle n'est pas concernée |
+
+Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
+les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destination.

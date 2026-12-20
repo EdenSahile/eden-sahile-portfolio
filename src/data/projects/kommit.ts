@@ -33,10 +33,9 @@ const kommit: Project = {
     ],
     outcome:
       '[À RÉDIGER] Texte de remplissage pour la section Le résultat. Il occupe le volume du texte définitif, environ trois phrases. Texte de remplissage, à remplacer avant toute mise en ligne.',
-    stack: [
-      '[À RÉDIGER]',
+    stack: ['[À RÉDIGER]'],
+    stackNote:
       'Le backend est déployé sur Render et renvoie du JSON brut : il n’a pas d’interface à montrer, donc aucun lien de démo ne pointe dessus.',
-    ],
     media: [],
   },
 }

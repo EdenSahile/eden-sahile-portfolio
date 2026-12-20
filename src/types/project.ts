@@ -30,6 +30,8 @@ export type ProjectDetail = {
   decisions: readonly string[]
   outcome: string
   stack: readonly string[]
+  /** Note libre sous l'encart Stack, pour ce qu'un nom de techno ne dit pas. */
+  stackNote?: string
   media: readonly ProjectMedia[]
 }
 
@@ -37,6 +39,8 @@ export type Project = {
   slug: string
   name: string
   cardTagline: string
+  /** L'accroche du bloc « Travaux récents » de l'accueil, quand elle diffère de cardTagline. */
+  featuredTagline?: string
   tags: readonly ProjectTag[]
   buildApproach: string
   /** De 0 à 3 liens. Un projet sans lien a un tableau vide. */
