@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Liste des projets, recherche et tags</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#121211;font-family:'Instrument Sans',system-ui,sans-serif}
+a{color:#F2F2EE;text-decoration:none}
+a:hover{color:#CFF245}
+input{font-family:inherit}
+input::placeholder{color:#85857C}
+.row{transition:background .18s ease}
+.row:hover{background:#191917}
+@media (prefers-reduced-motion: reduce){.row{transition:none}}
+</style>
+</head>
+<body>
+
+<span id="haut" style="display:block;height:0"></span>
+
+<div style="background:#121211;color:#F2F2EE;min-height:100%">
+
+  <header style="border-bottom:1px solid #2A2A27">
+    <div style="max-width:1200px;margin:0 auto;padding:22px 40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+      <a href="index.html" style="display:flex;align-items:center;gap:11px">
+        <span aria-hidden="true" style="width:30px;height:30px;background:#CFF245;color:#121211;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;border-radius:7px">E</span>
+        <span style="font-size:18px;font-weight:500;letter-spacing:-0.01em">Eden Sahilé</span>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;font-size:15px">
+        <a href="projets.html" style="color:#CFF245">Projets</a>
+        <a href="parcours.html" style="color:#B5B5AC">Parcours</a>
+        <a href="index.html#contact" style="color:#B5B5AC">Contact</a>
+      </nav>
+      <a href="index.html#contact" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:#CFF245;color:#121211;border-radius:999px;font-weight:600;font-size:15px">Me contacter</a>
+    </div>
+  </header>
+
+  <section style="max-width:1200px;margin:0 auto;padding:72px 40px 40px;display:flex;flex-direction:column;gap:30px">
+    <h1 style="margin:0;font-size:62px;line-height:1.02;letter-spacing:-0.04em;font-weight:400">Tous les projets</h1>
+
+    <div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-end">
+      <div style="flex:999 1 340px;min-width:0;display:flex;flex-direction:column;gap:10px">
+        <label for="q" style="font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#85857C;font-weight:500">Rechercher</label>
+        <input id="q" type="text" value="" placeholder="Nom du projet" style="width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #2A2A27;color:#F2F2EE;font-size:24px;padding:0 0 12px;outline:none">
+      </div>
+      <p style="flex:0 0 auto;margin:0 0 14px;font-size:15px;color:#85857C">6 sur 6</p>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      
+        <button type="button" style="font-family:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;background:#CFF245;color:#121211;border:1px solid #CFF245;">Tous</button>
+      
+
+        <button type="button" style="font-family:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;background:transparent;color:#B5B5AC;border:1px solid #2A2A27;">Agent IA</button>
+      
+
+        <button type="button" style="font-family:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;background:transparent;color:#B5B5AC;border:1px solid #2A2A27;">RAG</button>
+      
+
+        <button type="button" style="font-family:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;background:transparent;color:#B5B5AC;border:1px solid #2A2A27;">Claude Code</button>
+      
+
+        <button type="button" style="font-family:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;background:transparent;color:#B5B5AC;border:1px solid #2A2A27;">Automatisation</button>
+      
+
+        <button type="button" style="font-family:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;background:transparent;color:#B5B5AC;border:1px solid #2A2A27;">Mission client</button>
+      
+
+        <button type="button" style="font-family:inherit;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;background:transparent;color:#B5B5AC;border:1px solid #2A2A27;">Outil interne</button>
+      
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:0 40px 80px">
+    
+      <div class="row" style="border-top:1px solid #2A2A27;padding:26px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start">
+        <div style="flex:0 0 200px;width:200px;aspect-ratio:16/10;background:#1D1D1A;border:1px solid #2A2A27;display:flex;align-items:center;justify-content:center;color:#85857C;font-size:12px;text-align:center;padding:6px;box-sizing:border-box">Capture FlowDiff</div>
+
+        <div style="flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
+            <span style="font-size:13px;color:#85857C">01</span>
+            <h2 style="margin:0;font-size:27px;font-weight:500;letter-spacing:-0.025em">FlowDiff</h2>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#85857C">Plateforme B2B de commande de livres pour libraires. Remises croisées, TVA du livre, règles de commandabilité, messages EDI EDIFACT.</p>
+          <p style="margin:0;font-size:13px;color:#85857C;letter-spacing:0.02em">RAG   /   Claude Code</p>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:6px">
+            <a href="https://flowdiff-demo-app.vercel.app/login" style="font-size:15px;font-weight:500;color:#CFF245;border-bottom:1px solid #CFF245;padding-bottom:2px">Voir la démo</a>
+            <a href="projet-detail.html" style="font-size:15px;font-weight:500;border-bottom:1px solid #3A3A35;padding-bottom:2px">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="row" style="border-top:1px solid #2A2A27;padding:26px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start">
+        <div style="flex:0 0 200px;width:200px;aspect-ratio:16/10;background:#1D1D1A;border:1px solid #2A2A27;display:flex;align-items:center;justify-content:center;color:#85857C;font-size:12px;text-align:center;padding:6px;box-sizing:border-box">Capture StoryPilot AI</div>
+
+        <div style="flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
+            <span style="font-size:13px;color:#85857C">02</span>
+            <h2 style="margin:0;font-size:27px;font-weight:500;letter-spacing:-0.025em">StoryPilot AI</h2>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#85857C">Générateur de user stories en Gherkin, sortie en streaming. Adopté par deux collègues pour leur travail quotidien.</p>
+          <p style="margin:0;font-size:13px;color:#85857C;letter-spacing:0.02em">RAG   /   Claude Code   /   Outil interne</p>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:6px">
+            <a href="https://storypilot-ai.vercel.app" style="font-size:15px;font-weight:500;color:#CFF245;border-bottom:1px solid #CFF245;padding-bottom:2px">Voir la démo</a>
+            <a href="projet-detail.html" style="font-size:15px;font-weight:500;border-bottom:1px solid #3A3A35;padding-bottom:2px">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="row" style="border-top:1px solid #2A2A27;padding:26px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start">
+        <div style="flex:0 0 200px;width:200px;aspect-ratio:16/10;background:#1D1D1A;border:1px solid #2A2A27;display:flex;align-items:center;justify-content:center;color:#85857C;font-size:12px;text-align:center;padding:6px;box-sizing:border-box">Capture Maison Buna</div>
+
+        <div style="flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
+            <span style="font-size:13px;color:#85857C">03</span>
+            <h2 style="margin:0;font-size:27px;font-weight:500;letter-spacing:-0.025em">Maison Buna</h2>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#85857C">Générateur de devis pour un torréfacteur de café de spécialité. Mission freelance livrée de bout en bout.</p>
+          <p style="margin:0;font-size:13px;color:#85857C;letter-spacing:0.02em">Claude Code   /   Mission client</p>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:6px">
+            <a href="https://maison-buna-demo.onrender.com" style="font-size:15px;font-weight:500;color:#CFF245;border-bottom:1px solid #CFF245;padding-bottom:2px">Voir la démo</a>
+            <a href="projet-detail.html" style="font-size:15px;font-weight:500;border-bottom:1px solid #3A3A35;padding-bottom:2px">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="row" style="border-top:1px solid #2A2A27;padding:26px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start">
+        <div style="flex:0 0 200px;width:200px;aspect-ratio:16/10;background:#1D1D1A;border:1px solid #2A2A27;display:flex;align-items:center;justify-content:center;color:#85857C;font-size:12px;text-align:center;padding:6px;box-sizing:border-box">Démo vidéo</div>
+
+        <div style="flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
+            <span style="font-size:13px;color:#85857C">04</span>
+            <h2 style="margin:0;font-size:27px;font-weight:500;letter-spacing:-0.025em">Agent service client</h2>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#85857C">Agent autonome orchestré dans n8n et piloté par Claude, outillé sur Drive, Sheets, Agenda, Gmail et Slack.</p>
+          <p style="margin:0;font-size:13px;color:#85857C;letter-spacing:0.02em">Agent IA   /   RAG   /   Automatisation</p>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:6px">
+            <a href="#" style="font-size:15px;font-weight:500;color:#CFF245;border-bottom:1px solid #CFF245;padding-bottom:2px">Voir la vidéo</a>
+            <a href="projet-detail.html" style="font-size:15px;font-weight:500;border-bottom:1px solid #3A3A35;padding-bottom:2px">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="row" style="border-top:1px solid #2A2A27;padding:26px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start">
+        <div style="flex:0 0 200px;width:200px;aspect-ratio:16/10;background:#1D1D1A;border:1px solid #2A2A27;display:flex;align-items:center;justify-content:center;color:#85857C;font-size:12px;text-align:center;padding:6px;box-sizing:border-box">Schéma du workflow</div>
+
+        <div style="flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
+            <span style="font-size:13px;color:#85857C">05</span>
+            <h2 style="margin:0;font-size:27px;font-weight:500;letter-spacing:-0.025em">Automatisation QA</h2>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#85857C">Chaque test en échec crée automatiquement sa carte Trello, avec lien réécrit dans le Sheet qui sert d'anti-doublon.</p>
+          <p style="margin:0;font-size:13px;color:#85857C;letter-spacing:0.02em">Automatisation</p>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:6px">
+            <a href="#" style="font-size:15px;font-weight:500;color:#CFF245;border-bottom:1px solid #CFF245;padding-bottom:2px">Voir le schéma</a>
+            <a href="projet-detail.html" style="font-size:15px;font-weight:500;border-bottom:1px solid #3A3A35;padding-bottom:2px">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="row" style="border-top:1px solid #2A2A27;padding:26px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start">
+        <div style="flex:0 0 200px;width:200px;aspect-ratio:16/10;background:#1D1D1A;border:1px solid #2A2A27;display:flex;align-items:center;justify-content:center;color:#85857C;font-size:12px;text-align:center;padding:6px;box-sizing:border-box">Arborescence du kit</div>
+
+        <div style="flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
+            <span style="font-size:13px;color:#85857C">06</span>
+            <h2 style="margin:0;font-size:27px;font-weight:500;letter-spacing:-0.025em">Starter kit Claude Code</h2>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#85857C">Règles, skills, agents et hooks packagés pour démarrer un projet en quelques minutes.</p>
+          <p style="margin:0;font-size:13px;color:#85857C;letter-spacing:0.02em">Claude Code   /   Outil interne</p>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:6px">
+            <a href="https://github.com/EdenSahile" style="font-size:15px;font-weight:500;color:#CFF245;border-bottom:1px solid #CFF245;padding-bottom:2px">Voir sur GitHub</a>
+            <a href="projet-detail.html" style="font-size:15px;font-weight:500;border-bottom:1px solid #3A3A35;padding-bottom:2px">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    
+
+    
+
+    <div style="border-top:1px solid #2A2A27"></div>
+  </section>
+
+</div>
+  <a href="#haut" aria-label="Remonter en haut de la page" style="position:fixed;right:28px;bottom:28px;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:#CFF245;border:1px solid #CFF245;border-radius:10px;color:#121211;z-index:50"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+
+</body>
+</html>

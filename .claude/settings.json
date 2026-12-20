@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh\"",
+            "timeout": 120,
+            "statusMessage": "Lint de fin de tour (ESLint)…"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-tests.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "_comment": "Le matcher ne voit que le nom de l'outil (Bash), jamais le contenu de la commande : le hook demarre donc apres chaque commande Bash, et c'est l'etape 1 de fix-ci.sh qui decide s'il y a lieu d'agir. Un filtre \"if\" sur la commande a ete essaye ici le 17/12/2026 : il empechait tout declenchement sur git push, verifie par un push isole qui n'a rien ecrit dans le log.",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/fix-ci.sh",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

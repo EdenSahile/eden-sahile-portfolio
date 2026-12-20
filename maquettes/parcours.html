@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon parcours</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#121211;font-family:'Instrument Sans',system-ui,sans-serif}
+a{color:#F2F2EE;text-decoration:none}
+a:hover{color:#CFF245}
+.poste{transition:background .18s ease}
+.rail{position:sticky;top:0;z-index:40}
+/* Ancre decalee geometriquement : le moteur du canvas fait son propre defilement
+   et ignore scroll-margin-top. La barre fait 66 px, 111 px si les trois puces
+   passent a deux rangees sur tres petit ecran : 160 couvre les deux. */
+.ancre{display:block;height:0;width:0;position:relative;top:-160px}
+.poste:hover{background:#191917}
+@media (prefers-reduced-motion: reduce){.poste{transition:none}}
+</style>
+</head>
+<body>
+
+<span id="haut" style="display:block;height:0"></span>
+
+<div style="background:#121211;color:#F2F2EE;min-height:100%">
+
+  <header style="border-bottom:1px solid #2A2A27">
+    <div style="max-width:1200px;margin:0 auto;padding:22px 40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+      <a href="index.html" style="display:flex;align-items:center;gap:11px">
+        <span aria-hidden="true" style="width:30px;height:30px;background:#CFF245;color:#121211;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;border-radius:7px">E</span>
+        <span style="font-size:18px;font-weight:500;letter-spacing:-0.01em">Eden Sahilé</span>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;font-size:15px">
+        <a href="projets.html" style="color:#B5B5AC">Projets</a>
+        <a href="parcours.html" style="color:#CFF245">Parcours</a>
+        <a href="index.html#contact" style="color:#B5B5AC">Contact</a>
+      </nav>
+      <a href="index.html#contact" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:#CFF245;color:#121211;border-radius:999px;font-weight:600;font-size:15px">Me contacter</a>
+    </div>
+  </header>
+
+  <section style="max-width:1200px;margin:0 auto;padding:72px 40px 56px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+    <div style="flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:26px">
+      <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:72px;line-height:1.04;letter-spacing:-0.015em;font-weight:400">Mon parcours</h1>
+      <div style="margin:0;font-size:18px;line-height:1.7;color:#B5B5AC"><span>J'ai commencé dans le livre en 2007, côté commercial. J'ai fait ensuite du marketing digital et de l'UX, des intégrations HTML/CSS, puis une formation de développeur fullstack, avant d'arriver au Product Ownership. Ce n'est pas une ligne droite, et rien ne s'est perdu en route. À chaque étape, j'ai appris le métier de ceux avec qui j'allais travailler ensuite.</span><div><br></div><div>Pendant quatre ans chez Amalivre, j'ai piloté quatre produits en parallèle avec six développeurs : deux sites e-commerce et deux modules de gestion commerciale. Entretiens métier, maquettes, user stories, recette.&nbsp;</div><div><br></div><div>Depuis l'été 2026, je construis. J'ai livré une première application à une cliente avec Eden IA Studio, et je développe mes propres produits IA avec Claude Code, dans un cadre que j'ai construit moi-même : règles de projet, agents de test et de revue, contrôles automatiques avant chaque livraison. Je ne tape pas le code ligne à ligne : je le dirige, je le lis et je le corrige. J'automatise aussi des processus métier avec n8n et Make.</div></div>
+    </div>
+    <img src="images/eden-sahile-portrait.jpg" alt="Portrait d'Eden Sahilé" style="flex:0 0 260px;width:260px;height:260px;object-fit:cover;border-radius:50%">
+  </section>
+
+  <div class="rail" style="background:#121211;border-bottom:1px solid #2A2A27">
+    <nav aria-label="Sections de la page" style="max-width:1200px;margin:0 auto;padding:14px 40px 13px;display:flex;flex-wrap:wrap;gap:8px">
+      <a href="#sect-experience" style="display: inline-flex; align-items: center; min-height: 38px; font-size: 13px; font-weight: 500; padding: 0 14px; border-radius: 8px; background: transparent; color: #cff245; border: 1px solid #2A2A27">Expérience</a>
+      <a href="#sect-competences" style="display: inline-flex; align-items: center; min-height: 38px; font-size: 13px; font-weight: 500; padding: 0 14px; border-radius: 8px; background: transparent; color: #cff245; border: 1px solid #2A2A27">Compétences</a>
+      <a href="#sect-formation" style="display: inline-flex; align-items: center; min-height: 38px; font-size: 13px; font-weight: 500; padding: 0 14px; border-radius: 8px; background: transparent; color: #cff245; border: 1px solid #2A2A27">Formation</a>
+    </nav>
+  </div>
+
+  <section style="max-width:1200px;margin:0 auto;padding:16px 40px 64px">
+
+    <span class="ancre" id="sect-experience"></span>
+    
+    <h2 style="margin:24px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:34px;font-weight:400;letter-spacing:-0.01em;line-height:1.1">Expérience</h2>
+
+    <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding:22px 0">
+      <span></span>
+      <div style="display:flex;gap:10px">
+        <button type="button" style="font-family:inherit;font-size:14px;font-weight:500;padding:9px 16px;min-height:40px;border-radius:999px;cursor:pointer;background:transparent;color:#B5B5AC;border:1px solid #2A2A27">Tout déplier</button>
+        <button type="button" style="font-family:inherit;font-size:14px;font-weight:500;padding:9px 16px;min-height:40px;border-radius:999px;cursor:pointer;background:transparent;color:#B5B5AC;border:1px solid #2A2A27">Tout replier</button>
+      </div>
+    </div>
+
+    
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Juin 2026 → aujourd’hui</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Eden IA Studio</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">AI Product Builder</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">Indépendant · Paris</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">−</span>
+        </button>
+
+        <div style="display:flex;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Conception et construction de produits IA, du besoin métier à l'application fonctionnelle.
+Product Owner de mes propres produits : cadrage du besoin, règles métier et priorisation, puis construction, recette et mise en production.
+
+PREMIER PROJET CLIENT
+• Outil de demande de devis sur mesure pour une marque de café. Parcours entreprise et particulier, tarification, génération PDF, notifications et suivi des demandes. Mission livrée et facturée.
+• Construit avec Claude Code et un pipeline de quatre agents de développement (UX, développement, revue de code, sécurité), tests automatisés et contrôles en intégration continue.
+
+EN PARALLÈLE, PROJETS PERSONNELS
+• Agent de service client n8n/Claude : recherche documentaire, appel d'outils, passage de relais à un humain
+• StoryPilot AI : générateur de user stories (API Claude, RAG), repris par un collègue chez mon précédent employeur
+• FlowDiff : démonstrateur B2B pour libraires, construit avec Claude Code et des agents de test et de revue
+
+FORMATION EN COURS
+• Développement agentique avec Claude Code (ViDev)
+
+RECHERCHE
+• Un CDI où je construis et intègre des solutions IA au sein d'une équipe</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Mai 2023 → juillet 2026</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Amalivre</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Product Owner</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDI · Hybride · Paris et périphérie</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">−</span>
+        </button>
+
+        <div style="display:flex;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Product ownership de 4 produits (2 sites e-commerce ; 2 modules de gestion commerciale), avec 6 développeurs répartis sur 4 équipes, et intégration de l'IA à ma pratique de PO.
+
+GESTION DU BACKLOG ET PRIORISATION
+• Rédaction et priorisation des user stories pour 4 équipes
+• Mise en place de Scrum pour la gestion des abonnements
+• Découpage fonctionnel en tâches actionnables et mise à jour continue du backlog
+
+RECETTE ET QUALITÉ PRODUIT
+• Pilotage des tests fonctionnels et validation des livrables
+• Gestion complète de la recette sur la refacto e-commerce, sans QA dédié : plan de tests partagé et process qualité (tests développeurs avant recette)
+• Automatisation du suivi des anomalies (Make) : toute ligne passée en KO génère automatiquement une carte Trello normée pour les développeurs
+
+PROXIMITÉ UTILISATEUR ET BESOINS TERRAIN
+• Interface technique avec le service commercial
+• Transformation des demandes complexes en opportunités produit
+• Mise en place des flux EDI, mapping personnalisé MARC21, configuration FTP
+• Traduction des besoins techniques en user stories claires
+
+SPÉCIFICATIONS AGILES ET UX
+• Transition de documents exhaustifs vers des user stories ciblées
+• Création de wireframes et prototypes (Figma, Balsamiq)
+• Approche itérative et validation rapide des interfaces
+• Animation des cérémonies agiles et interface entre parties prenantes métier et équipes techniques
+
+IA APPLIQUÉE AU PRODUCT OWNERSHIP
+• Conception et développement de StoryPilot AI : outil qui transforme un brief métier en user stories structurées (critères d'acceptation, scénarios Gherkin) via LLM
+• Utilisé dans ma pratique quotidienne, puis repris par le développeur ayant récupéré le module abonnements pour rédiger ses specs directement dans les cartes</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Sept. 2022 → mai 2023</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Amalivre</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Chargée de diffusion numérique / Cheffe de projet web</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">Paris</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">−</span>
+        </button>
+
+        <div style="display:flex;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Gestion des ebooks et du catalogue numérique.
+
+GESTION DU CATALOGUE NUMÉRIQUE
+• Réception et intégration des fichiers éditeurs (Excel) via FTP
+• Contrôle qualité des données (Excel) avant intégration
+• Vérification de la conformité et qualité des PDF ebooks avant mise en ligne
+• Coordination avec éditeurs et distributeurs pour garantir la disponibilité des contenus
+• Traitement des commandes numériques : ouverture des droits d'accès et facturation
+• Service client numérique : transmission des accès ebooks et factures PDF
+• Reporting commercial : création et transmission des fichiers de chiffre d'affaires éditeurs
+
+GESTION DE PROJETS ET DÉVELOPPEMENT WEB
+• Pilotage de la refonte complète du site ebooks avec changement de prestataire (OpenEdition)
+• Rédaction des spécifications fonctionnelles et pilotage des tests
+• Supervision des évolutions du site e-commerce principal
+• Suivi et résolution des bugs en collaboration avec les développeurs
+• Coordination projet et suivi d'avancement via Trello
+• Livraison dans les délais malgré contraintes et imprévus
+
+MARKETING DIGITAL ET COMMUNICATION
+• Mise en place et gestion de campagnes emailing via Mailjet
+• Création de contenus et segmentation des contacts
+• Campagnes à destination d'universités internationales (Harvard, Princeton, Columbia, Yale…)
+
+SUPPORT TECHNIQUE ET ADMINISTRATION
+• Analyse et traitement des erreurs utilisateurs
+• Manipulation de fichiers techniques : MARC, XML, JSON, EDI
+• Gestion des comptes clients (paramétrage des flux EDI, accès)
+• Support technique aux équipes internes</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Janv. → sept. 2021</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Nathan</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Chargée de communication digitale et support commercial</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDD · Nathan Diffusion</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">COMMUNICATION DIGITALE ET DÉVELOPPEMENT WEB
+• Intégration de newsletters en HTML et CSS
+
+ÉQUIPE DE VENTE
+• Réalisation des outils d'aide à la vente pour les représentants (définition des objectifs, promotions, campagnes, élaboration d'outils de réassort, rédaction des lettres hebdomadaires)
+• Suivi des objectifs (élaboration et mise à jour des outils de pilotage pour transmission à la Direction Commerciale, bilan et analyse des promotions et campagnes)
+
+ÉVÉNEMENTS
+• Organisation et gestion des animations T'Choupi (librairies, Cultura, Espaces Culturels Leclerc)</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Nov. 2019 → déc. 2020</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Éditions Leduc</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Responsable coordination commerciale et marketing</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDI · Région de Paris</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Chef de projet pour la création et diffusion d'un catalogue éditorial de 400 pages destiné aux libraires France et international.
+
+PILOTAGE STRATÉGIQUE
+• Mise en place des opérations commerciales en collaboration avec le PDG et les Directeurs Commerciaux
+
+RESPONSABLE DU RESPECT DES ÉCHÉANCES
+• Coordination interservices : travailler en collaboration avec les différents départements pour s'assurer que toutes les informations et éléments requis sont préparés et envoyés aux distributeurs dans les délais impartis
+• Suivre le calendrier des échéances et mettre en place des rappels pour garantir le respect des délais
+
+PRÉPARATION DES RÉUNIONS DE REPRÉSENTANTS
+• Élaboration des bons de commande : créer et suivre les bons de commande pour les produits à présenter lors des réunions
+• S'assurer que les informations sont précises et à jour
+• Gestion du matériel commercial : préparer et organiser le matériel promotionnel nécessaire pour les réunions, y compris les plaquettes, les PLV et autres supports
+• Vérifier que tout le matériel est disponible et en bon état avant les réunions
+
+MANAGEMENT
+• Gestion du chargé de référencement web et de l'affiliation FNAC : superviser et encadrer le chargé de référencement web pour optimiser la visibilité en ligne des produits
+• Évaluer les performances des campagnes d'affiliation FNAC et proposer des améliorations
+
+ÉCHANGES AVEC LES PRESTATAIRES
+• Collaboration avec les graphistes : entretenir des échanges réguliers pour discuter de la création de supports de communication tels que les bons de commande, la PLV et les catalogues
+• S'assurer que les créations graphiques répondent aux besoins de l'entreprise et respectent l'identité visuelle de la marque
+• Participer aux réunions de suivi pour discuter des avancements et des ajustements nécessaires</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Avr. → nov. 2019</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Pause professionnelle</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Réalisation de projet personnel</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">Morsang-sur-Orge</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Formation à l'entrepreneuriat (Activ'Créa) et apprentissage du développement web.</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Mars 2018 → mars 2019</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Média-Participations</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Chargée de Marketing Digital &amp; UX Design</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDD · Alternance, 2ᵉ reprise d'études · Paris</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">REFONTE DU SITE INTERNET
+• Amélioration de l'expérience utilisateur (UX)
+• Création de bannières (Photoshop, Illustrator)
+• Intégration des produits
+• Analyse d'audience (Piwik)
+• Benchmark
+
+NEWSLETTERS ET CRM
+• Recueil des besoins et création de la base de données
+• Choix de l'outil d'emailing, création des modèles
+• Pilotage des campagnes
+• Suivi des performances
+
+RÉSEAUX SOCIAUX
+• Création des pages : Facebook, Instagram, YouTube
+• Rédaction de contenus
+• Élaboration du planning éditorial (Trello)
+
+UX/UI DESIGN, CRÉATION D'UNE APPLICATION POUR LES LIBRAIRES
+• Analyse des problématiques, attentes et besoins des utilisateurs
+• Analyse de la concurrence et des bonnes pratiques du secteur
+• Entretiens réguliers avec les parties prenantes
+• Présentation de l'avancement du projet à chaque étape
+• Création de wireframes et prototypes
+• Réalisation de tests utilisateurs itératifs
+• Récolte et analyse des feedbacks des utilisateurs
+
+VIDÉO
+• Création et montage vidéo avec After Effects</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Mai → oct. 2017</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Média-Participations</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Responsable clientèle</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDD · Paris et périphérie</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Livre : BD et manga (Dargaud, Le Lombard, Dupuis, Urban Comics, Blake et Mortimer, Kana, etc.)
+
+GESTION D'UN PORTEFEUILLE CLIENTS HORS LIVRE
+• Musées, concessionnaires, sites internet, boutiques, escape games, châteaux, parcs d'attractions, aquariums, apiculteurs (environ 400 clients)
+• Développement du chiffre d'affaires via la mise en œuvre de plans d'actions
+• Promotion des nouveautés par mailing/emailing pour certains clients
+• Présentation des nouveautés et des enjeux de fin d'année au groupe Arteum
+• Prospection (téléphone, mail, réseaux sociaux)
+• Relations quotidiennes avec les éditeurs (dédicaces, expositions, salons)
+• Gestion des ouvertures de comptes
+• Négociation des remises
+• Établissement des devis
+• Saisie des commandes et suivi des livraisons
+• Réservation et suivi des stocks pour les expositions, salons
+
+PRODUITS DE DIVERSIFICATION (ACCESSOIRES, JOUETS)
+• Communication en anglais avec le fournisseur allemand
+• Gestion des réservations de stock
+• Planification des livraisons
+• Suivi des reliquats
+• Vérification des prix
+• Gestion des litiges de prix
+
+SHOWROOM CARREFOUR BELGIQUE ET COMMANDE FNAC BELGIQUE (EN ANGLAIS)
+• Négociation des achats pour obtenir les meilleurs prix tout en garantissant la qualité
+• Recherche de produits alternatifs pour maintenir des prix compétitifs
+• Envoi d'échantillons en Belgique (suivi des livraisons)
+• Transmission et suivi des commandes
+
+CATALOGUE SAISONNIER
+• Préparation et envoi des échantillons et catalogues aux représentants
+• Transmission des commandes aux fournisseurs
+• Préparation des éléments pour la création du catalogue de fin d'année (visuels, descriptifs)
+• Envoi du chiffre d'affaires aux représentants (TCD)
+• Suivi des livraisons et gestion des réclamations</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Juin 2016 → mai 2017</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Dilisco</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Responsable Commerciale Grands Comptes et Communication Web</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDI · Ivry-sur-Seine</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Après mon BTS Assistant de Manager (première reprise d'études), j'ai repris mon poste d'Assistante de Direction Commerciale Grands Comptes chez Dilisco, avec de nouvelles responsabilités.
+
+• Gestion du site internet et de la base de visuels (via FTP)
+• Voir l'expérience précédente chez Dilisco pour le détail de l'ensemble des tâches</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Juil. 2015 → mai 2016</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">CGI Immobilier</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Chargée de Communication Web et Print</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">Stage · CDD · Paris</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">BTS Assistant de Manager, reprise d'études (Fongecif).
+
+• Création de supports de communication (brochures, plaquettes, etc.)
+• Création et animation de la page Facebook de l'agence
+• Mise à jour du site web
+• Traduction de documents en anglais
+• Mise en conformité de l'entreprise avec les affichages obligatoires
+• Veille informationnelle
+• Accueil physique et téléphonique des locataires, acheteurs et vendeurs (français et étrangers)
+• Prospection sur le web (PAP, Le Bon Coin, etc.)</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Déc. 2011 → juil. 2015</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Dilisco</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Responsable Support Commercial Grands Comptes</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDI · Ivry-sur-Seine</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">• Référencement des nouveautés auprès des enseignes et sites web
+• Création de bons de commande à destination des représentants (27 représentants)
+• Envoi des listes d'offices aux clients
+• Transmission des commandes au service clients et gestion des stocks
+• Gestion des chiffres d'affaires (envoi mensuel aux clients)
+• Transmission des mises à jour aux clients : reports de parution, changements de prix, etc.
+• Traitement des appels d'offres du GALEC (envoi des matrices, échantillons, visuels) et validation des BAT
+• Interface entre les éditeurs, les sites web et les bases de données (Amazon, Fnac, Decitre, Dilicom, Electre, Titelive, etc.)
+
+FOCUS AMAZON
+• Extraction et analyse hebdomadaire des titres en rupture
+• Gestion du réapprovisionnement et optimisation des stocks
+• Vérification de la disponibilité de chaque nouveauté
+• Suivi des mises à jour des visuels
+• Gestion des demandes de feuilletage en ligne et du Club des testeurs
+• Création et mise à jour des comptes éditeurs sur Vendor Central
+• Résolution des litiges via Vendor Central (absence des boutons d'achat, dysfonctionnement des comptes, mise à jour des ouvrages, etc.)</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Mars 2010 → nov. 2011</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Dilisco</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Chargée Relations Libraires</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">Ivry-sur-Seine</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">• Accueil des libraires et des coursiers au comptoir de vente
+• Transmission d'informations sur les ouvrages (reports de parution, départ d'un éditeur, prix, auteur, etc.)
+• Préparation, saisie, facturation et encaissement des commandes
+• Gestion des stocks
+• Réalisation d'inventaires</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Juin 2007 → févr. 2010</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Dilisco</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Chargée Relations Éditeurs</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">Ivry-sur-Seine</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">• Réception des matrices par éditeur et création des nouveautés (AS400)
+• Mise à jour des titres (prix, date de parution, changement de titre, etc.)
+• Saisie des commandes et suivi des livraisons</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Mars 2006 → avr. 2007</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Mobilier de France</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Assistante Achat</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDD · Créteil</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">• Création des produits et changement de prix dans le logiciel interne
+• Préparation des réunions (fiches de présentation des produits, statistiques, etc.)
+• Mise à jour des documentations
+• Relations avec les fournisseurs (demandes de chiffres, dimensions, prix, descriptifs, etc.)
+• Travaux divers pour mon responsable (graphique, publipostages, tableaux croisés dynamiques)</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+      <div>
+
+        <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:22px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Janv. 2002 → déc. 2005</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Laboratoire G GAM</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block">
+            <span style="display:block;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1.25">Attachée Service Clients</span>
+            <span style="display:block;margin-top:6px;font-size:15px;color:#85857C">CDI · Créteil</span>
+          </span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Vente de médicaments génériques aux pharmaciens.
+
+• Maîtrise du traitement des litiges reçus par téléphone ou par fax
+• Inscription des clients sur notre intranet
+• Saisie des commandes et suivi des livraisons
+• Organisation des déplacements, réunions et séminaires (15 délégués pharmaceutiques)
+• Gestion de certains dossiers délégués par mon responsable, tels que des documents comptables et la régularisation des avoirs non payés
+• Gestion des avoirs sur commandes (relance des clients, confirmation de paiement)
+• Réservation des taxis, hôtels et salles de réunion</p>
+        </div>
+
+        </div>
+
+      </div>
+    
+
+    <div style="border-top:1px solid #2A2A27"></div>
+
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:72px 40px 56px;display:flex;flex-direction:column;gap:22px">
+    <span class="ancre" id="sect-competences"></span>
+    <div aria-hidden="true" style="height:2px;background:#CFF245"></div>
+    <h2 style="margin:24px 0 10px;font-family:'Instrument Serif',Georgia,serif;font-size:34px;font-weight:400;letter-spacing:-0.01em;line-height:1.1">Compétences</h2>
+
+    <div style="border-top:1px solid #2A2A27;padding-top:16px;display:flex;flex-wrap:wrap;gap:24px">
+      <h3 style="flex:0 0 130px;margin:0;font-size:16px;font-weight:500">Produit</h3>
+      <p style="flex:999 1 280px;min-width:0;margin:0;font-size:16px;line-height:1.7;color:#B5B5AC">Cadrage, discovery, user stories, critères d'acceptation en Gherkin, règles de gestion, découpage en lots</p>
+    </div>
+
+    <div style="border-top:1px solid #2A2A27;padding-top:16px;display:flex;flex-wrap:wrap;gap:24px">
+      <h3 style="flex:0 0 130px;margin:0;font-size:16px;font-weight:500">IA</h3>
+      <p style="flex:999 1 280px;min-width:0;margin:0;font-size:16px;line-height:1.7;color:#B5B5AC">Pipelines RAG avec Pinecone et embeddings OpenAI, workflows d'agents, API Claude, pilotage de Claude Code</p>
+    </div>
+
+    <div style="border-top:1px solid #2A2A27;padding-top:16px;display:flex;flex-wrap:wrap;gap:24px">
+      <h3 style="flex:0 0 130px;margin:0;font-size:16px;font-weight:500">Automatisation</h3>
+      <p style="flex:999 1 280px;min-width:0;margin:0;font-size:16px;line-height:1.7;color:#B5B5AC">Make, n8n, Power Automate</p>
+    </div>
+
+    <div style="border-top:1px solid #2A2A27;border-bottom:1px solid #2A2A27;padding:16px 0;display:flex;flex-wrap:wrap;gap:24px">
+      <h3 style="flex:0 0 130px;margin:0;font-size:16px;font-weight:500">Tech</h3>
+      <p style="flex:999 1 280px;min-width:0;margin:0;font-size:16px;line-height:1.7;color:#B5B5AC">React, TypeScript, Node.js, Supabase, Vercel</p>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:72px 40px 72px">
+
+    <span class="ancre" id="sect-formation"></span>
+    <div aria-hidden="true" style="height:2px;background:#CFF245"></div>
+    <h2 style="margin:24px 0 26px;font-family:'Instrument Serif',Georgia,serif;font-size:34px;font-weight:400;letter-spacing:-0.01em;line-height:1.1">Formation</h2>
+
+    
+      <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:20px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Août 2026 → aujourd’hui</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">ViDev</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.3">Développement agentique avec Claude Code</span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Formation pratique en développement agentique avec Claude Code, appliquée à la structuration et au développement d'un projet full-stack personnel.
+
+• Pilotage d'un dispositif agentique complet : contexte et mémoire projet (CLAUDE.md), règles, skills, hooks et sous-agents spécialisés
+• Orchestration d'agents frontend, backend, tests et revue de code
+• Intégration de maquettes Figma en composants, via MCP
+• CI GitHub Actions (lint, typecheck, build, tests unitaires) et déploiement continu Vercel
+• Enchaînement d'un ticket de la maquette à la pull request ouverte</p>
+        </div>
+
+      </div>
+    
+
+      <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:20px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Déc. 2025 → aujourd’hui</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">ViDev</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.3">React en entreprise</span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Formation React en contexte professionnel, menée ticket par ticket sur une application complète.
+
+Reprise en 2026 pour coder à la main en parallèle de ma pratique du développement agentique, et rester capable de lire, juger et corriger ce que produisent les agents.
+
+Workflow Scrum et GitHub Flow, branches, pull requests et revue, intégration de maquettes Figma, Context API, useRef, useEffect, react-router, styled-components, investigation de bug.</p>
+        </div>
+
+      </div>
+    
+
+      <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:20px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Janv. → avr. 2025</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">L'Agiliste</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.3">Gestion de projet agile avec Scrum, initiation et perfectionnement</span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">• Réaliser l'expression des besoins du client
+• Choisir les pratiques agiles les plus adaptées
+• Communiquer une vision inspirante et planifier la démarche agile
+• Organiser les formats de réunion adaptés
+• Piloter le projet en suivant l'avancée des travaux
+• Évaluer la solution en mesurant les écarts et conduire des rétrospectives constructives
+• Accompagner la performance collective des équipes</p>
+        </div>
+
+      </div>
+    
+
+      <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:20px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Févr. → juil. 2022</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Alphorm</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.3">React JS</span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Parcours React : JSX et composants, props et state, hooks, gestion des événements, rendu conditionnel, listes et clés, formulaires, React Router, patterns avancés, gestion des erreurs, performance et accessibilité.
+
+Mis en pratique depuis sur quatre projets React : StoryPilot AI, FlowDiff, Maison Buna et Kommit.</p>
+        </div>
+
+      </div>
+    
+
+      <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:20px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">Sept. 2021 → janv. 2022</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">École O'clock</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.3">Développeur web fullstack</span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Bootcamp développeur fullstack, 476 heures.
+
+JavaScript, React, Node.js / Express, API REST, PostgreSQL, architecture MVC, authentification et droits d'accès, Git / GitHub, déploiement.</p>
+        </div>
+
+      </div>
+    
+
+      <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:20px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">2018 → 2019</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Sup de Création, groupe INSEEC</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.3">Bachelor concepteur en communication visuelle, spécialité UX Design</span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Reprise d'études.
+
+PRODUIT ET UX
+• UX/UI, design thinking, gestion de projet digital, gestion de projet applications mobiles
+
+DÉVELOPPEMENT
+• HTML, CSS, Bootstrap, développement d'applications mobiles
+
+MARKETING DIGITAL ET DATA
+• SEO, SEA, SMO, audit de site web, Search Console, Google Analytics, e-CRM et data, stratégie digitale (veille, e-réputation, personae, écosystème digital)
+
+CRÉATION ET COMMUNICATION
+• Motion design (After Effects), PAO (Photoshop, Illustrator), community management, influence digitale</p>
+        </div>
+
+      </div>
+    
+
+      <div style="border-top:1px solid #2A2A27">
+
+        <button class="poste" type="button" style="font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;padding:20px 14px;margin:0 -14px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+          <span style="flex:0 0 220px;width:220px;display:block">
+            <span style="display:block;font-size:15px;color:#CFF245;font-weight:500">2018</span>
+            <span style="display:block;margin-top:6px;font-size:13px;color:#85857C">Sup de Pub</span>
+          </span>
+          <span style="flex:999 1 380px;min-width:0;display:block;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.3">Certificat développement, marketing digital et PAO</span>
+          <span aria-hidden="true" style="flex:0 0 auto;font-size:22px;line-height:1;color:#CFF245;width:20px;text-align:right">+</span>
+        </button>
+
+        <div style="display:none;flex-wrap:wrap;gap:40px;padding:0 0 30px">
+          <span style="flex:0 0 220px;width:220px"></span>
+          <p style="flex:999 1 380px;min-width:0;margin:0;font-size:16px;line-height:1.75;color:#B5B5AC;white-space:pre-line">Certificat de deux mois.</p>
+        </div>
+
+      </div>
+    
+
+    <div style="border-top:1px solid #2A2A27"></div>
+
+  </section>
+
+  <footer style="border-top:1px solid #2A2A27">
+    <div style="max-width:1200px;margin:0 auto;padding:56px 40px;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center">
+      <p style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:34px;font-weight:400;max-width:30ch">Disponible pour un CDI.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px">
+        <a href="index.html#contact" style="display:inline-flex;align-items:center;min-height:50px;padding:0 28px;background:#CFF245;color:#121211;border-radius:999px;font-weight:600;font-size:16px">Me contacter</a>
+        <a href="projets.html" style="display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border:1px solid #3A3A35;color:#F2F2EE;border-radius:999px;font-size:16px">Voir mes projets</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+  <a href="#haut" aria-label="Remonter en haut de la page" style="position:fixed;right:28px;bottom:28px;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:#CFF245;border:1px solid #CFF245;border-radius:10px;color:#121211;z-index:50"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+
+</body>
+</html>

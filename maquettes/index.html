@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil avec bandeau de chiffres</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#121211;font-family:'Instrument Sans',system-ui,sans-serif}
+a{color:#F2F2EE;text-decoration:none}
+a:hover{color:#CFF245}
+.vignette div,.vignette img{transition:border-color .2s ease}
+.vignette:hover div,.vignette:hover img{border-color:#CFF245}
+@media (prefers-reduced-motion: reduce){.vignette div,.vignette img{transition:none}}
+</style>
+</head>
+<body>
+
+<span id="haut" style="display:block;height:0"></span>
+
+<div style="background: #121211; color: #F2F2EE; min-height: 100%">
+
+  <header style="border-bottom:1px solid #2A2A27">
+    <div style="max-width:1200px;margin:0 auto;padding:22px 40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+      <a href="index.html" style="display:flex;align-items:center;gap:11px">
+        <span aria-hidden="true" style="width:30px;height:30px;background:#CFF245;color:#121211;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;border-radius:7px">E</span>
+        <span style="font-size:18px;font-weight:500;letter-spacing:-0.01em">Eden Sahilé</span>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;font-size:15px">
+        <a href="projets.html" style="color:#B5B5AC">Projets</a>
+        <a href="parcours.html" style="color:#B5B5AC">Parcours</a>
+        <a href="#contact" style="color:#B5B5AC">Contact</a>
+      </nav>
+      <a href="#contact" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:#CFF245;color:#121211;border-radius:999px;font-weight:600;font-size:15px">Me contacter</a>
+    </div>
+  </header>
+
+  <section style="max-width:1200px;margin:0 auto;padding:76px 40px 56px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+
+    <div style="flex:1 1 170px;min-width:0;display:flex;flex-direction:column;gap:34px">
+      <div>
+        <p style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:46px;line-height:1">2022</p>
+        <p style="margin:0;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#85857C;padding-top:7px">Première à introduire l'IA dans mon entreprise</p>
+      </div>
+      <div>
+        <p style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:46px;line-height:1">06</p>
+        <p style="margin:0;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#85857C;padding-top:7px">Projets conçus et construits</p>
+      </div>
+    </div>
+
+    <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px">
+      <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:70px;line-height:1.06;letter-spacing:-0.015em;font-weight:400;max-width:17ch">Je transforme un besoin flou <em style="color:#CFF245">en produit IA qui tourne</em><span style="color:#CFF245">.</span></h1>
+      <p style="margin:0;font-size:18px;line-height:1.65;color:#B5B5AC;max-width:50ch">AI Product Builder et Product Owner. Plus d'allers-retours entre la personne qui définit et celle qui construit.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding-top:4px">
+        <a href="projets.html" style="display:inline-flex;align-items:center;min-height:50px;padding:0 28px;background:#CFF245;color:#121211;border-radius:999px;font-weight:600;font-size:16px">Voir mes projets</a>
+        <a href="parcours.html" style="display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border:1px solid #3A3A35;color:#F2F2EE;border-radius:999px;font-size:16px">Mon parcours</a>
+      </div>
+    </div>
+
+    <div style="flex:1 1 170px;min-width:0;display:flex;flex-direction:column;gap:34px;text-align:right">
+      <div>
+        <p style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:46px;line-height:1">03</p>
+        <p style="margin:0;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#85857C;padding-top:7px">Démos en ligne, testables tout de suite</p>
+      </div>
+      <div>
+        <p style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:46px;line-height:1">02</p>
+        <p style="margin:0;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#85857C;padding-top:7px">Collègues ont adopté mon outil d'eux-mêmes</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section aria-label="Aperçu des projets" style="max-width: 1200px; margin: 0 auto; padding: 0 40px; height: 270px; overflow: hidden; margin-top: 23px">
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:22px">
+      <a class="vignette" href="projet-detail.html" style="display:block"><img src="images/flowdiff-tableau-de-bord.png" alt="FlowDiff, tableau de bord pour les libraires" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border:1px solid #2A2A27;box-sizing:border-box"></a>
+      <a class="vignette" href="projet-detail.html" style="display:block"><img src="images/storypilot-redaction-brief.png" alt="StoryPilot AI, écran de rédaction d'un brief" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border:1px solid #2A2A27;box-sizing:border-box"></a>
+      <a class="vignette" href="projet-detail.html" style="display:block"><img src="images/maison-buna-devis.png" alt="Maison Buna, formulaire de demande de devis" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border:1px solid #2A2A27;box-sizing:border-box"></a>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:64px 40px 80px;display:flex;flex-direction:column;gap:26px">
+    <div style="border-top: 1px solid #2A2A27; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: baseline">
+      <h2 style="margin:0;font-size:13px;letter-spacing:0.09em;text-transform:uppercase;color:#85857C;font-weight:600">Travaux récents</h2>
+      <a href="projets.html" style="font-size:15px;font-weight:500;color:#CFF245">Tous les projets</a>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;border-top:1px solid #2A2A27;padding-top:26px">
+      <div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:11px">
+        <h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:32px;font-weight:400">FlowDiff</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#B5B5AC">Plateforme B2B de commande de livres pour libraires. Remises croisées, TVA du livre, règles de commandabilité, messages EDI EDIFACT. Assistant RAG en cours d'intégration.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:6px">
+          <a href="https://flowdiff-demo-app.vercel.app/login" style="font-size:15px;font-weight:500;color:#CFF245;border-bottom:1px solid #CFF245;padding-bottom:2px">Voir la démo</a>
+          <a href="projet-detail.html" style="font-size:15px;font-weight:500;border-bottom:1px solid #3A3A35;padding-bottom:2px">En savoir plus</a>
+        </div>
+      </div>
+      <p style="flex:0 0 auto;margin:0;font-size:13px;color:#85857C;letter-spacing:0.02em">RAG&nbsp;&nbsp;/&nbsp;&nbsp;Claude Code</p>
+    </div>
+  <img src="images/flowdiff-apercu-large.png" width="1175" height="600" style="max-width: 100%; height: auto; display: block; object-fit: cover; width: 1175px; aspect-ratio: 1175 / 600"></section>
+
+  <section id="contact" style="max-width:1200px;margin:0 auto;padding:0 40px 96px">
+    <div style="border-top:1px solid #2A2A27;padding-top:56px;display:flex;flex-wrap:wrap;gap:72px;align-items:flex-start">
+
+      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:44px;line-height:1.08;letter-spacing:-0.02em;font-weight:400">Parlons de votre produit.</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#B5B5AC">Un besoin à cadrer, un prototype à construire, un poste à pourvoir : écrivez-moi, je réponds sous 48 heures.</p>
+        <a href="https://www.linkedin.com/in/edensahile" style="font-size:16px;font-weight:500;color:#CFF245;border-bottom:1px solid #CFF245;padding-bottom:2px;align-self:flex-start">LinkedIn &nbsp;→</a>
+      </div>
+
+      <form style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px;border:1px solid #2A2A27;padding:36px;box-sizing:border-box">
+
+        <div style="display:flex;flex-wrap:wrap;gap:24px">
+          <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px">
+            <label for="prenom" style="font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#85857C;font-weight:500">Prénom</label>
+            <input id="prenom" type="text" placeholder="Camille" style="font-family:inherit;width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #2A2A27;color:#F2F2EE;font-size:17px;padding:0 0 11px;outline:none">
+          </div>
+          <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px">
+            <label for="nom" style="font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#85857C;font-weight:500">Nom</label>
+            <input id="nom" type="text" placeholder="Dupont" style="font-family:inherit;width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #2A2A27;color:#F2F2EE;font-size:17px;padding:0 0 11px;outline:none">
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="email" style="font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#85857C;font-weight:500">Email</label>
+          <input id="email" type="email" placeholder="camille.dupont@exemple.fr" style="font-family:inherit;width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #2A2A27;color:#F2F2EE;font-size:17px;padding:0 0 11px;outline:none">
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="objet" style="font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#85857C;font-weight:500">Objet</label>
+          <input id="objet" type="text" placeholder="Opportunité de CDI, mission, question" style="font-family:inherit;width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #2A2A27;color:#F2F2EE;font-size:17px;padding:0 0 11px;outline:none">
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="message" style="font-size:12px;letter-spacing:0.09em;text-transform:uppercase;color:#85857C;font-weight:500">Message</label>
+          <textarea id="message" rows="5" placeholder="Dites-moi en quelques lignes de quoi il s'agit." style="font-family:inherit;width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #2A2A27;color:#F2F2EE;font-size:17px;padding:0 0 11px;outline:none;line-height:1.6;padding:11px 0;resize:vertical;min-height:130px"></textarea>
+        </div>
+
+        <div style="margin-top:4px">
+          <button type="button" style="font-family:inherit;display:inline-flex;align-items:center;min-height:50px;padding:0 32px;background:#CFF245;color:#121211;border:0;border-radius:999px;font-weight:600;font-size:16px;cursor:pointer">Envoyer</button>
+        </div>
+
+        
+
+      </form>
+
+    </div>
+  </section>
+
+</div>
+  <a href="#haut" aria-label="Remonter en haut de la page" style="position:fixed;right:28px;bottom:28px;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:#CFF245;border:1px solid #CFF245;border-radius:10px;color:#121211;z-index:50"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+
+</body>
+</html>

@@ -1,0 +1,413 @@
+# Portfolio Eden Sahilé : mise en route pour Claude Code
+
+Document de travail, à poser dans `docs/` du dépôt. Claude Code doit le lire au démarrage.
+
+Dernière mise à jour : 20 décembre 2026. Il décrit la maquette **telle qu'elle est aujourd'hui**,
+après les ajouts du 18 et du 20 décembre (formulaire de contact, accordéons, navigation de
+sections, bouton de retour en haut).
+
+---
+
+## 0. Ce qui est décidé
+
+| Sujet | Décision |
+|---|---|
+| Stack | Next.js (App Router) + TypeScript + Tailwind |
+| Contenu | fichiers dans le dépôt, un fichier par projet. Pas de base, pas de back office |
+| Hébergement | Vercel, déploiement continu depuis GitHub |
+| Images | `public/images/`, versionnées dans le dépôt |
+| Vidéos | YouTube non répertorié, lecteur chargé au clic (`VideoDemo.tsx` fourni) |
+| Formulaire | route API Next.js, adresse en variable d'environnement serveur |
+| Thème | **mode sombre uniquement**. Un mode clair a été construit puis abandonné (voir §6) |
+| Design | fond `#121211`, texte `#F2F2EE`, accent citron `#CFF245`, filets `#2A2A27` |
+| Typographie | Instrument Serif (titres) + Instrument Sans (reste) |
+| Pages | Accueil, Projets, Détail d'un projet, Parcours. Contact est une ancre sur l'accueil |
+| Tests | la fonction de filtre et la validation du formulaire. Rien d'autre |
+| Branches | travail sur branche, PR vers `main`, pas de commit direct |
+
+**Règle de style à ne pas perdre** : aucune carte, aucune ombre portée, aucun arrondi sur les
+images. Les séparations se font au filet d'un pixel. C'est cette contrainte qui évite l'effet
+« site généré », bien plus que la palette.
+
+---
+
+## 1. Les quatre pages, comportement par comportement
+
+Cette section est le contrat. Si une de ces lignes n'est pas vraie dans le site intégré,
+l'intégration n'est pas finie.
+
+### Commun aux quatre pages
+
+- **En-tête** : pastille citron avec un « E », nom « Eden Sahilé », navigation
+  Projets / Parcours / Contact, puis une pastille citron « Me contacter ». Identique partout,
+  l'élément de la page courante en citron, les autres en `#B5B5AC`.
+- **Contact** pointe vers `/#contact`, l'ancre du formulaire sur l'accueil, depuis n'importe
+  quelle page.
+- **Bouton de retour en haut** : carré de 48 px, arrondi 10 px, fixé en bas à droite à 28 px
+  des bords, fond citron, flèche sombre. En React, utiliser `ArrowUpIcon` de `lucide-react`,
+  **pas** le SVG dessiné à la main dans la maquette (règle `icones.md`).
+- **Pied de page** : phrase en serif, puis deux boutons, « Me contacter » plein citron et
+  « Voir mes projets » en contour.
+
+### Accueil
+
+1. **Bandeau de chiffres** : quatre blocs autour du titre, deux à gauche, deux à droite.
+   2022 / 06 / 03 / 02, chiffre en Instrument Serif 46 px, légende en 11 px capitales
+   espacées, couleur `#85857C`.
+2. **Titre** : « Je transforme un besoin flou *en produit IA qui tourne*. » La partie en
+   italique **et le point final** sont en citron.
+3. **Sous-titre** : « AI Product Builder et Product Owner. Plus d'allers-retours entre la
+   personne qui définit et celle qui construit. » Texte écrit à la main par Eden, à reprendre
+   au mot près.
+4. **Deux appels à l'action** : « Voir mes projets » plein citron, « Mon parcours » en contour.
+5. **Bande de trois vignettes** cliquables vers le détail du projet, image en 4/3, recadrage
+   `object-position: left top`, filet `#2A2A27` qui passe au citron au survol. La bande est
+   volontairement rognée à 270 px de haut.
+6. **Travaux récents** : un projet mis en avant, titre serif 32 px, description, deux liens
+   « Voir la démo » et « En savoir plus », et les tags alignés à droite.
+7. **Formulaire de contact**, ancre `#contact`. Voir §2.
+
+### Projets (liste)
+
+- **Recherche par nom**, champ contrôlé, insensible à la casse.
+- **Filtre par tag**, sélection unique, valeurs : Tous, Agent IA, RAG, Claude Code,
+  Automatisation, Mission client, Outil interne. Le tag actif est en aplat citron, les autres
+  en contour. **Hauteur minimale 44 px** sur chaque puce.
+- La recherche et le tag **se combinent**.
+- **État vide** quand aucun projet ne correspond.
+- Chaque ligne porte deux liens : « Voir la démo » et « En savoir plus ».
+
+### Détail d'un projet
+
+Titre, tags, deux boutons, puis une liste de méta-données, une image en bandeau, et les
+sections : Le problème, Mon rôle, Décisions produit (quatre entrées numérotées), Le résultat.
+Un encart Stack sur le côté. En bas, une galerie de deux images et une vidéo.
+
+### Parcours
+
+C'est la page la plus riche, ~6200 px de haut.
+
+1. **Introduction** : titre « Mon parcours » en serif 72 px, trois paragraphes écrits à la main
+   par Eden (à reprendre au mot près), et son portrait en cercle de 260 px à droite.
+   Le bloc de texte occupe toute la largeur disponible jusqu'à la photo, **sans `max-width`**.
+2. **Navigation de sections collante** : trois puces, Expérience / Compétences / Formation,
+   dans une barre qui reste en haut pendant tout le défilement. Elles pointent vers des ancres.
+   En React, **ajouter un `IntersectionObserver`** pour passer la puce de la section courante
+   en citron. La maquette ne le fait pas, c'est une limite du canvas, pas un choix.
+3. **Trois séparateurs de section** : un filet citron continu de 2 px sur toute la largeur,
+   puis le nom de la section en Instrument Serif 34 px. Les filets internes aux listes font
+   1 px en `#2A2A27` : deux épaisseurs, deux niveaux de hiérarchie.
+4. **Expérience** : 15 postes, **les 3 premiers dépliés** au chargement. Chaque ligne se
+   déplie au clic, avec un `+` ou un `−` à droite. Deux boutons en haut, « Tout déplier » et
+   « Tout replier », qui agissent sur les 15 sans exception.
+   Chaque ligne : période en citron et entreprise à gauche sur 220 px, intitulé en 25 px et
+   contrat / lieu à droite. Le détail s'ouvre sous la ligne, aligné sur la colonne de droite.
+5. **Compétences** : quatre lignes, Produit / IA / Automatisation / Tech.
+6. **Formation** : 7 formations, **toutes fermées** au chargement, même mécanique de `+`.
+   Le titre affiche la formation, l'école passe en seconde ligne sous la période.
+
+---
+
+## 2. Le formulaire de contact
+
+Absent de la version précédente de ce document. C'est la seule partie du site qui a besoin
+d'un serveur.
+
+**Champs** : Prénom, Nom, Email, Objet, Message. Chacun avec un libellé en 12 px capitales
+espacées et un placeholder. Pas de bordure, seulement un filet sous le champ.
+**Bouton** « Envoyer » plein citron. **Confirmation** affichée sous le formulaire, sur un
+aplat citron avec texte sombre.
+
+**Architecture attendue**
+
+```
+src/app/api/contact/route.ts      la route POST, côté serveur uniquement
+src/logic/contact/validation/     validation pure, testée
+.env.local                        CONTACT_EMAIL et la clé du service d'envoi
+```
+
+**Trois règles non négociables**
+
+1. L'adresse de destination du formulaire ne doit **jamais** apparaître dans le code client,
+   ni dans une variable préfixée `NEXT_PUBLIC_`. Elle vit dans une variable serveur lue
+   uniquement par la route API. La maquette n'affiche d'ailleurs aucune adresse en clair,
+   volontairement : un lien LinkedIn la remplace, pour ne pas se faire moissonner.
+2. La validation se fait **des deux côtés**. La fonction pure dans `logic/` sert au client
+   et à la route.
+3. Prévoir une protection anti-robot. Un champ piège masqué suffit pour commencer ;
+   un service comme Turnstile si le spam arrive.
+
+Service d'envoi : Resend s'intègre en quelques lignes sur Vercel. À décider au moment voulu.
+
+---
+
+## 3. La configuration Claude Code : ce qui est fait, ce qui reste
+
+**Tout est déjà adapté.** Le dossier `docs/claude-a-remplacer/` contient les fichiers
+réécrits, avec l'arborescence de `.claude/`. Il suffit de copier son contenu par-dessus.
+
+Cette section n'est donc plus une liste de travaux : c'est le relevé des décisions, pour
+qu'on sache pourquoi chaque fichier est dans l'état où il est.
+
+### Fourni réécrit, à copier
+
+| Fichier | Ce qui a changé |
+|---|---|
+| `rules/architecture-frontend.md` | refait pour l'App Router : `src/app/`, routes API, plus de `lib/api/` ni de contrat partagé. Section ajoutée sur les composants serveur et clients |
+| `rules/ui.md` | refait à l'envers : interdit les bibliothèques de composants au lieu d'imposer shadcn. Ajoute les contraintes visuelles qui font l'identité, et la règle de ne jamais arrondir une valeur |
+| `rules/button.md` | la règle du curseur vient de `globals.css`, plus du flag `--pointer` de shadcn |
+| `rules/code-naming.md` | section sur le contrat d'API retirée. Ajout : le code est en anglais, le contenu affiché reste en français |
+| `rules/files.md` | exception kebab-case de shadcn retirée, exception `e2e/` retirée, noms réservés de Next.js ajoutés |
+| `rules/icones.md` | référence à `components.json` retirée. **Ajout important** : les `<svg>` des maquettes sont à remplacer par leur icône Lucide, pas à recopier |
+| `rules/imports.md` | le câblage de l'alias passe de trois réglages Vite à un seul, `paths` dans `tsconfig.json` |
+| `rules/perimetre-frontend.md` | paragraphe backend retiré. **Ajout** : `.env.local` ne se recopie jamais ailleurs |
+| `rules/tests.md` | sections Backend et End-to-end retirées. **Ajout** : le périmètre réel, deux fonctions et sept tests |
+| `skills/write-ui/SKILL.md` | étape 1 remplacée : lit `maquettes/` au lieu d'appeler Figma. Toute la section MCP retirée. Étapes 2 à 5 conservées |
+| `skills/setup-cd/SKILL.md` | **réécrit**, pas adapté : ses deux plus grosses sections étaient le piège des variables `VITE_` et l'auth cross-origin avec un backend Render. Vercel détecte Next.js tout seul, ce qui reste tient en cinq étapes |
+| `skills/open-pr/SKILL.md` | `dev` devient `main`, référence à Vite retirée, paragraphe e2e retiré |
+| `skills/merge-pr/SKILL.md` | **toute la moitié Notion retirée** : identifiant de base, extraction du token de branche, passage en `TO TEST`. Le garde-fou de merge est conservé, c'est ce qui valait la peine |
+| `skills/review-code/SKILL.md` | `dev` devient `main`, Notion et e2e retirés. **Ajout** : quatre zones à surveiller propres à ce projet, dont la fuite de l'adresse de contact côté client |
+| `settings.json` | **c'est celui d'Eden, inchangé.** Il manquait au dossier copié : sans lui, aucun hook ne se déclenche |
+
+### À garder tel quel, sans y toucher
+
+| Fichier | Pourquoi |
+|---|---|
+| `rules/commentaires.md` | ne dépend d'aucune stack |
+| `rules/pnpm.md` | idem |
+| `rules/tests-arrange-act-assert.md` | idem |
+| `skills/setup-ci/SKILL.md` | **vérifié ligne à ligne** : il lit les scripts réels du `package.json`, demande la branche cible au lieu de la coder en dur, et gère déjà les incompatibilités Node et TypeScript. Rien à y toucher |
+| `hooks/lint.sh` | **vérifié**. Fonctionne à une condition : accepter ESLint quand `create-next-app` le propose, sinon `pnpm lint` n'existe pas |
+| `hooks/fix-ci.sh` | surveille la CI et ouvre une session de correction. Indépendant de la stack |
+| `hooks/protect-tests.sh` | **ne pas le retirer** : il protège les tests pendant la session lancée par `fix-ci.sh`, qui l'active en posant `IS_FIX_CI_SESSION`. Les deux vont ensemble |
+
+### À ne pas reprendre
+
+| Fichier | Pourquoi |
+|---|---|
+| `rules/figma-design-to-code.md` | il n'y a pas de Figma ici. La source est le HTML de `maquettes/` |
+| `skills/write-tests`, `write-code` | ce projet a **sept tests et deux fonctions**. `write-tests` orchestre trois sous-agents dont deux n'auraient rien à faire. La discipline test-first est conservée, elle, dans les étapes 6 et 7 ci-dessous |
+| `skills/run-ticket`, `start-ticket` | ils déroulent un workflow de ticket Notion. Il n'y a pas de tickets ici |
+| agents `test-planner`, `unit-test-writer`, `smoke-test-writer`, `e2e-test-writer` | même raison. **Le risque n'est pas la lenteur mais l'invention** : un planificateur de tests à qui on donne deux fonctions en trouvera dix à tester, et chacune sera à maintenir |
+| agents `mockup-code-fetcher`, `mockup-flow-describer` | ils n'existent que pour aller chercher du Figma |
+
+### Un piège à connaître
+
+**Ne pas renommer `perimetre-frontend.md`.** Une version antérieure de ce document conseillait
+de le renommer en `perimetre.md`. C'est faux : `open-pr` le cite nommément dans ses règles,
+et le renommer casserait la référence.
+
+---
+
+## 4. Le dossier `maquettes/`
+
+Quatre pages en HTML autonome, générées depuis le canvas, avec leurs images et un
+`LISEZMOI.md`. **Il n'y a rien à exporter.**
+
+| Fichier | Page | Hauteur à 1280 px |
+|---|---|---|
+| `index.html` | Accueil | 2645 px |
+| `projets.html` | Projets | 1691 px |
+| `projet-detail.html` | Détail d'un projet | 3713 px |
+| `parcours.html` | Mon parcours | 6418 px |
+
+Les pages s'ouvrent au double-clic, sans serveur. Les quinze expériences et les sept
+formations sont écrites en dur dans `parcours.html`.
+
+**Les images** sont dans `maquettes/images/`, en chemins relatifs pour que les pages
+s'affichent telles quelles. Dans le projet, elles vont dans `public/images/` et les chemins
+passent en absolu. `flowdiff-apercu-large.png` et `flowdiff-tableau-de-bord.png` sont le
+même fichier, un seul suffit.
+
+**Ce que le HTML statique ne montre pas** : les pages sont figées dans leur état par défaut.
+Formulaire inerte, filtres inertes, accordéons dans leur position initiale, puces de
+navigation qui ne s'allument pas. La section 1 décrit chacun de ces comportements.
+
+**Le HTML fait foi pour l'apparence, la section 1 fait foi pour le comportement.** Aucune des
+deux sources ne se devine depuis l'autre.
+
+---
+
+## 5. L'ordre des commandes dans Claude Code
+
+### Étape 1 : Créer le projet
+
+```
+Crée un projet Next.js avec l'App Router, TypeScript et Tailwind, dans le dossier courant.
+Pas de shadcn, pas de bibliothèque de composants.
+Initialise git et fais un premier commit.
+```
+
+Puis à la main : créer le dépôt sur GitHub et le pousser.
+
+### Étape 2 : Poser la configuration
+
+Copier le contenu de `docs/claude-a-remplacer/` par-dessus `.claude/`. L'arborescence
+correspond déjà, rien à renommer. Cela remplace neuf rules, cinq skills, et **ajoute le
+`settings.json` qui manquait** : sans lui, aucun hook ne se déclenche.
+
+Vérifier ensuite que les trois hooks sont exécutables :
+
+```
+chmod +x .claude/hooks/*.sh
+```
+
+La section 3 dit ce qui a changé dans chaque fichier, et pourquoi.
+
+### Étape 3 : Le thème
+
+Poser le `globals.css` fourni dans `src/app/`, puis :
+
+```
+Lis src/app/globals.css. Configure next/font pour Instrument Serif et Instrument Sans,
+en les branchant sur les variables --font-display et --font-sans du thème.
+Ne charge pas les polices par un lien Google Fonts.
+```
+
+**Règle de token** : une valeur qui revient trois fois ou plus est un token. Un cas unique
+reste en valeur arbitraire (`text-[70px]`). Ne pas créer un token par valeur.
+
+### Étape 4 : Le modèle de contenu
+
+```
+Crée le type Project dans src/types, et un fichier par projet dans src/data/projects/.
+Un projet porte : slug, titre, accroche, type, statut, période, problème, rôle,
+décisions produit (liste), résultat, stack (liste), tags (liste), url de démo,
+url de dépôt, image de couverture, médias.
+Crée les 6 fichiers avec le contenu que je te donnerai, un par un.
+```
+
+### Étape 5 : Intégrer les pages
+
+Les maquettes sont déjà dans `maquettes/` : quatre pages en HTML autonome, avec leurs images
+et un `LISEZMOI.md`. Rien à exporter.
+
+```
+/write-ui
+```
+
+Le skill lit les maquettes et la section 1 de ce document, analyse, puis **présente un arbre
+de fichiers et s'arrête pour validation** avant d'écrire la moindre ligne. C'est cet arrêt
+qui compte : ne pas le sauter.
+
+### Étape 6 : La logique de filtre, avec ses tests
+
+```
+Écris d'abord les tests, dans src/logic/projects/filter/filter.test.ts, en Vitest,
+selon .claude/rules/tests-arrange-act-assert.md. Ils doivent couvrir :
+1. une recherche vide et le tag "Tous" renvoient tous les projets
+2. la recherche filtre sur le nom, sans tenir compte de la casse
+3. un tag ne renvoie que les projets qui le portent
+4. recherche et tag se combinent
+Puis écris filter.ts jusqu'à les faire passer au vert.
+```
+
+### Étape 7 : Le formulaire de contact
+
+```
+Lis la section 2 de docs/MISE-EN-ROUTE.md.
+Écris d'abord src/logic/contact/validation/validation.test.ts : champs obligatoires,
+format d'email, longueur minimale du message. Puis validation.ts.
+Crée ensuite la route src/app/api/contact/route.ts, qui valide à nouveau côté serveur
+et envoie le message à l'adresse lue dans la variable d'environnement CONTACT_EMAIL.
+L'adresse ne doit jamais atteindre le bundle client.
+Ajoute un champ piège masqué contre les robots.
+```
+
+### Étape 8 : Le lecteur vidéo
+
+Poser `VideoDemo.tsx` dans `src/components/ui/`, puis :
+
+```
+Branche VideoDemo sur la page de détail d'un projet, pour les projets qui ont une vidéo.
+Remplace la balise img par le composant Image de Next.js et configure ce qu'il faut.
+Utilise l'icône Play de lucide-react à la place du SVG écrit à la main.
+```
+
+### Étape 9 : Les finitions que la maquette ne peut pas faire
+
+```
+1. Sur la page Parcours, ajoute un IntersectionObserver qui passe en citron la puce de
+   la section visible dans la barre collante.
+2. Remplace les SVG écrits à la main par leurs équivalents lucide-react, en particulier
+   la flèche du bouton de retour en haut (ArrowUpIcon).
+3. Pour les ancres, utilise scroll-margin-top en CSS. La maquette utilise une ancre
+   décalée par position relative, qui était un contournement du canvas et n'a pas lieu
+   d'être ici.
+4. Ajoute scroll-behavior: smooth, sous garde prefers-reduced-motion.
+```
+
+### Étape 10 : CI, déploiement, revue
+
+```
+/setup-ci
+```
+```
+/setup-cd
+```
+```
+/review-code
+```
+Corriger les constats bloquants, puis `/open-pr`, et après CI verte `/merge-pr`.
+
+### Étape 11 : Le contrôle final
+
+L'étape 5 de `write-ui` a déjà fait la comparaison visuelle, la passe responsive et la passe
+accessibilité. Ce contrôle-ci est la relecture de fin, sur le site assemblé et déployé :
+
+```
+Lance le site en local et vérifie, avec Playwright :
+1. le rendu des quatre pages à 375, 768 et 1280 px, en comparant chacune à son fichier
+   de maquettes/, et signale tout écart de mise en page
+2. les comportements de la section 1 de docs/MISE-EN-ROUTE.md, un par un :
+   recherche, filtres, accordéons, navigation de sections, envoi du formulaire
+3. la console, en corrigeant toutes les erreurs et tous les avertissements
+4. qu'aucune adresse email en clair n'apparaît dans le bundle client
+```
+
+---
+
+## 6. Les pièges déjà rencontrés, et mesurés
+
+Ces points ont coûté du temps pendant la conception de la maquette. Ils sont là pour qu'ils
+n'en coûtent pas une deuxième fois.
+
+**Le citron ne fonctionne que sur fond sombre.** `#CFF245` donne 14,7:1 sur `#121211`, mais
+**1,2:1 sur un fond clair**. Si un mode clair revient un jour, l'accent doit être dédoublé :
+citron pour les aplats sombres, olive `#5A6B12` pour tout texte sur fond clair. C'est pour
+cette raison que le mode clair a été abandonné : il transformait l'identité du site.
+
+**Le gris secondaire est à son minimum.** `#85857C` donne 5,0:1 sur le fond. La valeur
+précédente, `#6E6E66`, tombait à 3,9:1 et a dû être remplacée. Ne pas l'assombrir.
+
+**Un contraste d'aplat et un contraste de texte ne sont pas le même seuil.** Un aplat doit
+atteindre 3:1 pour se détacher, un texte 4,5:1. Une couleur peut passer le premier et échouer
+au second.
+
+**Une barre collante de hauteur variable casse les ancres.** Quand les puces passaient à la
+ligne, la barre grandissait de 162 à 538 px selon la largeur, et le titre visé atterrissait
+derrière elle. Si une barre collante revient, sa hauteur doit être constante, ou le décalage
+d'ancre doit suivre par media query.
+
+**Les cibles tactiles sont à 44 px minimum**, y compris les puces de filtre.
+
+**Aucun arrondi sur les images.** La règle est déjà dans `globals.css`.
+
+---
+
+## 7. Ce qui reste non vérifié
+
+Les skills `setup-ci`, `setup-cd`, `open-pr`, `merge-pr` et `review-code`, ainsi que les
+hooks `lint.sh`, `fix-ci.sh` et `protect-tests.sh`, ont été **lus intégralement** le
+20 décembre. Les verdicts de la section 3 reposent donc sur leur code, plus sur leur
+description.
+
+**Une seule exception : l'agent `code-reviewer`.** Il n'a pas été ouvert. Comme les skills
+qui l'entourent, il compare probablement face à `dev` en dur, et peut mentionner les smokes
+ou Playwright. À vérifier en l'ouvrant, ou à faire corriger par Claude Code :
+
+```
+Lis .claude/agents/code-reviewer.md et signale tout ce qui suppose la branche dev,
+un backend, Vite, Notion, des tests e2e ou des smokes. Propose les corrections
+sans les appliquer.
+```
