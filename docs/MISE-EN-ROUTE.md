@@ -141,15 +141,15 @@ Service d'envoi : Resend s'intègre en quelques lignes sur Vercel. À décider a
 
 ---
 
-## 3. La configuration Claude Code : ce qui est fait, ce qui reste
+## 3. La configuration Claude Code : le relevé des décisions
 
-**Tout est déjà adapté.** Le dossier `docs/claude-a-remplacer/` contient les fichiers
-réécrits, avec l'arborescence de `.claude/`. Il suffit de copier son contenu par-dessus.
+**Tout est adapté, en place et vérifié.** Les fichiers réécrits ont été copiés dans
+`.claude/`, et le dossier `docs/claude-a-remplacer/` qui les portait n'existe plus.
 
-Cette section n'est donc plus une liste de travaux : c'est le relevé des décisions, pour
-qu'on sache pourquoi chaque fichier est dans l'état où il est.
+Cette section n'est pas une liste de travaux : c'est le relevé des décisions, pour qu'on
+sache pourquoi chaque fichier est dans l'état où il est.
 
-### Fourni réécrit, à copier
+### Réécrit pour ce projet
 
 | Fichier | Ce qui a changé |
 |---|---|
@@ -162,11 +162,13 @@ qu'on sache pourquoi chaque fichier est dans l'état où il est.
 | `rules/imports.md` | le câblage de l'alias passe de trois réglages Vite à un seul, `paths` dans `tsconfig.json` |
 | `rules/perimetre-frontend.md` | paragraphe backend retiré. **Ajout** : `.env.local` ne se recopie jamais ailleurs |
 | `rules/tests.md` | sections Backend et End-to-end retirées. **Ajout** : le périmètre réel, deux fonctions et sept tests |
-| `skills/write-ui/SKILL.md` | étape 1 remplacée : lit `maquettes/` au lieu d'appeler Figma. Toute la section MCP retirée. Étapes 2 à 5 conservées |
+| `skills/write-ui/SKILL.md` | étape 1 remplacée : lit `maquettes/` au lieu d'appeler Figma. Toute la section MCP retirée. Étapes 2 à 5 conservées. **Complété** : les rules `files.md`, `imports.md`, `code-naming.md`, `button.md` et `commentaires.md` y sont citées, et chaque compte de la maquette (4 pages, 15 expériences, 7 formations) est adossé à son fichier source pour servir de somme de contrôle |
 | `skills/setup-cd/SKILL.md` | **réécrit**, pas adapté : ses deux plus grosses sections étaient le piège des variables `VITE_` et l'auth cross-origin avec un backend Render. Vercel détecte Next.js tout seul, ce qui reste tient en cinq étapes |
 | `skills/open-pr/SKILL.md` | `dev` devient `main`, référence à Vite retirée, paragraphe e2e retiré |
 | `skills/merge-pr/SKILL.md` | **toute la moitié Notion retirée** : identifiant de base, extraction du token de branche, passage en `TO TEST`. Le garde-fou de merge est conservé, c'est ce qui valait la peine |
 | `skills/review-code/SKILL.md` | `dev` devient `main`, Notion et e2e retirés. **Ajout** : quatre zones à surveiller propres à ce projet, dont la fuite de l'adresse de contact côté client |
+| `skills/setup-ci/SKILL.md` | **le verdict précédent de ce document était faux.** Il annonçait « vérifié ligne à ligne, rien à y toucher », alors que 3 traces Kommit subsistaient : l'entrée « ticket Notion », l'exemple `CI kommit-backend`, et une question sur les niveaux de test proposant intégration et e2e. Corrigé : ce projet n'a que de l'unitaire Vitest sur `src/logic/`, écrit en dur. La règle Postgres / `DATABASE_URL` / migration est retirée, et les occurrences de branche sont passées à `main`. La question « vers quelle branche vont tes PR ? » disparaît aussi : la §0 et `open-pr` la fixent déjà, la poser créait un risque de divergence |
+| `agents/code-reviewer.md` | **absent des tableaux précédents, et jamais adapté.** Il comparait face à `dev`, une branche qui n'existait pas : `/review-code` aurait planté au premier usage. Corrigé : comparaison face à `main`, exemples de défauts refaits sur ce projet, résumé de `ui.md` inversé (il prescrivait shadcn, la rule l'interdit), les 12 rules citées au lieu de 6, et 8 points de vigilance propres à ce site remplaçant ceux qui visaient un backend et Better Auth |
 | `settings.json` | **c'est celui d'Eden, inchangé.** Il manquait au dossier copié : sans lui, aucun hook ne se déclenche |
 
 ### À garder tel quel, sans y toucher
@@ -176,7 +178,6 @@ qu'on sache pourquoi chaque fichier est dans l'état où il est.
 | `rules/commentaires.md` | ne dépend d'aucune stack |
 | `rules/pnpm.md` | idem |
 | `rules/tests-arrange-act-assert.md` | idem |
-| `skills/setup-ci/SKILL.md` | **vérifié ligne à ligne** : il lit les scripts réels du `package.json`, demande la branche cible au lieu de la coder en dur, et gère déjà les incompatibilités Node et TypeScript. Rien à y toucher |
 | `hooks/lint.sh` | **vérifié**. Fonctionne à une condition : accepter ESLint quand `create-next-app` le propose, sinon `pnpm lint` n'existe pas |
 | `hooks/fix-ci.sh` | surveille la CI et ouvre une session de correction. Indépendant de la stack |
 | `hooks/protect-tests.sh` | **ne pas le retirer** : il protège les tests pendant la session lancée par `fix-ci.sh`, qui l'active en posant `IS_FIX_CI_SESSION`. Les deux vont ensemble |
@@ -430,22 +431,3 @@ sur `<html>` via une classe, Tailwind pose les tokens `@theme` sur `:root`, qui 
 n'est pas garanti. Si `globals.css` gagne, `--font-display` vaut une chaîne littérale qui
 n'est chargée nulle part et le site retombe sur Georgia **sans le moindre message**. Toujours
 passer par un nom intermédiaire.
-
----
-
-## 7. Ce qui reste non vérifié
-
-Les skills `setup-ci`, `setup-cd`, `open-pr`, `merge-pr` et `review-code`, ainsi que les
-hooks `lint.sh`, `fix-ci.sh` et `protect-tests.sh`, ont été **lus intégralement** le
-20 décembre. Les verdicts de la section 3 reposent donc sur leur code, plus sur leur
-description.
-
-**Une seule exception : l'agent `code-reviewer`.** Il n'a pas été ouvert. Comme les skills
-qui l'entourent, il compare probablement face à `dev` en dur, et peut mentionner les smokes
-ou Playwright. À vérifier en l'ouvrant, ou à faire corriger par Claude Code :
-
-```
-Lis .claude/agents/code-reviewer.md et signale tout ce qui suppose la branche dev,
-un backend, Vite, Notion, des tests e2e ou des smokes. Propose les corrections
-sans les appliquer.
-```
