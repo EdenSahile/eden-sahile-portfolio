@@ -1,26 +1,26 @@
-import type { Metadata } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from 'next'
+import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
+import './globals.css'
 
 const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+  variable: '--font-instrument-serif',
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+})
 
 const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
-});
+  variable: '--font-instrument-sans',
+  subsets: ['latin'],
+})
 
 export const metadata: Metadata = {
-  title: "Eden Sahilé, AI Product Builder",
+  title: 'Eden Sahilé, AI Product Builder',
   description:
-    "AI Product Builder et Product Owner. Je transforme un besoin flou en produit IA qui tourne.",
-};
+    'AI Product Builder et Product Owner. Je transforme un besoin flou en produit IA qui tourne.',
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="fr"
@@ -28,5 +28,5 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
-  );
+  )
 }
