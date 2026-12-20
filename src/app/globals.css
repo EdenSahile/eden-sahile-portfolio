@@ -10,32 +10,32 @@
    pour un titre d'accueil. Ne pas créer un token par valeur.
 --------------------------------------------------------------------------- */
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   /* --- Couleurs -----------------------------------------------------------
      Générées en bg-*, text-*, border-*. Exemple : bg-canvas, text-ink.      */
 
-  --color-canvas:  #121211;  /* fond du site                                 */
-  --color-surface: #1D1D1A;  /* emplacements d'image, blocs en retrait       */
-  --color-hover:   #191917;  /* survol d'une ligne de la liste               */
+  --color-canvas: #121211; /* fond du site                                 */
+  --color-surface: #1d1d1a; /* emplacements d'image, blocs en retrait       */
+  --color-hover: #191917; /* survol d'une ligne de la liste               */
 
-  --color-ink:     #F2F2EE;  /* texte principal                              */
-  --color-prose:   #C9C9C1;  /* texte long des fiches projet                 */
-  --color-muted:   #B5B5AC;  /* texte secondaire                             */
-  --color-subtle:  #85857C;  /* libellés, métadonnées, texte des espaces     */
+  --color-ink: #f2f2ee; /* texte principal                              */
+  --color-prose: #c9c9c1; /* texte long des fiches projet                 */
+  --color-muted: #b5b5ac; /* texte secondaire                             */
+  --color-subtle: #85857c; /* libellés, métadonnées, texte des espaces     */
 
-  --color-rule:    #2A2A27;  /* filets de séparation                         */
-  --color-edge:    #3A3A35;  /* bordure des boutons secondaires              */
+  --color-rule: #2a2a27; /* filets de séparation                         */
+  --color-edge: #3a3a35; /* bordure des boutons secondaires              */
 
-  --color-accent:  #CFF245;  /* citron : boutons, filtre actif, liens        */
+  --color-accent: #cff245; /* citron : boutons, filtre actif, liens        */
 
   /* --- Polices ------------------------------------------------------------
      Générées en font-display et font-sans.
      À charger avec next/font, pas par un lien Google Fonts.                 */
 
   --font-display: var(--font-instrument-serif), Georgia, serif;
-  --font-sans:    var(--font-instrument-sans), system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
 
   /* --- Tailles de texte ---------------------------------------------------
      Le préfixe est --text-*, jamais --font-size-*.
@@ -45,12 +45,12 @@
      part, il ne sert qu'aux libellés en capitales espacées, qui se lisent plus
      grands qu'ils ne sont.                                                  */
 
-  --text-micro: 11px;  /* libellés en capitales, interlettrage 0.1em         */
-  --text-label: 13px;  /* libellés de section, tags, numéros                 */
-  --text-meta:  15px;  /* navigation, métadonnées, texte des listes          */
-  --text-body:  16px;  /* corps courant                                      */
-  --text-lead:  18px;  /* accroches et texte long des fiches projet          */
-  --text-stat:  46px;  /* les quatre chiffres du bandeau d'accueil           */
+  --text-micro: 11px; /* libellés en capitales, interlettrage 0.1em         */
+  --text-label: 13px; /* libellés de section, tags, numéros                 */
+  --text-meta: 15px; /* navigation, métadonnées, texte des listes          */
+  --text-body: 16px; /* corps courant                                      */
+  --text-lead: 18px; /* accroches et texte long des fiches projet          */
+  --text-stat: 46px; /* les quatre chiffres du bandeau d'accueil           */
 
   /* Les tailles de titre (62, 66, 70, 72px) sont propres à chaque page :
      elles restent en valeurs arbitraires, pas en tokens.                    */
@@ -63,7 +63,7 @@
 /* Le reset de Tailwind met les boutons en cursor: default. On le corrige une
    fois pour toutes plutôt que classe par classe. */
 button:not(:disabled),
-[role="button"]:not(:disabled) {
+[role='button']:not(:disabled) {
   cursor: pointer;
 }
 

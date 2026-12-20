@@ -1,0 +1,10 @@
+node_modules
+.next
+pnpm-lock.yaml
+
+# Les maquettes sont la référence visuelle : les reformater détruirait la source
+# contre laquelle on compare l'intégration.
+maquettes
+
+# Prose écrite et coupée à la main. Prettier réécrirait tous les retours à la ligne.
+*.md

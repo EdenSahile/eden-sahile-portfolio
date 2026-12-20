@@ -80,7 +80,9 @@ if (missingUnique.length > 0) {
 
 if (failures.length === 0) {
   console.log(`✓ Verrou de publication : rien à signaler.`)
-  console.log(`  0 marqueur « ${MARKER} », ${new Set(found).size} image(s) référencée(s) présente(s).`)
+  console.log(
+    `  0 marqueur « ${MARKER} », ${new Set(found).size} image(s) référencée(s) présente(s).`,
+  )
   process.exit(0)
 }
 

@@ -1,32 +1,32 @@
-"use client";
+'use client'
 
-import Image from "next/image";
-import { PlayIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import Image from 'next/image'
+import { PlayIcon } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 type VideoDemoProps = {
   /** La partie qui suit « v= » dans l'URL YouTube. */
-  videoId: string;
+  videoId: string
   /** La capture, dans public/. Exemple : /images/agent-n8n.jpg */
-  poster: string;
-  title: string;
-  label?: string;
-};
+  poster: string
+  title: string
+  label?: string
+}
 
 /** L'iframe n'est insérée qu'au clic : aucun cookie tiers avant. */
 export default function VideoDemo({
   videoId,
   poster,
   title,
-  label = "Lire la démo",
+  label = 'Lire la démo',
 }: VideoDemoProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
 
   // Le bouton cliqué disparaît avec son focus : sans ça le clavier repart du haut du document.
   useEffect(() => {
-    if (isPlaying) iframeRef.current?.focus();
-  }, [isPlaying]);
+    if (isPlaying) iframeRef.current?.focus()
+  }, [isPlaying])
 
   if (isPlaying) {
     return (
@@ -40,7 +40,7 @@ export default function VideoDemo({
           className="block size-full border-0"
         />
       </div>
-    );
+    )
   }
 
   return (
@@ -68,5 +68,5 @@ export default function VideoDemo({
         </span>
       </span>
     </button>
-  );
+  )
 }
