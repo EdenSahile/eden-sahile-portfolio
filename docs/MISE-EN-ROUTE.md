@@ -36,6 +36,16 @@ images. Les séparations se font au filet d'un pixel. C'est cette contrainte qui
 Cette section est le contrat. Si une de ces lignes n'est pas vraie dans le site intégré,
 l'intégration n'est pas finie.
 
+**Sur la liste des projets et les valeurs du filtre, c'est cette section qui fait foi, plus
+la maquette.** Les 2 ont divergé volontairement : `maquettes/projets.html` montre 6 projets
+dont un « Starter kit Claude Code » retiré depuis parce qu'il n'est pas finalisé, et des
+puces de filtre issues d'un vocabulaire de tags abandonné. La maquette garde la main sur
+**l'apparence**, elle ne l'a plus sur **ce contenu-là**. Un écart entre les 2 sur ces 2 points
+précis n'est pas une dérive d'intégration, c'est la mise à jour attendue.
+
+**Les 7 projets du site** : FlowDiff, StoryPilot AI, Maison Buna, Agent service client,
+Automatisation QA, Kommit, Crazy Burger.
+
 ### Commun aux quatre pages
 
 - **En-tête** : pastille citron avec un « E », nom « Eden Sahilé », navigation
@@ -70,12 +80,19 @@ l'intégration n'est pas finie.
 ### Projets (liste)
 
 - **Recherche par nom**, champ contrôlé, insensible à la casse.
-- **Filtre par tag**, sélection unique, valeurs : Tous, Agent IA, RAG, Claude Code,
-  Automatisation, Mission client, Outil interne. Le tag actif est en aplat citron, les autres
-  en contour. **Hauteur minimale 44 px** sur chaque puce.
+- **Filtre par tag**, sélection unique, valeurs : Tous, puis les 7 tags de
+  `src/data/tags.ts` dans leur ordre de déclaration : Produit IA, Agent IA, RAG,
+  Automatisation, Full stack, B2B, Code manuel. Le tag actif est en aplat citron, les autres
+  en contour. **Hauteur minimale 44 px** sur chaque puce. Aucun tag n'est vide et aucun projet
+  n'est sans tag : une puce qui ne renvoie rien est un défaut.
 - La recherche et le tag **se combinent**.
 - **État vide** quand aucun projet ne correspond.
-- Chaque ligne porte deux liens : « Voir la démo » et « En savoir plus ».
+- **Aucune image sur cette page, pour aucun projet**, comme la maquette : chaque ligne garde
+  son cadre vide en `bg-surface` bordé de `border-rule`. Remplir 3 cadres sur 7 donnerait une
+  page qui a l'air cassée. Les images restent sur l'accueil et sur les fiches détail.
+- Chaque ligne porte **« En savoir plus », toujours**, précédé des liens propres au projet
+  (`links`), de 0 à 3. Un projet sans lien n'affiche que « En savoir plus » : il n'y a pas
+  2 emplacements fixes.
 
 ### Détail d'un projet
 
@@ -395,6 +412,18 @@ Lance le site en local et vérifie, avec Playwright :
    recherche, filtres, accordéons, navigation de sections, envoi du formulaire
 3. la console, en corrigeant toutes les erreurs et tous les avertissements
 4. qu'aucune adresse email en clair n'apparaît dans le bundle client
+```
+
+**Deux vérifications bloquantes avant tout déploiement**, à passer en plus de ce qui précède :
+
+```
+1. grep -rn "À RÉDIGER" src/   doit ne rien renvoyer.
+   Tant qu'un marqueur subsiste, du texte de remplissage partirait en ligne.
+
+2. chaque fichier image référencé dans src/data/projects/ doit exister sur le disque.
+   Relever les chemins des champs cardImage et media[].src, et vérifier que
+   public/<chemin> existe pour chacun. Un chemin cassé passe au travers du grep
+   ci-dessus et ne se voit qu'une fois le site en ligne.
 ```
 
 ---
