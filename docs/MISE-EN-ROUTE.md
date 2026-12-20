@@ -390,6 +390,39 @@ Le skill lit les maquettes et la section 1 de ce document, analyse, puis **prés
 de fichiers et s'arrête pour validation** avant d'écrire la moindre ligne. C'est cet arrêt
 qui compte : ne pas le sauter.
 
+#### Les 2 vérifications à faire une fois le formulaire intégré
+
+Elles ne peuvent pas être faites à l'étape 6, parce que le composant n'existe pas encore.
+Elles ne sont donc pas des redites : **c'est ici, et seulement ici, qu'elles ont un sens.**
+
+**1. Relancer la preuve de non-fuite, après `pnpm build`.** Tant qu'aucun composant client
+n'importe la validation, la preuve passée à l'étape 6 est triviale. C'est à l'étape 8, quand
+le formulaire importe `validation.ts`, qu'un mauvais import peut entraîner la clé ou
+l'adresse dans le bundle. Les 4 recherches doivent toutes revenir vides :
+
+```
+grep -rl BREVO_API_KEY .next/static/
+grep -rl CONTACT_EMAIL .next/static/
+grep -rl CONTACT_SENDER_EMAIL .next/static/
+grep -rli edensahile .next/static/
+```
+
+Au moindre résultat, la cause est presque toujours la même : un `process.env` lu depuis un
+composant au lieu de la route, ou un module serveur importé par erreur dans un fichier
+`'use client'`.
+
+**2. Vérifier que le composant importe la MÊME fonction que la route, pas une copie.** Les 2
+imports doivent pointer le même fichier :
+
+```
+grep -rn "logic/contact/validation" src/
+```
+
+On attend exactement 2 résultats hors tests : `src/app/api/contact/route.ts` et le composant
+du formulaire. **Une fonction de validation réécrite dans le composant est un défaut
+bloquant** : les 2 copies divergeront, et le visiteur verra un formulaire accepté côté
+client puis refusé côté serveur, sans comprendre pourquoi.
+
 ### Étape 9 : Le lecteur vidéo
 
 Poser `VideoDemo.tsx` dans `src/components/ui/`, puis :
