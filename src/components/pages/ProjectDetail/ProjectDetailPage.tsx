@@ -23,7 +23,10 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-[1200px] px-[40px] pt-[40px]">
-        <Link href="/projets" className="inline-flex items-center gap-[10px] text-meta text-subtle">
+        <Link
+          href="/projets"
+          className="inline-flex min-h-6 items-center gap-[10px] text-meta text-subtle"
+        >
           <ArrowLeftIcon className="size-4" aria-hidden="true" />
           {PROJECTS_SCREEN.detail.backLabel}
         </Link>
