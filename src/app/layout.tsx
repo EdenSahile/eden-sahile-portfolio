@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
+import BackToTopButton from '@/components/ui/BackToTopButton'
+import Navbar from '@/components/ui/Navbar'
 import './globals.css'
 
 const instrumentSerif = Instrument_Serif({
@@ -26,7 +28,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="fr"
       className={`${instrumentSerif.variable} ${instrumentSans.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <span id="haut" className="block h-0" />
+        <Navbar />
+        {children}
+        <BackToTopButton />
+      </body>
     </html>
   )
 }
