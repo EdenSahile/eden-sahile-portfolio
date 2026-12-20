@@ -18,8 +18,8 @@ Le skill s'arrête là. Il ne merge pas.
 ## Étapes
 
 1. **Vérifier le point de départ.** `git status` et branche courante. S'il reste des changements non commités, le signaler et demander, sans commiter à la place de l'utilisateur.
-2. **Passer le verrou.** `pnpm lint`, puis `pnpm build` (qui inclut le typecheck en Next.js), puis `pnpm test` (Vitest, les tests colocalisés).
-   - **Script absent du `package.json`** (`Command "test" not found`) : sauter l'étape et le signaler dans le corps de la PR. Un outil pas encore installé n'est pas un verrou en échec.
+2. **Passer le verrou.** `pnpm lint`, puis `pnpm build` (qui inclut le typecheck en Next.js), puis `pnpm test` (Vitest, les tests colocalisés) **seulement si le script `test` existe dans `package.json`**. Lire le `package.json` avant de lancer, plutôt que lancer et rattraper l'erreur : une commande introuvable apparaîtrait dans la sortie du verrou et se lirait comme un rouge.
+   - **Script absent du `package.json`** : ne pas le lancer du tout, et le signaler dans le corps de la PR. Vitest n'arrive qu'à l'étape 5 du runbook, sur `feat/logique` : avant elle, l'absence de `pnpm test` est l'état normal du repo, pas un verrou en échec.
    - **Script présent mais rouge** : s'arrêter, rien n'est poussé.
 3. **Pousser.** `git push -u origin <branche>`.
 4. **Ouvrir la PR.** `gh pr create --base main --head <branche>`, titre clair et corps dérivé des commits de la branche. Afficher l'URL.

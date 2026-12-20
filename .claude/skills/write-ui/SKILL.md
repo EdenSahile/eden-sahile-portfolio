@@ -5,7 +5,7 @@ description: Intégrer les maquettes HTML du dossier maquettes/ en composants Re
 
 ## Entrée
 
-- Les **quatre pages du dossier `maquettes/`** à la racine du repo : `index.html`, `projets.html`, `projet-detail.html`, `parcours.html`, plus `maquettes/images/`.
+- Les **4 pages du dossier `maquettes/`** à la racine du repo : `index.html`, `projets.html`, `projet-detail.html`, `parcours.html`, plus `maquettes/images/`.
 - **`maquettes/LISEZMOI.md`**, qui dit comment les lire et ce qu'elles ne montrent pas.
 - **`docs/MISE-EN-ROUTE.md`, section 1**, qui décrit page par page les comportements que le HTML statique ne peut pas porter.
 
@@ -19,13 +19,15 @@ description: Intégrer les maquettes HTML du dossier maquettes/ en composants Re
 
 ## Étape 1 : Lire les maquettes
 
-Il n'y a rien à extraire ni à télécharger : les maquettes sont sur disque, en HTML autonome, générées depuis le canvas avec leurs données réelles déjà dépliées. Les quinze expériences et les sept formations de la page Parcours y sont écrites en dur.
+Il n'y a rien à extraire ni à télécharger : les maquettes sont sur disque, en HTML autonome, générées depuis le canvas avec leurs données réelles déjà dépliées. Les **15 expériences** et les **7 formations** de `maquettes/parcours.html` y sont écrites en dur.
+
+**Ces comptes sont des sommes de contrôle.** Si l'intégration produit 13 expériences au lieu de 15, c'est un écart à signaler, pas à combler. Chaque compte cité dans ce skill est adossé à son fichier source pour que la comparaison reste possible.
 
 1. Lire `maquettes/LISEZMOI.md` en premier.
-2. Lire les quatre fichiers HTML.
+2. Lire les 4 fichiers HTML.
 3. Lire la section 1 de `docs/MISE-EN-ROUTE.md`. **Elle fait foi pour tout ce qui bouge** : recherche, filtres, accordéons, navigation de sections, envoi du formulaire. Le HTML est figé dans son état par défaut et ne les montre pas.
 
-**Le HTML fait foi pour l'apparence, le runbook fait foi pour le comportement.** Aucune des deux sources ne se devine depuis l'autre.
+**Le HTML fait foi pour l'apparence, le runbook fait foi pour le comportement.** Aucune des 2 sources ne se devine depuis l'autre.
 
 ## Étape 2 : Analyser les maquettes
 
@@ -40,12 +42,12 @@ Avant d'écrire le moindre code, analyser le HTML et extraire :
 
 ### Planifier
 
-Lister les composants à créer, en séparant le réutilisable du spécifique. **Tout vit sous `src/components/`, avec exactement deux sous-dossiers, pas un de plus** (cf. `architecture-frontend.md`) :
+Lister les composants à créer, en séparant le réutilisable du spécifique. **Tout vit sous `src/components/`, avec exactement 2 sous-dossiers, pas un de plus** (cf. `architecture-frontend.md`) :
 
 - **`components/ui/`** : les génériques réutilisés par 2 écrans ou plus.
 - **`components/pages/<Page>/`** : la page et tous ses morceaux spécifiques.
 
-Rien à la racine de `src/`, pas de 3ᵉ dossier. Un en-tête ou un pied de page partagé par les quatre pages va dans `ui/` ; un bloc propre à un seul écran reste dans son dossier de page.
+Rien à la racine de `src/`, pas de 3ᵉ dossier. Un en-tête ou un pied de page partagé par les 4 pages va dans `ui/` ; un bloc propre à un seul écran reste dans son dossier de page.
 
 **Extraire tout composant réutilisable, systématiquement.** Dès qu'un élément apparaît 2 fois ou plus, l'extraire, paramétré par props. Garde-fou inverse : un bloc utilisé une seule fois et non générique reste local à sa page, pas de sur-découpage.
 
@@ -95,8 +97,13 @@ Puis **s'arrêter**, dans tous les cas : présenter le plan et **attendre la val
 - **Ne jamais recopier le HTML brut tel quel** dans un composant. Toujours passer par l'analyse de l'étape 2.
 - **Ne jamais arrondir une valeur.** `padding: 26px` ne devient pas `p-6`. Token s'il existe, valeur arbitraire sinon (`p-[26px]`). Un écart de 2 pixels répété partout donne un rendu qui ressemble à la maquette sans l'être.
 - **Reprendre la mise en page, ne pas la réécrire.** Le HTML est déjà sémantique et responsive, en flexbox qui se replie toute seule.
-- **Trois textes sont écrits à la main et se reprennent au mot près**, sans reformulation ni correction de style : le sous-titre de l'accueil, les trois paragraphes d'introduction du parcours, et les quinze descriptions de poste.
+- **3 textes sont écrits à la main et se reprennent au mot près**, sans reformulation ni correction de style : le sous-titre de l'accueil (`maquettes/index.html`), les 3 paragraphes d'introduction du parcours et les 15 descriptions de poste (`maquettes/parcours.html`).
 - **Les `<svg>` des maquettes sont à remplacer par leur icône Lucide**, pas à recopier (cf. `icones.md`).
 - **Zéro valeur de couleur en dur** si un token existe (cf. `ui.md`).
+- **`files.md`** — un composant par fichier, le fichier en PascalCase au nom exact du composant, export par défaut. Le composant d'écran prend le suffixe `Page` (`ParcoursPage.tsx`), son dossier non (`pages/Parcours/`).
+- **`imports.md`** — alias `@/` pour tout import interne, y compris vers un voisin du même dossier. Ni `./` ni `../` nulle part dans `src/`.
+- **`code-naming.md`** — le code est en anglais (`filterProjects`, `toggleSection`), les booléens en forme interrogative (`isFormValid`, `hasUnsavedChanges`). Les textes affichés restent en français et vivent dans `data/`.
+- **`button.md`** — ne pas écrire `cursor-pointer` dans un `className` : la règle globale de `globals.css` couvre déjà tout `<button>` et tout `role="button"`. Un `onClick` posé sur une `<div>` doit d'abord redevenir un vrai `<button>`.
+- **`commentaires.md`** — ne pas commenter ce que le JSX dit déjà. Un commentaire ne se justifie que pour un pourquoi non évident, et tient en une ligne.
 - **N'implémenter que les comportements décrits.** Ne jamais inventer d'animation que la maquette ne montre pas : pas d'apparition au défilement, pas de parallaxe, pas de compteur animé.
 - **Si l'intention n'est pas déductible** (ce qui doit s'étirer ou rester fixe, un espacement volontaire ou accidentel) : **s'arrêter et demander**, ne pas combler par une devinette.
