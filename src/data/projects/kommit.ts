@@ -9,9 +9,17 @@ const kommit: Project = {
   buildApproach:
     '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',
   links: [
-    { label: 'Voir la démo', url: 'https://kommit-frontend-eden-dev.vercel.app' },
-    { label: 'Dépôt frontend', url: 'https://github.com/EdenSahile/kommit-frontend-solo' },
-    { label: 'Dépôt backend', url: 'https://github.com/EdenSahile/kommit-backend-solo' },
+    { kind: 'demo', label: 'Voir la démo', url: 'https://kommit-frontend-eden-dev.vercel.app' },
+    {
+      kind: 'repo',
+      label: 'Dépôt frontend',
+      url: 'https://github.com/EdenSahile/kommit-frontend-solo',
+    },
+    {
+      kind: 'repo',
+      label: 'Dépôt backend',
+      url: 'https://github.com/EdenSahile/kommit-backend-solo',
+    },
   ],
   detail: {
     tagline:

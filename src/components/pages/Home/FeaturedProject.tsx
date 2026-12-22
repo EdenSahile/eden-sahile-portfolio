@@ -9,7 +9,7 @@ type FeaturedProjectProps = {
 }
 
 export default function FeaturedProject({ project }: FeaturedProjectProps) {
-  const demo = project.links.find((link) => link.label === HOME.featured.demoLabel)
+  const demo = project.links.find((link) => link.kind === 'demo')
 
   return (
     <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-[40px] pt-[72px] pb-[72px]">

@@ -8,7 +8,7 @@ const automatisationQa: Project = {
   tags: ['Automatisation'],
   buildApproach:
     '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',
-  links: [{ label: 'Voir le schéma', url: '[À RÉDIGER]' }],
+  links: [{ kind: 'article', label: 'Voir le schéma', url: '[À RÉDIGER]' }],
   detail: {
     tagline:
       '[À RÉDIGER] Accroche de la fiche détail, une phrase un peu plus longue que celle de la carte, qui pose ce que fait le projet.',

@@ -2,7 +2,11 @@
 export type ProjectTag =
   'Produit IA' | 'Agent IA' | 'RAG' | 'Automatisation' | 'Full stack' | 'B2B' | 'Code manuel'
 
+/** Ce que le lien ouvre. Le comportement se décide là-dessus, jamais sur le libellé. */
+export type ProjectLinkKind = 'demo' | 'repo' | 'article'
+
 export type ProjectLink = {
+  kind: ProjectLinkKind
   label: string
   url: string
 }
