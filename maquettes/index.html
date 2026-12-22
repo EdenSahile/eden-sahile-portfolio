@@ -8,9 +8,9 @@
 body{margin:0;background:#121211;font-family:'Instrument Sans',system-ui,sans-serif}
 a{color:#F2F2EE;text-decoration:none}
 a:hover{color:#CFF245}
-.vignette div,.vignette img{transition:border-color .2s ease}
-.vignette:hover div,.vignette:hover img{border-color:#CFF245}
-@media (prefers-reduced-motion: reduce){.vignette div,.vignette img{transition:none}}
+.vignette{display:block;height:270px;overflow:hidden;border:2px solid #2A2A27;box-sizing:border-box;transition:border-color .2s ease}
+.vignette:hover{border-color:#CFF245}
+@media (prefers-reduced-motion: reduce){.vignette{transition:none}}
 </style>
 </head>
 <body>
@@ -69,11 +69,11 @@ a:hover{color:#CFF245}
 
   </section>
 
-  <section aria-label="Aperçu des projets" style="max-width: 1200px; margin: 0 auto; padding: 0 40px; height: 270px; overflow: hidden; margin-top: 23px">
+  <section aria-label="Aperçu des projets" style="max-width: 1200px; margin: 0 auto; padding: 0 40px; margin-top: 23px">
     <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:22px">
-      <a class="vignette" href="projet-detail.html" style="display:block"><img src="images/flowdiff-tableau-de-bord.png" alt="FlowDiff, tableau de bord pour les libraires" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border:1px solid #2A2A27;box-sizing:border-box"></a>
-      <a class="vignette" href="projet-detail.html" style="display:block"><img src="images/storypilot-redaction-brief.png" alt="StoryPilot AI, écran de rédaction d'un brief" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border:1px solid #2A2A27;box-sizing:border-box"></a>
-      <a class="vignette" href="projet-detail.html" style="display:block"><img src="images/maison-buna-devis.png" alt="Maison Buna, formulaire de demande de devis" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border:1px solid #2A2A27;box-sizing:border-box"></a>
+      <a class="vignette" href="projet-detail.html"><img src="images/flowdiff-tableau-de-bord.png" alt="FlowDiff, tableau de bord pour les libraires" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top"></a>
+      <a class="vignette" href="projet-detail.html"><img src="images/storypilot-redaction-brief.png" alt="StoryPilot AI, écran de rédaction d'un brief" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top"></a>
+      <a class="vignette" href="projet-detail.html"><img src="images/maison-buna-devis.png" alt="Maison Buna, formulaire de demande de devis" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top"></a>
     </div>
   </section>
 
