@@ -8,7 +8,9 @@ export default function CareerIntro() {
         <h1 className="font-display text-[72px] leading-[1.04] font-normal tracking-[-0.015em]">
           {CAREER.heading}
         </h1>
-        {/* La maquette sépare les paragraphes par un <br> vide, soit 18 × 1,7. */}
+        {/* 30.6px = la hauteur d'une ligne vide en 18px interligne 1,7, telle que la maquette
+            la produit par un <div><br></div>. Ne pas arrondir, et ne pas écrire 1.7em :
+            em se résoudrait sur la police du conteneur, pas sur celle des paragraphes. */}
         <div className="flex flex-col gap-[30.6px]">
           {CAREER.intro.map((paragraph) => (
             <p key={paragraph.slice(0, 40)} className="m-0 text-lead leading-[1.7] text-muted">
