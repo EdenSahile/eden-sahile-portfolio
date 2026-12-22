@@ -57,8 +57,16 @@ Automatisation QA, Kommit, Crazy Burger.
 - **Bouton de retour en haut** : carré de 48 px, arrondi 10 px, fixé en bas à droite à 28 px
   des bords, fond citron, flèche sombre. En React, utiliser `ArrowUpIcon` de `lucide-react`,
   **pas** le SVG dessiné à la main dans la maquette (règle `icones.md`).
-- **Pied de page** : phrase en serif, puis deux boutons, « Me contacter » plein citron et
-  « Voir mes projets » en contour.
+- **Pied de page** : il n'est **pas commun aux 4 pages**, contrairement à ce que ce document
+  affirmait. Les maquettes en montrent **2 différents, sur 2 pages seulement** :
+  - `parcours.html` : phrase en serif « Disponible pour un CDI. », puis 2 boutons,
+    « Me contacter » plein citron et « Voir mes projets » en contour ;
+  - `projet-detail.html` : une navigation entre projets, « Tous les projets » à gauche et
+    « Projet suivant, <nom> » à droite.
+  - `index.html` et `projets.html` n'ont **aucun** pied de page.
+  Ce sont donc 2 composants distincts, chacun dans son dossier d'écran, et non un
+  composant de `ui/`. Un relecteur qui trouve un pied de page absent de l'accueil ne
+  signale pas une dérive : c'est la maquette.
 
 ### Accueil
 
@@ -552,6 +560,7 @@ eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 | L'**identifiant YouTube** de la démo de l'agent de service client, et son **image d'affiche** | `agentServiceClient.ts`, champ `detail.media` | la fiche n'a pas de bloc vidéo. `detail.media` reste un tableau **vide**, volontairement : un identifiant marqué `[À RÉDIGER]` afficherait une iframe en erreur au milieu de la fiche, et l'affiche n'existe pas non plus |
 | La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc `pnpm check:publication` interrompt le build Vercel |
 | La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
+| Un **portrait en plus grande définition** que le 400 × 400 actuel | `career.ts`, champ `portrait` | affiché à 260 px, le fichier de 400 px ne couvre pas un écran Retina, qui en demande 520. Le flou se verra sur la page Parcours |
 | Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets, elle, n'affiche d'image pour personne (§1), donc elle n'est pas concernée |
 
 Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
@@ -563,6 +572,26 @@ les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destin
 
 Distinct de la §7 : celle-ci se vide à mesure qu'Eden fournit des fichiers, celle-là porte des
 corrections à faire dans `.claude/`. Aucune n'est urgente, aucune ne doit se perdre.
+
+### L'arbitrage d'un `AccordionRow` partagé n'a été tenu qu'à moitié
+
+**Ce n'est pas un confort de relecture, c'est une intention annoncée puis perdue.** Au plan de
+l'étape 8, le point d'arbitrage 3 posait un `AccordionRow` unique « pour que la panne soit au
+même endroit pour les 2 » listes, et cet arbitrage a été validé.
+
+Il ne l'est qu'à moitié dans le code livré. `AccordionRow.tsx` porte bien le rendu de la
+ligne, le marqueur, `aria-expanded`, `aria-controls` et le `hidden="until-found"`. Mais **la
+mécanique d'ouverture, elle, est recopiée à l'identique** dans
+`src/components/pages/Career/ExperienceList.tsx` (lignes 16-23) et
+`src/components/pages/Career/TrainingList.tsx` (lignes 11-18) : même `Set` d'identifiants,
+même fonction `toggle`, même façon d'ajouter ou de retirer une clé.
+
+Conséquence concrète : une correction sur l'ouverture doit être faite **2 fois**, et rien ne
+signale l'oubli de la seconde. C'est exactement ce que l'arbitrage voulait éviter.
+
+**À faire** : sortir l'état d'ouverture dans un hook partagé du dossier `Career/`, que les 2
+listes appellent, en laissant à chacune ce qui lui est propre, les boutons « Tout déplier » et
+« Tout replier » n'existant que pour les expériences.
 
 ### La grille de gravité de `code-reviewer.md` sous-estime l'accessibilité
 

@@ -1,0 +1,73 @@
+import { ArrowRightIcon } from 'lucide-react'
+import ContactForm from '@/components/pages/Home/ContactForm'
+import FeaturedProject from '@/components/pages/Home/FeaturedProject'
+import ProjectThumbnails from '@/components/pages/Home/ProjectThumbnails'
+import StatBand from '@/components/pages/Home/StatBand'
+import ButtonLink from '@/components/ui/ButtonLink'
+import { HOME } from '@/data/home'
+import { PROJECT_LIST } from '@/data/projectList'
+
+export default function HomePage() {
+  const [featured] = PROJECT_LIST
+  const thumbnails = PROJECT_LIST.filter((project) => project.cardImage).slice(0, 3)
+  const [leftStats, rightStats] = [HOME.stats.slice(0, 2), HOME.stats.slice(2)]
+
+  return (
+    <main className="flex-1">
+      <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-[40px] pt-[76px] pb-[56px]">
+        <StatBand stats={[...leftStats]} />
+
+        <div className="flex min-w-0 flex-[999_1_520px] flex-col items-center gap-[26px] text-center">
+          <h1 className="max-w-[17ch] font-display text-[70px] leading-[1.06] font-normal tracking-[-0.015em]">
+            {HOME.title.lead}
+            <em className="text-accent">{HOME.title.emphasis}</em>
+            <span className="text-accent">{HOME.title.period}</span>
+          </h1>
+          <p className="max-w-[50ch] text-lead leading-[1.65] text-muted">{HOME.subtitle}</p>
+          <div className="flex flex-wrap justify-center gap-[14px] pt-[4px]">
+            {HOME.ctas.map((cta) => (
+              <ButtonLink
+                key={cta.href}
+                href={cta.href}
+                size="cta"
+                variant={cta.variant === 'solid' ? 'solid' : 'outline'}
+              >
+                {cta.label}
+              </ButtonLink>
+            ))}
+          </div>
+        </div>
+
+        <StatBand stats={[...rightStats]} />
+      </section>
+
+      <ProjectThumbnails projects={thumbnails} />
+
+      <FeaturedProject project={featured} />
+
+      <section id="contact" className="mx-auto max-w-[1200px] px-[40px] pb-[96px]">
+        <div className="flex flex-wrap items-start gap-[72px] border-t border-rule pt-[56px]">
+          <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-[20px]">
+            <h2 className="font-display text-[44px] leading-[1.08] font-normal tracking-[-0.02em]">
+              {HOME.contact.heading}
+            </h2>
+            <p className="text-body leading-[1.7] text-muted">{HOME.contact.intro}</p>
+            <a
+              href={HOME.contact.linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-[8px] self-start border-b border-accent pb-[2px] text-body font-medium text-accent"
+            >
+              {HOME.contact.linkedin.label}
+              <ArrowRightIcon className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="min-w-0 flex-[999_1_420px]">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}

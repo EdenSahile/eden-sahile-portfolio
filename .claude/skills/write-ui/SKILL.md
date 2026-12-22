@@ -90,7 +90,9 @@ Puis **s'arrêter**, dans tous les cas : présenter le plan et **attendre la val
 4. **Passe accessibilité** : `aria-label` sur les boutons d'icône, `alt` sur les images, `type` sur les boutons, navigation au clavier, focus visible.
 5. **Audit console** : corriger toutes les erreurs et tous les avertissements.
 6. **Vérifier les comportements** de la section 1 du runbook, un par un.
-7. **Vérifier qu'aucun secret n'a fui** : `grep -r "edensahile" .next/static/` ne doit rien remonter.
+7. **Vérifier qu'aucune adresse email n'a fui** : `grep -rhoE '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}' .next/static/ | sort -u` ne doit renvoyer que le placeholder `camille.dupont@exemple.fr` du champ email, et rien d'autre.
+
+   **Ne pas chercher « edensahile »** : le slug du profil LinkedIn est affiché volontairement sur l'accueil et entre donc dans le bundle par `src/data/home.ts`. Ce contrôle-là crierait au loup à chaque passage. C'est une **adresse email** qu'on traque, pas un nom.
 
 ## Règles pendant la conversion
 

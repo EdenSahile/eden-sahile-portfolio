@@ -11,8 +11,8 @@ const flowdiff: Project = {
   buildApproach:
     '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',
   links: [
-    { label: 'Voir la démo', url: 'https://flowdiff-demo-app.vercel.app' },
-    { label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/FlowDiff' },
+    { kind: 'demo', label: 'Voir la démo', url: 'https://flowdiff-demo-app.vercel.app' },
+    { kind: 'repo', label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/FlowDiff' },
   ],
   cardImage: '/images/flowdiff-tableau-de-bord.png',
   detail: {
@@ -44,13 +44,9 @@ const flowdiff: Project = {
       'Claude',
       'Vercel',
     ],
-    media: [
-      {
-        kind: 'image',
-        src: '/images/flowdiff-tableau-de-bord.png',
-        alt: 'Tableau de bord de FlowDiff',
-      },
-    ],
+    // L'image principale est affichée en bandeau depuis cardImage : la répéter
+    // ici la ferait apparaître 2 fois sur la même fiche.
+    media: [],
   },
 }
 

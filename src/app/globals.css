@@ -46,6 +46,7 @@
      grands qu'ils ne sont.                                                  */
 
   --text-micro: 11px; /* libellés en capitales, interlettrage 0.1em         */
+  --text-field: 12px; /* libellés de champ et de filtre, interlettrage 0.09em */
   --text-label: 13px; /* libellés de section, tags, numéros                 */
   --text-meta: 15px; /* navigation, métadonnées, texte des listes          */
   --text-body: 16px; /* corps courant                                      */

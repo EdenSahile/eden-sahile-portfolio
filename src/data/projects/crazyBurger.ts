@@ -8,7 +8,7 @@ const crazyBurger: Project = {
   tags: ['Code manuel'],
   buildApproach:
     '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',
-  links: [{ label: 'Voir la démo', url: 'https://crazy-burger-plum.vercel.app' }],
+  links: [{ kind: 'demo', label: 'Voir la démo', url: 'https://crazy-burger-plum.vercel.app' }],
   detail: {
     tagline:
       '[À RÉDIGER] Accroche de la fiche détail, une phrase un peu plus longue que celle de la carte, qui pose ce que fait le projet.',
