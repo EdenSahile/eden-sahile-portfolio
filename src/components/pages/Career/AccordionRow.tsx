@@ -1,6 +1,7 @@
 'use client'
 
 import { MinusIcon, PlusIcon } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 
 type AccordionRowProps = {
@@ -23,6 +24,27 @@ export default function AccordionRow({
   children,
   panelId,
 }: AccordionRowProps) {
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+
+    // React réduit hidden à un booléen et n'émet pas « until-found » : on pose la
+    // valeur nous-mêmes après l'hydratation. Le rendu serveur garde le hidden
+    // booléen, sinon tout s'afficherait déplié le temps du chargement.
+    if (!isOpen) panel.setAttribute('hidden', 'until-found')
+
+    // Au Ctrl+F, le navigateur déplie lui-même et retire l'attribut. Sans ça, l'état
+    // React resterait sur « fermé » et le marqueur afficherait + sur un panneau ouvert.
+    const followBrowser = () => {
+      if (!isOpen) onToggle()
+    }
+
+    panel.addEventListener('beforematch', followBrowser)
+    return () => panel.removeEventListener('beforematch', followBrowser)
+  }, [isOpen, onToggle])
+
   return (
     <div className="border-t border-rule">
       <button
@@ -39,14 +61,23 @@ export default function AccordionRow({
         </span>
       </button>
 
-      {isOpen ? (
-        <div id={panelId} className="flex flex-wrap gap-[40px] pb-[26px]">
-          <span aria-hidden="true" className="block w-[220px] flex-[0_0_220px]" />
-          <div className="min-w-0 flex-[999_1_380px] text-body leading-[1.7] whitespace-pre-line text-prose">
-            {children}
-          </div>
+      {/*
+        Le panneau reste dans le DOM même replié : l'id visé par aria-controls existe
+        donc toujours, et le Ctrl+F trouve le texte d'une expérience repliée. Un
+        navigateur qui ignore la valeur « until-found » applique quand même le
+        `hidden`, donc le repli est préservé.
+      */}
+      <div
+        ref={panelRef}
+        id={panelId}
+        hidden={!isOpen}
+        className="flex flex-wrap gap-[40px] pb-[26px]"
+      >
+        <span aria-hidden="true" className="block w-[220px] flex-[0_0_220px]" />
+        <div className="min-w-0 flex-[999_1_380px] text-body leading-[1.7] whitespace-pre-line text-prose">
+          {children}
         </div>
-      ) : null}
+      </div>
     </div>
   )
 }
