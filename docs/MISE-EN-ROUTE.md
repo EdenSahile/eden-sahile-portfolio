@@ -44,8 +44,24 @@ puces de filtre issues d'un vocabulaire de tags abandonné. La maquette garde la
 **l'apparence**, elle ne l'a plus sur **ce contenu-là**. Un écart entre les 2 sur ces 2 points
 précis n'est pas une dérive d'intégration, c'est la mise à jour attendue.
 
-**Les 7 projets du site** : FlowDiff, StoryPilot AI, Maison Buna, Agent service client,
-Automatisation QA, Kommit, Crazy Burger.
+**Les 4 projets en ligne**, dans l'ordre d'affichage : FlowDiff, StoryPilot AI, Maison Buna,
+Automatisation QA. Les 3 premiers sont ceux de la bande de vignettes de l'accueil.
+
+**3 projets attendent leur rédaction** et ne sont pas dans le site : Agent service client,
+Kommit et Crazy Burger. Leurs fichiers n'ont pas été supprimés, ils vivent dans
+`docs/fiches-a-rediger/`, parce que leurs tags, leurs liens et leurs noms sont déjà justes :
+seuls leurs textes manquent. Les remettre en ligne tient en 2 gestes, déplacer le fichier
+dans `src/data/projects/` et l'ajouter à `PROJECT_LIST`.
+
+Le site est donc parti avec 4 projets plutôt que d'attendre les 7. Le verrou de publication
+refusait toute mise en ligne tant qu'un marqueur `[À RÉDIGER]` subsistait dans `src/`, et
+sortir ces 3 fiches de `src/` est ce qui l'a fait passer au vert, sans rien publier
+d'inachevé.
+
+**Les puces de filtre se déduisent des projets réellement présents**, et non de
+`PROJECT_TAGS`, qui ne donne plus que l'ordre d'affichage. Sans ça, « Agent IA » et « Code
+manuel » afficheraient des boutons qui ne renvoient aucun projet. Les puces reviendront
+d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 
 ### Commun aux quatre pages
 
@@ -89,11 +105,15 @@ Automatisation QA, Kommit, Crazy Burger.
 ### Projets (liste)
 
 - **Recherche par nom**, champ contrôlé, insensible à la casse.
-- **Filtre par tag**, sélection unique, valeurs : Tous, puis les 7 tags de
-  `src/data/tags.ts` dans leur ordre de déclaration : Produit IA, Agent IA, RAG,
-  Automatisation, Full stack, B2B, Code manuel. Le tag actif est en aplat citron, les autres
-  en contour. **Hauteur minimale 44 px** sur chaque puce. Aucun tag n'est vide et aucun projet
-  n'est sans tag : une puce qui ne renvoie rien est un défaut.
+- **Filtre par tag**, sélection unique, valeurs : Tous, puis **les seuls tags portés par un
+  projet présent**, dans l'ordre de déclaration de `src/data/tags.ts` : Produit IA, Agent IA,
+  RAG, Automatisation, Full stack, B2B, Mission client, Code manuel. `PROJECT_TAGS` donne
+  l'ordre, pas la liste. Le tag actif est en aplat citron, les autres en contour. **Hauteur
+  minimale 44 px** sur chaque puce. Aucun projet n'est sans tag, et **une puce qui ne renvoie
+  rien est un défaut** : c'est la raison même pour laquelle les puces se déduisent des projets.
+  Avec les 4 projets en ligne, 6 puces s'affichent : Produit IA, RAG, Automatisation,
+  Full stack, B2B et Mission client. Manquent donc Agent IA et Code manuel, qui reviendront
+  avec les 3 fiches.
 - La recherche et le tag **se combinent**.
 - **État vide** quand aucun projet ne correspond.
 - **Aucune image sur cette page, pour aucun projet**, comme la maquette : chaque ligne garde
