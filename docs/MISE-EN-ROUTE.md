@@ -631,3 +631,69 @@ site. Une régression d'accessibilité tombe donc mécaniquement en bas du class
 (focus perdu ou invisible, nom accessible absent, cible sous 44 px, transition hors
 `prefers-reduced-motion`) **n'est jamais 💡**. Il vaut au minimum ⚠️, et ⛔ quand il rend une
 fonction inutilisable au clavier ou au lecteur d'écran.
+
+### Deux conventions d'apostrophe cohabitent dans `src/`
+
+Relevé le 22/12/2026, en ne comptant que le contenu réel et pas le texte de remplissage
+encore marqué `[À RÉDIGER]` :
+
+| Emplacement | Droites `'` | Courbes `’` |
+| --- | --- | --- |
+| `src/data/`, hors `projects/` | **104** | 3 |
+| `src/data/projects/` | 1 | **20** |
+
+**Les maquettes écrivent droit** : 102 droites contre 3 courbes sur les 4 fichiers de
+`maquettes/`, aucune entité `&rsquo;` qui en cacherait, et `projet-detail.html` compte
+16 droites et aucune courbe.
+
+**Et les textes des fiches en viennent.** En normalisant les apostrophes avant de comparer,
+9 des 11 chaînes de 40 caractères ou plus de `flowdiff.ts` se retrouvent mot pour mot dans
+`maquettes/projet-detail.html`. Les 20 courbes de `src/data/projects/` ne sont donc pas une
+convention des fiches : c'est un **artefact de recopie**, le même que le `\u2019` de
+`src/data/career.ts` corrigé au commit `467d669`.
+
+**La justification n'est ni la recherche, ni l'homogénéité : c'est la fidélité à la source.**
+L'argument de la recherche a été testé et réfuté le 22/12/2026, Chrome normalise les
+apostrophes avant de comparer et les 4 combinaisons se trouvent. Ce qui tranche est la règle
+déjà posée au point 3 de la section 2 : les textes écrits par Eden **se reprennent au mot
+près**. Une apostrophe changée à la recopie est un écart à cette règle, pas un choix de style.
+
+**À faire, à la toute fin, une fois les 7 fiches rédigées** : ramener les 20 courbes de
+`src/data/projects/` sur la droite `'`. Le reste de `src/data/` est déjà conforme, `career.ts`
+compris. Le faire plus tôt serait du travail jeté, puisque 6 des 7 fiches vont être réécrites.
+
+**D'ici là, écrire les nouvelles fiches en apostrophes droites**, pour ne pas creuser l'écart.
+
+**Ce n'est pas une reformulation, c'est de la typographie.** Aucun mot des textes ne change,
+seul le caractère de l'apostrophe. La règle du mot à mot n'est donc pas enfreinte par cette
+passe, elle en est au contraire la raison.
+
+**Le piège, pour la passe elle-même** : chercher une phrase avec sa courbe dans un fichier qui
+l'écrit droite ne renvoie rien, et fait conclure à tort que le texte n'y est pas. Constaté le
+22/12/2026 : `grep -c "J’ai mené le cadrage" maquettes/projet-detail.html` rend 0, la même
+recherche avec une droite rend 1. **Normaliser les apostrophes avant toute comparaison.**
+
+### Un test muet n'est pas une réponse
+
+**Avant de conclure qu'une chose est absente, prouver que le test sait la trouver.** Un `grep`
+qui rend zéro doit d'abord être essayé sur une chaîne dont on sait qu'elle est présente. Tant
+que ce contrôle n'a pas été fait, « rien trouvé » et « le test ne cherche pas au bon endroit »
+sont indiscernables.
+
+C'est arrivé **4 fois** sur ce projet, et chaque fois un test muet a été pris pour une réponse :
+
+| Le test | Ce qu'il semblait dire | Ce qu'il disait vraiment |
+| --- | --- | --- |
+| `$?` lu derrière un tube | le script sort en 0 | le code lu était celui de `head`, pas celui de la commande |
+| `prettier --check` sur un `.md` | le fichier est conforme | `*.md` est dans `.prettierignore`, il n'a pas été lu |
+| `prettier --list-different` | rien à reformater | même angle mort, la sortie est vide dans les 2 cas |
+| `grep` d'une phrase jamais lue | le texte n'est pas dans la maquette | la phrase cherchée n'existait nulle part, elle avait été supposée |
+
+Les 2 parades, à appliquer avant de conclure :
+
+- **Un témoin positif.** Chercher d'abord quelque chose dont la présence est certaine. Si le
+  témoin ne ressort pas, c'est l'outil qui est en cause, pas le contenu.
+- **La commande qui ne laisse pas de doute.** `prettier --file-info <fichier>` répond
+  explicitement `"ignored": true` ou `false`, là où `--check` et `--list-different` restent
+  muets dans les 2 cas. Pour un code de sortie, écrire la sortie dans un fichier avant de lire
+  `$?`, jamais derrière un tube.
