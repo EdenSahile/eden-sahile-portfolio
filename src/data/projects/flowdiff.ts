@@ -8,8 +8,7 @@ const flowdiff: Project = {
   featuredTagline:
     'Plateforme B2B de commande de livres pour libraires. Remises croisées, TVA du livre, règles de commandabilité, messages EDI EDIFACT. Assistant RAG en cours d’intégration.',
   tags: ['B2B', 'Full stack'],
-  buildApproach:
-    '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',
+  buildApproach: 'Conçu et piloté avec Claude Code.',
   links: [
     { kind: 'demo', label: 'Voir la démo', url: 'https://flowdiff-demo-app.vercel.app' },
     { kind: 'repo', label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/FlowDiff' },
