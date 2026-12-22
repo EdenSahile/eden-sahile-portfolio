@@ -11,6 +11,7 @@ description: Merge la PR de la branche courante vers main, puis ramène le local
 
 - La **confirmation du merge**, avec le numéro de la PR et le sort de la branche, en local comme sur `origin`.
 - L'**endroit où se trouve l'utilisateur à la fin** : branche courante, accord avec `origin/main`, et commit sur lequel il est posé.
+- L'**état du déploiement de production** déclenché par le merge, quand un projet Vercel est lié.
 
 ---
 
@@ -48,13 +49,70 @@ Aucun merge sans accord explicite **pour cette PR précise**.
 
    **La suppression de la branche locale peut échouer** sans que le merge en souffre, par exemple si des modifications non commitées s'y trouvaient. Dans ce cas, le dire dans la Restitution au lieu de l'annoncer comme faite.
 
+6. **Lire le déploiement de production déclenché par le merge.** Un merge sur `main` lance un déploiement Vercel. Il n'est pas instantané : laisser une trentaine de secondes, puis lire son état. `vercel` résout le projet depuis `.vercel/`, il n'y a pas à le nommer :
+
+   ```
+   vercel ls --environment production
+   ```
+
+   La première ligne du tableau est le déploiement le plus récent. **Ne jamais annoncer un déploiement, une URL ou un site qui répond sans avoir lu cette sortie.** 3 états, 3 restitutions :
+
+   - **`● Ready`** : le site est en ligne. Donner l'URL de production et vérifier qu'elle répond vraiment, au lieu de le supposer :
+
+     ```
+     curl -s -o /dev/null -w '%{http_code}' https://<projet>.vercel.app/
+     ```
+
+     Donner l'**alias court** `<projet>.vercel.app`, pas l'URL générée qui porte un identifiant de build : la protection de déploiement laisse l'alias public et renvoie un `302` sur l'URL générée. Donner la seconde ferait croire à une panne.
+
+   - **`● Error`** : le build a échoué. Lire pourquoi avant de conclure, avec `vercel inspect <url-du-déploiement> --logs`. **Si c'est `checkPublication` qui a refusé, c'est le comportement attendu** tant que des marqueurs `[À RÉDIGER]` subsistent : le dire comme un état normal, pas comme une panne, et ne jamais proposer de contourner le verrou. Si c'est autre chose, montrer la ligne d'erreur réelle.
+
+   - **`● Building`, `● Queued`** : le build tourne encore. Le dire, donner l'URL d'inspection, et **n'affirmer ni succès ni échec**. Relancer la commande ou rendre la main, jamais deviner.
+
+   **Si aucun projet n'est lié** (pas de dossier `.vercel/`, ou `vercel whoami` ne répond pas), le dire en une ligne et s'arrêter là. Le merge a eu lieu de toute façon : l'absence de déploiement ne le remet pas en cause.
+
 ## Restitution
 
-2 lignes, toujours : ce qui a été fait, puis où se trouve l'utilisateur.
+3 lignes : ce qui a été fait, où se trouve l'utilisateur, puis l'état du déploiement.
 
 ```
 ✅ PR #3 mergée, branche feat/logique supprimée en local et sur origin
 📍 Tu es sur main, à jour avec origin/main (abc1234)
+🚀 Déploiement de production en ligne : https://eden-sahile.vercel.app (HTTP 200)
+```
+
+**Cas où le build a échoué sur le verrou de publication**, qui est l'état normal tant que le contenu n'est pas écrit :
+
+```
+✅ PR #3 mergée, branche feat/logique supprimée en local et sur origin
+📍 Tu es sur main, à jour avec origin/main (abc1234)
+🔒 Déploiement refusé par le verrou de publication : 83 marqueurs « À RÉDIGER » dans src/data/
+   Attendu tant que les fiches ne sont pas écrites. Rien n'est en ligne.
+```
+
+**Cas où le build a échoué pour une autre raison**, qui demande, lui, de regarder :
+
+```
+✅ PR #3 mergée, branche feat/logique supprimée en local et sur origin
+📍 Tu es sur main, à jour avec origin/main (abc1234)
+❌ Déploiement en échec : Module not found: Can't resolve '@/components/ui/Logo'
+   Journal : https://vercel.com/<équipe>/<projet>/<id>
+```
+
+**Cas où le build tourne encore**, où l'on n'affirme rien :
+
+```
+✅ PR #3 mergée, branche feat/logique supprimée en local et sur origin
+📍 Tu es sur main, à jour avec origin/main (abc1234)
+⏳ Déploiement en cours, état non connu : https://vercel.com/<équipe>/<projet>/<id>
+```
+
+**Cas où aucun projet Vercel n'est lié**, où la 3e ligne le dit au lieu de disparaître :
+
+```
+✅ PR #3 mergée, branche feat/logique supprimée en local et sur origin
+📍 Tu es sur main, à jour avec origin/main (abc1234)
+➖ Aucun projet Vercel lié : pas de déploiement à vérifier
 ```
 
 **Cas dégradé, quand la branche locale n'a pas pu être supprimée** : le dire, avec la raison, plutôt que de la présenter comme supprimée.
@@ -79,3 +137,5 @@ Aucun merge sans accord explicite **pour cette PR précise**.
 - Forcer un merge sur une PR avec conflits ou checks rouges.
 - **Annoncer un retour sur `main` à jour sans l'avoir constaté**, ou une branche locale supprimée sans avoir vérifié qu'elle a disparu.
 - Rendre la main sans dire où l'utilisateur se trouve.
+- **Annoncer un site en ligne sans avoir lu l'état du déploiement**, ou présenter un build en cours comme réussi.
+- **Présenter un refus du verrou de publication comme une panne**, ou proposer de le contourner pour obtenir un déploiement vert.

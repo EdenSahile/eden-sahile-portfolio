@@ -473,12 +473,13 @@ CI des PR** : toutes les PR seraient rouges tant que les 7 fiches ne sont pas é
 `merge-pr` refuse une CI rouge. Ce n'est pas un contrôle de qualité du code, c'est un verrou
 de publication, et il n'a de sens qu'au moment de publier.
 
-**Remettre dans `merge-pr` la vérification du déploiement**, une fois qu'il existe vraiment.
-Le skill portait une étape « le merge sur `main` déclenche un déploiement Vercel, donner
-l'URL de production et vérifier que le site répond ». Elle a été **retirée** parce qu'avant
-cette étape-ci, elle annonçait un déploiement qui n'avait pas lieu. Elle reprend tout son
-sens une fois `/setup-cd` passé : la remettre alors, conditionnée à l'existence du
-déploiement, et non comme une affirmation systématique.
+**La vérification du déploiement est revenue dans `merge-pr`**, le 22/12/2026, une fois le
+projet Vercel créé. Elle en avait été retirée parce qu'avant cette étape-ci, elle annonçait
+un déploiement qui n'avait pas lieu. Elle y est maintenant à l'étape 6, conditionnée à
+l'existence du déploiement et non comme une affirmation systématique : le skill lit l'état
+réel et distingue 4 cas, en ligne, refusé par le verrou, en échec pour autre chose, et en
+cours. Tant que les fiches ne sont pas écrites, c'est le cas « refusé par le verrou » qui
+sort à chaque merge, et c'est l'état normal.
 
 ```
 /review-code
