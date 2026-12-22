@@ -31,8 +31,10 @@ Ce sont elles, bien plus que la palette, qui évitent l'effet « site généré 
 
 - **Aucune carte.** Pas de bloc posé sur un fond légèrement plus clair pour délimiter une zone.
 - **Aucune ombre portée.** Jamais de `shadow-*`.
-- **Aucun arrondi sur les images.** La règle est déjà posée dans `globals.css`, ne pas la contredire localement. Les arrondis du site se comptent : les boutons en pastille (`rounded-full`), le bouton de retour en haut (`rounded-[10px]`) et les vignettes de l'accueil (`rounded-[8px]`, posé sur le lien et non sur l'image).
-  - **L'exception du portrait de la page Parcours passe par un conteneur, pas par une classe sur l'image.** La règle `img { border-radius: 0 }` de `globals.css` écrase tout `rounded-*` posé sur une balise `img`, sans aucun message. Pour arrondir une image, envelopper le `<Image>` dans un `<div className="overflow-hidden rounded-full">`. Constaté sur `CareerIntro.tsx` : le portrait est resté carré jusqu'à ce qu'on regarde la page.
+- **Une image n'est jamais arrondie elle-même.** `globals.css` porte `img { border-radius: 0 }` et cette ligne ne se contredit pas : elle écrase tout `rounded-*` posé sur une balise `img`, **sans aucun message**. Constaté 2 fois, sur le portrait de `CareerIntro.tsx` resté carré, et sur les vignettes de l'accueil dont le cadre restait carré autour d'une image qu'on croyait arrondie.
+  - **Un arrondi se pose sur un conteneur en `overflow-hidden`**, qui coupe les coins de l'image qu'il contient. C'est le seul procédé, et il a un bénéfice : la bordure et l'`outline` du conteneur suivent la courbe, alors qu'un arrondi sur l'image laisserait le cadre carré.
+  - **Les arrondis du site, au complet** : le portrait de la page Parcours en `rounded-full`, les vignettes de l'accueil en `rounded-[8px]`, la navigation de sections de Parcours en `rounded-[8px]`, le bouton de retour en haut en `rounded-[10px]`, le logo de la navbar en `rounded-[7px]`, et les boutons en pastille en `rounded-full`.
+  - **Les captures des fiches projet restent carrées**, et c'est voulu : elles ne sont pas des vignettes mais le contenu de la fiche.
 - **Les séparations se font au filet d'un pixel**, en `border-rule`. Les filets de section de la page Parcours font 2 px et sont en accent : deux épaisseurs, deux niveaux de hiérarchie, pas plus.
 - **Le fond est uniforme.** Pas de dégradé, pas de halo, pas de texture.
 
