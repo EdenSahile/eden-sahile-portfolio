@@ -477,9 +477,15 @@ de publication, et il n'a de sens qu'au moment de publier.
 projet Vercel créé. Elle en avait été retirée parce qu'avant cette étape-ci, elle annonçait
 un déploiement qui n'avait pas lieu. Elle y est maintenant à l'étape 6, conditionnée à
 l'existence du déploiement et non comme une affirmation systématique : le skill lit l'état
-réel et distingue 4 cas, en ligne, refusé par le verrou, en échec pour autre chose, et en
-cours. Tant que les fiches ne sont pas écrites, c'est le cas « refusé par le verrou » qui
-sort à chaque merge, et c'est l'état normal.
+réel et distingue 4 cas, en ligne, refusé par le verrou, en échec pour autre chose, et
+toujours en cours après 3 minutes. Tant que les fiches ne sont pas écrites, c'est le cas
+« refusé par le verrou » qui sort à chaque merge, et c'est l'état normal.
+
+Son premier passage réel, le même jour, a montré que lire l'état juste après le merge ne
+donne jamais de réponse : Vercel démarre le build après le merge, et 9 secondes plus tard
+il était en `● Building`. Le skill attend donc avec `vercel inspect --wait`, dont le délai
+par défaut est de 3 minutes, et pas avec une boucle de sondage écrite à la main. Mesures du
+jour : 4 builds de production, 18, 21, 22 et 25 secondes.
 
 ```
 /review-code
