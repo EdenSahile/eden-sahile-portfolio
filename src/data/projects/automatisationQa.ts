@@ -7,7 +7,7 @@ const automatisationQa: Project = {
     "Chaque test en échec crée automatiquement sa carte Trello, avec lien réécrit dans le Sheet qui sert d'anti-doublon.",
   tags: ['Automatisation'],
   buildApproach: 'Construit moi-même en no-code avec Make.',
-  links: [{ kind: 'other', label: 'Voir le schéma', url: 'https://lnkd.in/p/eskU3CPX' }],
+  links: [{ kind: 'other', label: 'Voir le schéma', url: '/automatisation-qa-carrousel.pdf' }],
   detail: {
     tagline:
       "Une automatisation qui fait franchir aux bugs la frontière entre mon tableur de test et le board de l'équipe de développement, sans ressaisie.",
