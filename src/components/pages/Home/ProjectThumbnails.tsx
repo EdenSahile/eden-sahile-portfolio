@@ -18,6 +18,11 @@ type ProjectThumbnailsProps = {
  *
  * L'outline sert aussi d'anneau de focus clavier : le déclarer ici écraserait sinon
  * celui du navigateur, et le lien deviendrait invisible à la tabulation.
+ *
+ * L'arrondi se pose sur le lien et nulle part ailleurs. Sur l'image il serait écrasé
+ * par la règle `img { border-radius: 0 }` de globals.css, sans aucun message ; c'est
+ * `overflow-hidden` qui lui coupe les coins. Le filet et l'outline suivent l'arrondi
+ * du lien, ce qui évite le cadre carré autour d'une image arrondie.
  */
 export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) {
   // next/image rejette un src vide. Le prédicat écarte le cas au lieu de le repousser
@@ -35,7 +40,7 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
           <Link
             key={project.slug}
             href={`/projets/${project.slug}`}
-            className="group block h-[270px] overflow-hidden border border-rule outline-1 outline-offset-2 outline-transparent transition-[outline-color] hover:outline-accent focus-visible:outline-accent"
+            className="group block h-[270px] overflow-hidden rounded-[8px] border border-rule outline-1 outline-offset-2 outline-transparent transition-[outline-color] hover:outline-accent focus-visible:outline-accent"
             aria-label={project.name}
           >
             <Image
