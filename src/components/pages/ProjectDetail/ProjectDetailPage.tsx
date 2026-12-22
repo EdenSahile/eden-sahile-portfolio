@@ -64,9 +64,9 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
           </div>
         </div>
 
-        <aside className="min-w-0 flex-[1_1_300px]">
+        <div className="min-w-0 flex-[1_1_300px]">
           <ProjectMeta meta={detail.meta} />
-        </aside>
+        </div>
       </section>
 
       {project.cardImage ? (
@@ -82,43 +82,39 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
         </div>
       ) : null}
 
-      <section className="mx-auto flex max-w-[1200px] flex-col gap-[56px] px-[40px] pb-[72px]">
-        <div className="flex flex-col gap-[18px]">
-          <h2 className={SECTION_HEADING}>{sections.problem}</h2>
-          <p className="max-w-[72ch] text-lead leading-[1.65] text-prose">{detail.problem}</p>
+      <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[72px] px-[40px] pb-[64px]">
+        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[48px]">
+          <div className="flex flex-col gap-[16px]">
+            <h2 className={SECTION_HEADING}>{sections.problem}</h2>
+            <p className="text-lead leading-[1.65] text-prose">{detail.problem}</p>
+          </div>
+
+          <div className="flex flex-col gap-[16px]">
+            <h2 className={SECTION_HEADING}>{sections.role}</h2>
+            <p className="text-lead leading-[1.65] text-prose">{detail.role}</p>
+          </div>
+
+          <div className="flex flex-col gap-[22px]">
+            <h2 className={SECTION_HEADING}>{sections.decisions}</h2>
+            <ProductDecisions decisions={detail.decisions} />
+          </div>
+
+          <div className="flex flex-col gap-[16px]">
+            <h2 className={SECTION_HEADING}>{sections.outcome}</h2>
+            <p className="text-lead leading-[1.65] text-prose">{detail.outcome}</p>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-[18px]">
-          <h2 className={SECTION_HEADING}>{sections.role}</h2>
-          <p className="max-w-[72ch] text-lead leading-[1.65] text-prose">{detail.role}</p>
-        </div>
-
-        <div className="flex flex-col gap-[22px]">
-          <h2 className={SECTION_HEADING}>{sections.decisions}</h2>
-          <ProductDecisions decisions={detail.decisions} />
-        </div>
-
-        <div className="flex flex-col gap-[18px]">
-          <h2 className={SECTION_HEADING}>{sections.outcome}</h2>
-          <p className="max-w-[72ch] text-lead leading-[1.65] text-prose">{detail.outcome}</p>
-        </div>
-
-        <div className="flex flex-col gap-[18px]">
+        <aside className="flex min-w-0 flex-[1_1_260px] flex-col gap-[14px]">
           <h2 className={SECTION_HEADING}>{sections.stack}</h2>
-          <ul className="m-0 flex list-none flex-wrap gap-[10px] p-0">
-            {detail.stack.map((item) => (
-              <li
-                key={item}
-                className="inline-flex items-center border border-rule px-[14px] py-[8px] text-meta text-muted"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+          {/* Un seul paragraphe, une techno par ligne, comme la maquette : pas de pastilles. */}
+          <p className="text-body leading-[2] whitespace-pre-line text-prose">
+            {detail.stack.join('\n')}
+          </p>
           {detail.stackNote ? (
-            <p className="max-w-[72ch] text-meta leading-[1.6] text-subtle">{detail.stackNote}</p>
+            <p className="text-meta leading-[1.6] text-subtle">{detail.stackNote}</p>
           ) : null}
-        </div>
+        </aside>
       </section>
 
       <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-[40px] pb-[72px]">
