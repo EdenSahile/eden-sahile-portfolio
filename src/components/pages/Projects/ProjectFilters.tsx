@@ -20,6 +20,13 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
 
   const shown = filterProjects(projects, { search, tag })
 
+  // Une puce qui ne renverrait aucun projet n'a pas à s'afficher. PROJECT_TAGS garde
+  // son rôle : il donne l'ordre, pas la liste. Les puces reviennent donc d'elles-mêmes
+  // le jour où un projet portant le tag rejoint PROJECT_LIST.
+  const availableTags = PROJECT_TAGS.filter((candidate) =>
+    projects.some((project) => project.tags.includes(candidate)),
+  )
+
   return (
     <>
       <div className="flex flex-wrap items-end gap-[36px]">
@@ -58,7 +65,7 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
           {PROJECTS_SCREEN.allTagLabel}
         </button>
 
-        {PROJECT_TAGS.map((candidate) => (
+        {availableTags.map((candidate) => (
           <button
             key={candidate}
             type="button"
