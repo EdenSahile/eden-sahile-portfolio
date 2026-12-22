@@ -16,7 +16,7 @@ const VARIANTS = {
 export default function InlineLink({ href, children, variant = 'accent' }: InlineLinkProps) {
   const classes = `text-meta font-medium border-b pb-[2px] ${VARIANTS[variant]}`
   // Seule une vraie route interne passe par next/link, qui refuse tout href non résolvable.
-  // Une URL encore marquée [À RÉDIGER] rendrait un lien mort plutôt qu'une erreur 500.
+  // Une URL encore marquée comme à rédiger rendrait un lien mort plutôt qu'une erreur 500.
   const isInternalRoute = href.startsWith('/')
   const isExternal = href.startsWith('http')
 

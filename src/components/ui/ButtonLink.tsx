@@ -32,7 +32,7 @@ export default function ButtonLink({
   className = '',
 }: ButtonLinkProps) {
   // Seule une vraie route interne passe par next/link, qui refuse tout href non résolvable.
-  // Une URL encore marquée [À RÉDIGER] rendrait un lien mort plutôt qu'une erreur 500.
+  // Une URL encore marquée comme à rédiger rendrait un lien mort plutôt qu'une erreur 500.
   const isInternalRoute = href.startsWith('/')
   const isExternal = href.startsWith('http')
   const classes = `inline-flex items-center ${SIZES[size]} ${VARIANTS[variant]} ${className}`
