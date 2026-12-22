@@ -20,7 +20,9 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
 
   return (
     <section aria-label="Aperçu des projets" className="mx-auto mt-[23px] max-w-[1200px] px-[40px]">
-      <div className="grid grid-cols-3 gap-[22px]">
+      {/* 23 et non 22 : 1120 - 46 donne 358 px pile par colonne. Sur une valeur
+          fractionnaire, le navigateur étale les bordures sur 2 pixels. */}
+      <div className="grid grid-cols-3 gap-[23px]">
         {withImage.map((project) => (
           <Link
             key={project.slug}
