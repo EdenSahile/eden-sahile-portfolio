@@ -7,19 +7,19 @@ const automatisationQa: Project = {
     "Chaque test en échec crée automatiquement sa carte Trello, avec lien réécrit dans le Sheet qui sert d'anti-doublon.",
   tags: ['Automatisation'],
   buildApproach: 'Construit moi-même en no-code avec Make.',
-  links: [{ kind: 'other', label: 'Voir le schéma', url: '[À RÉDIGER]' }],
+  links: [{ kind: 'other', label: 'Voir le schéma', url: 'https://lnkd.in/p/eskU3CPX' }],
   detail: {
     tagline:
       "Une automatisation qui fait franchir aux bugs la frontière entre mon tableur de test et le board de l'équipe de développement, sans ressaisie.",
     meta: {
       kind: 'Projet professionnel',
-      status: '[À RÉDIGER]',
-      period: '[À RÉDIGER]',
+      status: 'Terminé',
+      period: '2025-2026',
       roleSummary:
         'Diagnostic de la friction, définition des règles métier, construction du scénario',
     },
     problem:
-      "Chaque bug détecté était noté dans un Google Sheet, puis recréé manuellement dans Trello à chaque cycle de test. Une double saisie répétitive, source d'oublis et de doublons. La friction n'était pas la fatigue de retaper : chaque bug devait franchir une frontière entre deux rôles, mon tableur de test d'un côté, le board des développeurs de l'autre, et moi comme unique passerelle. Le coût d'un oubli ne tombait pas sur moi, il tombait sur l'équipe de développement : un bug perdu, ou deux cartes pour le même problème.",
+      "Faute de QA dans l'équipe, je menais moi-même les tests fonctionnels des refontes, à mon poste de Product Owner. Chaque bug détecté était noté dans un Google Sheet, puis recréé manuellement dans Trello à chaque cycle de test. Une double saisie répétitive, source d'oublis et de doublons. La friction n'était pas la fatigue de retaper : chaque bug devait franchir une frontière entre deux rôles, mon tableur de test d'un côté, le board des développeurs de l'autre, et moi comme unique passerelle. Le coût d'un oubli ne tombait pas sur moi, il tombait sur l'équipe de développement : un bug perdu, ou deux cartes pour le même problème.",
     role: "J'ai diagnostiqué le point de friction, défini les règles métier de l'automatisation, puis construit moi-même le scénario avec Make. J'étais la seule utilisatrice du scénario, et sa sortie alimentait le board de l'équipe de développement.",
     decisions: [
       "Rendre le scénario rejouable sans créer de doublon. Un filtre écarte toute ligne qui n'est pas en statut KO, qui porte déjà un lien de carte, ou qui a déjà été traitée. Sans lui, chaque passage aurait recréé ce qui existait déjà, et c'est le premier écueil d'une automatisation déclenchée sur une ligne de tableur.",
