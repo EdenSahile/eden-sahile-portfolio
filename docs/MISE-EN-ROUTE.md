@@ -595,6 +595,17 @@ les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destin
 Distinct de la §7 : celle-ci se vide à mesure qu'Eden fournit des fichiers, celle-là porte des
 corrections à faire dans `.claude/`. Aucune n'est urgente, aucune ne doit se perdre.
 
+### Quand cette liste se vide : une branche `chore/dette`
+
+**Après les 7 fiches, avant le lancement.** Une seule branche `chore/dette` les purge d'un
+bloc, et cette section revient à vide.
+
+Sans ce rendez-vous, la liste s'allonge et ne se vide jamais : chaque point est trop petit
+pour mériter sa branche sur le moment, et le lancement arrive avant qu'aucun n'ait été
+traité. Le moment est choisi là parce que les fiches réécrivent le contenu, pas la
+configuration : ces 2 chantiers ne se gênent donc pas, et faire la dette avant les fiches
+n'avancerait pas la mise en ligne.
+
 ### L'arbitrage d'un `AccordionRow` partagé n'a été tenu qu'à moitié
 
 **Ce n'est pas un confort de relecture, c'est une intention annoncée puis perdue.** Au plan de
@@ -631,3 +642,29 @@ site. Une régression d'accessibilité tombe donc mécaniquement en bas du class
 (focus perdu ou invisible, nom accessible absent, cible sous 44 px, transition hors
 `prefers-reduced-motion`) **n'est jamais 💡**. Il vaut au minimum ⚠️, et ⛔ quand il rend une
 fonction inutilisable au clavier ou au lecteur d'écran.
+
+
+### `ButtonLink` et `InlineLink` dupliquent leur règle de lien
+
+Les 2 composants portent **les mêmes 7 lignes**, mot pour mot, depuis que les liens vers un
+fichier ont été traités comme externes :
+
+```tsx
+const isFile = /\.[a-z0-9]+$/i.test(href)
+const isInternalRoute = href.startsWith('/') && !isFile
+const isExternal = href.startsWith('http') || isFile
+```
+
+Une correction future devra être faite 2 fois, ou les 2 composants divergeront sans que rien
+ne le signale.
+
+**La limite connue de cette règle** : un slug contenant un point, par exemple
+`/projets/flowdiff.v2`, serait classé comme un fichier et ouvert dans un nouvel onglet. Aucun
+des 7 projets n'est dans ce cas, donc rien ne casse aujourd'hui. Mais c'est exactement ce
+qu'un test attraperait, et il n'y en a pas.
+
+**Pourquoi ce n'est pas extrait tout de suite** : sortir la règle dans `src/logic/` appelle un
+test, et `tests.md` limite explicitement le périmètre de test à 2 unités, le filtre de projets
+et la validation du formulaire. Extraire sans test déplacerait le problème, extraire avec test
+élargirait un périmètre posé volontairement. L'arbitrage se tranche sur la branche
+`chore/dette`, pas au détour d'une PR de contenu.
