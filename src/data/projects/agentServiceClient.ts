@@ -8,7 +8,7 @@ const agentServiceClient: Project = {
   tags: ['Produit IA', 'Agent IA', 'RAG', 'Automatisation'],
   buildApproach:
     '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',
-  links: [{ label: 'Voir la vidéo', url: '[À RÉDIGER]' }],
+  links: [{ kind: 'demo', label: 'Voir la vidéo', url: '[À RÉDIGER]' }],
   detail: {
     tagline:
       '[À RÉDIGER] Accroche de la fiche détail, une phrase un peu plus longue que celle de la carte, qui pose ce que fait l’agent pour l’entreprise fictive La Petite Échappée.',
