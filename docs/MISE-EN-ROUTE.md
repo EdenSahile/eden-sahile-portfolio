@@ -511,6 +511,21 @@ Le lancer quand même une fois ici, pour lire son état :
 pnpm check:publication
 ```
 
+**Une dernière ligne à cocher, sur le site en ligne cette fois :**
+
+```
+Ouvrir https://eden-sahile.vercel.app dans une fenêtre de navigation privée, sans
+être connectée à Vercel, et vérifier que la page s'affiche sans demander de connexion.
+```
+
+Le réglage Deployment Protection du projet vaut `all_except_custom_domains`, et cette
+portée laisse public l'alias court `projet.vercel.app` tout en protégeant les URL générées
+et les previews. C'est le comportement constaté sur `storypilot-ai` et `mimir`, qui portent
+le même réglage et répondent `200` sur leur alias. Pour `eden-sahile`, **c'est une déduction
+et pas encore un constat** : aucun build de production n'ayant abouti jusqu'ici, personne
+n'a pu ouvrir l'adresse. La navigation privée est ce qui transforme la déduction en constat,
+et c'est le premier build de production réussi qui la rend possible.
+
 ---
 
 ## 6. Les pièges déjà rencontrés, et mesurés
