@@ -12,7 +12,9 @@ export default function SectionHeading({ id, label, className = '' }: SectionHea
     // Un décalage fixe ferait atterrir le titre derrière elle sur mobile (runbook §6).
     <div id={id} className="scroll-mt-[148px] md:scroll-mt-[96px]">
       <div aria-hidden="true" className="h-[2px] w-full bg-accent" />
-      <h2 className="mt-[24px] font-display text-[34px] leading-[1.1] font-normal tracking-[-0.01em]">
+      <h2
+        className={`mt-[24px] font-display text-[34px] leading-[1.1] font-normal tracking-[-0.01em] ${className}`}
+      >
         {label}
       </h2>
     </div>
