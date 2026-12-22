@@ -44,7 +44,7 @@ const kommit: Project = {
       'Render',
     ],
     stackNote:
-      "Le backend est déployé sur Render et renvoie du JSON brut : il n'a pas d'interface à montrer, donc aucun lien de démo ne pointe dessus.",
+      'Deux dépôts distincts, déployés séparément : React et shadcn/ui sur Vercel, Express et Prisma sur Render.',
     media: [],
   },
 }
