@@ -3,8 +3,8 @@ export const HOME = {
   /** Les 4 blocs autour du titre. La valeur reste une chaîne : les zéros de tête comptent. */
   stats: [
     { value: '2022', caption: "Première à introduire l'IA dans mon entreprise" },
-    { value: '06', caption: 'Projets conçus et construits' },
-    { value: '03', caption: 'Démos en ligne, testables tout de suite' },
+    { value: '07', caption: 'Projets conçus et construits' },
+    { value: '04', caption: 'Démos en ligne, testables tout de suite' },
     { value: '02', caption: "Collègues ont adopté mon outil d'eux-mêmes" },
   ],
   /** Le titre est coupé en 3 : la partie en italique et le point final sont en accent. */
