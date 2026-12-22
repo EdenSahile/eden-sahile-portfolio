@@ -10,11 +10,14 @@ type ProjectThumbnailsProps = {
  * Bande volontairement rognée : le bas des vignettes est coupé. Le rognage vit sur
  * chaque lien et non sur la section, pour que le cadre suive le rectangle visible.
  *
- * Le cadre est un outline posé à l'extérieur et non une bordure, pour qu'il repose
- * sur le fond de la page et jamais sur la capture d'écran. Le citron est une couleur
- * claire : contre le blanc d'une capture il tombe à 1,05:1 et disparaît, contre le
- * fond il tient 14,7:1. Une bordure donnait donc un cadre visible d'un seul côté,
- * celui où la capture est sombre.
+ * Le cadre tient en 2 traits d'un pixel. Le filet intérieur `border-rule` porte
+ * l'état au repos : posé sur la capture, il s'y détache à 14,4:1. L'accent du survol
+ * passe par un outline extérieur, qui repose sur le fond de la page et ne touche
+ * jamais la capture. Le citron est une couleur claire : contre le blanc d'une capture
+ * il tombe à 1,05:1 et disparaît, contre le fond il tient 14,7:1.
+ *
+ * L'outline sert aussi d'anneau de focus clavier : le déclarer ici écraserait sinon
+ * celui du navigateur, et le lien deviendrait invisible à la tabulation.
  */
 export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) {
   // next/image rejette un src vide. Le prédicat écarte le cas au lieu de le repousser
@@ -32,7 +35,7 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
           <Link
             key={project.slug}
             href={`/projets/${project.slug}`}
-            className="group block h-[270px] overflow-hidden outline-2 outline-offset-2 outline-rule transition-[outline-color] hover:outline-accent"
+            className="group block h-[270px] overflow-hidden border border-rule outline-1 outline-offset-2 outline-transparent transition-[outline-color] hover:outline-accent focus-visible:outline-accent"
             aria-label={project.name}
           >
             <Image
