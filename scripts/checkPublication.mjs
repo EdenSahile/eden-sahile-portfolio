@@ -24,6 +24,19 @@ const SRC = join(ROOT, 'src')
 const PUBLIC = join(ROOT, 'public')
 const MARKER = 'À RÉDIGER'
 
+// Le verrou garde la publication, pas la relecture. Un déploiement de preview sert
+// à ouvrir une branche dans un navigateur, pas à dire si le site est publiable :
+// c'est le build de production qui répond à ça, et lui reste contrôlé.
+//
+// La polarité compte. On n'exempte QUE le cas nommé « preview » : tester l'inverse
+// ferait aussi taire le script en local, où VERCEL_ENV n'existe pas, donc là où il
+// sert le plus. Par défaut on contrôle.
+if (process.env.VERCEL_ENV === 'preview') {
+  console.log('○ Verrou de publication : contrôle ignoré, VERCEL_ENV vaut « preview ».')
+  console.log('  Une preview sert à relire la branche. Seul le build de production est verrouillé.')
+  process.exit(0)
+}
+
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = join(dir, entry.name)
