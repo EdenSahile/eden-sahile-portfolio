@@ -1,0 +1,91 @@
+'use client'
+
+import { useState } from 'react'
+import ProjectRow from '@/components/pages/Projects/ProjectRow'
+import { PROJECTS_SCREEN } from '@/data/projectsScreen'
+import { PROJECT_TAGS } from '@/data/tags'
+import { filterProjects } from '@/logic/projects/filter/filter'
+import type { Project, ProjectTag } from '@/types/project'
+
+type ProjectFiltersProps = {
+  projects: readonly Project[]
+}
+
+const PILL_BASE =
+  'inline-flex min-h-[44px] items-center rounded-full px-[16px] py-[9px] text-meta font-medium'
+
+export default function ProjectFilters({ projects }: ProjectFiltersProps) {
+  const [search, setSearch] = useState('')
+  const [tag, setTag] = useState<ProjectTag | null>(null)
+
+  const shown = filterProjects(projects, { search, tag })
+
+  return (
+    <>
+      <div className="flex flex-wrap items-end gap-[36px]">
+        <div className="flex min-w-0 flex-[999_1_340px] flex-col gap-[10px]">
+          <label
+            htmlFor="q"
+            className="text-field font-medium tracking-[0.09em] text-subtle uppercase"
+          >
+            {PROJECTS_SCREEN.search.label}
+          </label>
+          <input
+            id="q"
+            type="text"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={PROJECTS_SCREEN.search.placeholder}
+            className="w-full border-0 border-b border-rule bg-transparent pb-[12px] text-[24px] text-ink outline-none focus-visible:border-accent"
+          />
+        </div>
+        <p className="mb-[14px] flex-[0_0_auto] text-meta text-subtle">
+          {PROJECTS_SCREEN.count(shown.length, projects.length)}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-[10px]">
+        <button
+          type="button"
+          onClick={() => setTag(null)}
+          aria-pressed={tag === null}
+          className={`${PILL_BASE} ${
+            tag === null
+              ? 'border border-accent bg-accent text-canvas'
+              : 'border border-rule text-muted'
+          }`}
+        >
+          {PROJECTS_SCREEN.allTagLabel}
+        </button>
+
+        {PROJECT_TAGS.map((candidate) => (
+          <button
+            key={candidate}
+            type="button"
+            onClick={() => setTag(candidate)}
+            aria-pressed={tag === candidate}
+            className={`${PILL_BASE} ${
+              tag === candidate
+                ? 'border border-accent bg-accent text-canvas'
+                : 'border border-rule text-muted'
+            }`}
+          >
+            {candidate}
+          </button>
+        ))}
+      </div>
+
+      <div className="pt-[10px]">
+        {shown.length === 0 ? (
+          <p className="border-t border-rule py-[40px] text-lead text-subtle">
+            {PROJECTS_SCREEN.emptyState}
+          </p>
+        ) : (
+          shown.map((project, index) => (
+            <ProjectRow key={project.slug} project={project} position={index + 1} />
+          ))
+        )}
+      </div>
+    </>
+  )
+}

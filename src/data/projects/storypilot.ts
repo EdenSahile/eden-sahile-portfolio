@@ -9,8 +9,8 @@ const storypilot: Project = {
   buildApproach:
     '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',
   links: [
-    { label: 'Voir la démo', url: 'https://storypilot-ai.vercel.app' },
-    { label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/StoryPilot-ai' },
+    { kind: 'demo', label: 'Voir la démo', url: 'https://storypilot-ai.vercel.app' },
+    { kind: 'repo', label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/StoryPilot-ai' },
   ],
   cardImage: '/images/storypilot-redaction-brief.png',
   detail: {
