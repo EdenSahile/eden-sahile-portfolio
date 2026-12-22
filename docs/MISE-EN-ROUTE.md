@@ -573,6 +573,26 @@ les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destin
 Distinct de la §7 : celle-ci se vide à mesure qu'Eden fournit des fichiers, celle-là porte des
 corrections à faire dans `.claude/`. Aucune n'est urgente, aucune ne doit se perdre.
 
+### L'arbitrage d'un `AccordionRow` partagé n'a été tenu qu'à moitié
+
+**Ce n'est pas un confort de relecture, c'est une intention annoncée puis perdue.** Au plan de
+l'étape 8, le point d'arbitrage 3 posait un `AccordionRow` unique « pour que la panne soit au
+même endroit pour les 2 » listes, et cet arbitrage a été validé.
+
+Il ne l'est qu'à moitié dans le code livré. `AccordionRow.tsx` porte bien le rendu de la
+ligne, le marqueur, `aria-expanded`, `aria-controls` et le `hidden="until-found"`. Mais **la
+mécanique d'ouverture, elle, est recopiée à l'identique** dans
+`src/components/pages/Career/ExperienceList.tsx` (lignes 16-23) et
+`src/components/pages/Career/TrainingList.tsx` (lignes 11-18) : même `Set` d'identifiants,
+même fonction `toggle`, même façon d'ajouter ou de retirer une clé.
+
+Conséquence concrète : une correction sur l'ouverture doit être faite **2 fois**, et rien ne
+signale l'oubli de la seconde. C'est exactement ce que l'arbitrage voulait éviter.
+
+**À faire** : sortir l'état d'ouverture dans un hook partagé du dossier `Career/`, que les 2
+listes appellent, en laissant à chacune ce qui lui est propre, les boutons « Tout déplier » et
+« Tout replier » n'existant que pour les expériences.
+
 ### La grille de gravité de `code-reviewer.md` sous-estime l'accessibilité
 
 Constaté sur la revue de `chore/socle` : l'agent a classé **« `VideoDemo` perd le focus
