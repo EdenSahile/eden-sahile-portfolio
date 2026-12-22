@@ -766,3 +766,20 @@ l'hypothèse du quota ne pouvait pas tenir.
 **Vercel rend la panne trompeuse** : il construit le commit de la branche, pas la fusion, donc
 ses checks passent au vert pendant que `ci` reste muet. Des checks verts sur une PR bloquée ne
 disent donc rien de l'état de la CI.
+
+### 8 puces de filtre : toutes ne sont pas de bons sélecteurs
+
+Les tags servent à **2 choses à la fois**, et rien ne distingue les 2 usages aujourd'hui :
+
+- dans le filtre de la page Projets, ce sont des **sélecteurs**, qui doivent partager un
+  ensemble de projets pour valoir un clic ;
+- sur les cartes, ce sont des **étiquettes**, qui qualifient un projet pour celui qui le lit.
+
+`Mission client`, ajouté le 22/12/2026 pour Maison Buna, illustre l'écart : **faible comme
+sélecteur**, puisqu'il ne filtre qu'un seul projet, **fort comme étiquette**, puisqu'il dit
+d'un coup d'œil que ce projet a été livré à une cliente. Le même mot est donc un bon tag et
+un mauvais bouton.
+
+**À revoir** : est-ce que 8 puces servent encore la page Projets, ou faut-il séparer les 2
+vocabulaires, des valeurs affichées sur les cartes et un sous-ensemble plus court proposé au
+filtre ? Le jour où un 9e tag arrive, la question se posera plus durement.
