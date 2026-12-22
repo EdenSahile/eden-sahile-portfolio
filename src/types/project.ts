@@ -1,6 +1,13 @@
 /** Le vocabulaire des tags. Un tag hors de cette liste ne compile pas. */
 export type ProjectTag =
-  'Produit IA' | 'Agent IA' | 'RAG' | 'Automatisation' | 'Full stack' | 'B2B' | 'Code manuel'
+  | 'Produit IA'
+  | 'Agent IA'
+  | 'RAG'
+  | 'Automatisation'
+  | 'Full stack'
+  | 'B2B'
+  | 'Mission client'
+  | 'Code manuel'
 
 /**
  * Ce que le lien ouvre. Le comportement se décide là-dessus, jamais sur le libellé.
