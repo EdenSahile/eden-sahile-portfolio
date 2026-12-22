@@ -117,10 +117,12 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
         </aside>
       </section>
 
-      <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-[40px] pb-[72px]">
-        <h2 className={SECTION_HEADING}>{sections.gallery}</h2>
-        <ProjectGallery media={detail.media} />
-      </section>
+      {detail.media.length > 0 ? (
+        <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-[40px] pb-[72px]">
+          <h2 className={SECTION_HEADING}>{sections.gallery}</h2>
+          <ProjectGallery media={detail.media} />
+        </section>
+      ) : null}
 
       <ProjectNav next={next} />
     </main>
