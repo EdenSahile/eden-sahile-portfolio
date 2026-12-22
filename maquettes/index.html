@@ -8,8 +8,10 @@
 body{margin:0;background:#121211;font-family:'Instrument Sans',system-ui,sans-serif}
 a{color:#F2F2EE;text-decoration:none}
 a:hover{color:#CFF245}
-.vignette{display:block;height:270px;overflow:hidden;border:2px solid #2A2A27;box-sizing:border-box;transition:border-color .2s ease}
-.vignette:hover{border-color:#CFF245}
+/* Cadre en outline posé à l'extérieur, jamais sur la capture : le citron est clair,
+   il tombe à 1,05:1 contre une capture blanche et tient 14,7:1 contre le fond. */
+.vignette{display:block;height:270px;overflow:hidden;outline:2px solid #2A2A27;outline-offset:2px;transition:outline-color .2s ease}
+.vignette:hover{outline-color:#CFF245}
 @media (prefers-reduced-motion: reduce){.vignette{transition:none}}
 </style>
 </head>

@@ -8,8 +8,13 @@ type ProjectThumbnailsProps = {
 
 /**
  * Bande volontairement rognée : le bas des vignettes est coupé. Le rognage vit sur
- * chaque lien et non sur la section, pour que la bordure suive le rectangle visible
- * au lieu d'être coupée avec l'image.
+ * chaque lien et non sur la section, pour que le cadre suive le rectangle visible.
+ *
+ * Le cadre est un outline posé à l'extérieur et non une bordure, pour qu'il repose
+ * sur le fond de la page et jamais sur la capture d'écran. Le citron est une couleur
+ * claire : contre le blanc d'une capture il tombe à 1,05:1 et disparaît, contre le
+ * fond il tient 14,7:1. Une bordure donnait donc un cadre visible d'un seul côté,
+ * celui où la capture est sombre.
  */
 export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) {
   // next/image rejette un src vide. Le prédicat écarte le cas au lieu de le repousser
@@ -27,7 +32,7 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
           <Link
             key={project.slug}
             href={`/projets/${project.slug}`}
-            className="group block h-[270px] overflow-hidden border-2 border-rule transition-colors hover:border-accent"
+            className="group block h-[270px] overflow-hidden outline-2 outline-offset-2 outline-rule transition-[outline-color] hover:outline-accent"
             aria-label={project.name}
           >
             <Image
