@@ -5,9 +5,8 @@ const storypilot: Project = {
   name: 'StoryPilot AI',
   cardTagline:
     'Générateur de user stories en Gherkin, sortie en streaming. Adopté par deux collègues pour leur travail quotidien.',
-  tags: ['Produit IA'],
-  buildApproach:
-    '[À RÉDIGER] Texte de remplissage sur la façon dont le projet a été construit, à la longueur d’une ligne.',
+  tags: ['Produit IA', 'RAG'],
+  buildApproach: 'Conçu et piloté avec Claude Code.',
   links: [
     { kind: 'demo', label: 'Voir la démo', url: 'https://storypilot-ai.vercel.app' },
     { kind: 'repo', label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/StoryPilot-ai' },
@@ -15,29 +14,30 @@ const storypilot: Project = {
   cardImage: '/images/storypilot-redaction-brief.png',
   detail: {
     tagline:
-      '[À RÉDIGER] Accroche de la fiche détail, une phrase un peu plus longue que celle de la carte, qui pose ce que fait le projet.',
+      "Un générateur de user stories en Gherkin, né d'un besoin que je rencontrais chaque semaine dans mon propre travail de Product Owner.",
     meta: {
-      kind: '[À RÉDIGER]',
-      status: '[À RÉDIGER]',
-      period: '[À RÉDIGER]',
-      roleSummary: '[À RÉDIGER] Les rôles tenus, en une ligne',
+      kind: 'Projet personnel',
+      status: 'En ligne, développement terminé',
+      period: '2025',
+      roleSummary: 'Conception, product ownership, pilotage de Claude Code',
     },
     problem:
-      '[À RÉDIGER] Texte de remplissage pour la section Le problème. Il occupe le volume du texte définitif, environ quatre à six phrases, afin que la mise en page soit éprouvée au bon volume. Texte de remplissage. Texte de remplissage. Texte de remplissage, à remplacer avant toute mise en ligne.',
-    role: '[À RÉDIGER] Texte de remplissage pour la section Mon rôle. Il occupe le volume du texte définitif, environ trois phrases. Texte de remplissage, à remplacer avant toute mise en ligne.',
+      "Écrire des user stories en Gherkin prend du temps, et ce temps se répète à chaque ticket. Dans l'équipe, ce n'était pas le métier de tout le monde : le développeur alternant devait en rédiger sans que ce soit sa spécialité, et la qualité dépendait de qui tenait le clavier ce jour-là.",
+    role: "J'ai conçu l'outil, défini son modèle de sortie et son comportement, puis piloté Claude Code pour le construire. Je l'ai utilisé dans mon propre travail de Product Owner avant de le proposer à mes collègues.",
     decisions: [
-      '[À RÉDIGER] Première décision produit. Texte de remplissage à la longueur d’une décision réelle, soit deux phrases environ.',
-      '[À RÉDIGER] Deuxième décision produit. Texte de remplissage à la longueur d’une décision réelle, soit deux phrases environ.',
-      '[À RÉDIGER] Troisième décision produit. Texte de remplissage à la longueur d’une décision réelle, soit deux phrases environ.',
+      "L'utiliser sans son RAG chez mon employeur. La recherche documentaire existe dans l'outil, mais l'activer aurait envoyé des informations confidentielles vers un service tiers. J'ai préféré me priver de la fonction que j'avais construite plutôt que d'exposer ces données : le RAG n'a servi que sur mes propres données de test et dans la version portfolio.",
+      "Sortir le texte en streaming plutôt que d'attendre la génération complète. Une attente silencieuse sur une génération longue donne l'impression que l'outil est bloqué.",
+      "Adapter le nombre de stories à la longueur du brief, au lieu d'un nombre fixe. Un brief court qui produit huit stories en invente, un brief riche qui en produit trois en perd.",
+      "Verrouiller la démonstration publique : import et suppression désactivés. Un visiteur peut essayer l'outil sans pouvoir l'abîmer pour le suivant.",
     ],
     outcome:
-      '[À RÉDIGER] Texte de remplissage pour la section Le résultat. Il occupe le volume du texte définitif, environ trois phrases. Texte de remplissage, à remplacer avant toute mise en ligne.',
-    stack: ['[À RÉDIGER]'],
+      "L'outil est en ligne et a été adopté par deux collègues pour leur travail quotidien, le développeur alternant et la responsable catalogage, qui demandait régulièrement des améliorations.",
+    stack: ['React', 'Vite', 'API Claude', 'Pinecone', 'embeddings OpenAI', 'Vercel'],
     media: [
       {
         kind: 'image',
         src: '/images/storypilot-redaction-brief.png',
-        alt: 'Écran de rédaction d’un brief dans StoryPilot AI',
+        alt: "Écran de rédaction d'un brief dans StoryPilot AI",
       },
     ],
   },
