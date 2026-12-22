@@ -18,7 +18,7 @@ const maisonBuna: Project = {
     meta: {
       kind: 'Mission freelance',
       status: 'Livrée et facturée, jamais mise en service',
-      period: '[À RÉDIGER]',
+      period: 'Juin 2026',
       roleSummary: 'Cadrage, conception, pilotage de Claude Code, livraison',
     },
     problem:
