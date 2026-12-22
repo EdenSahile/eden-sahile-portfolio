@@ -103,7 +103,6 @@ Au-delà de la revue générale, regarder en priorité ces pièges propres au re
 5. **Frontière logique / rendu** — le filtre de la liste et la validation du formulaire doivent vivre dans `src/logic/` en fonctions pures testables, pas être recopiés dans un composant. La validation est appelée **des 2 côtés**, par le composant et par la route API : vérifier que c'est bien la même fonction, pas 2 copies qui divergeront.
 6. **Accessibilité** — 44 px de hauteur minimale sur tout élément cliquable, y compris les puces de filtre ; un `aria-label` décrivant l'action sur un bouton d'icône seule ; le focus toujours visible ; toute transition sous `prefers-reduced-motion` ; un élément interactif qui est un vrai `<button>` et non une `<div>` avec un `onClick`.
 7. **États asynchrones du formulaire** — un `await` manquant sur l'envoi, une erreur non attrapée dans le handler de soumission qui laisse le bouton désactivé sans message, un état de chargement qui ne se relâche pas après un échec.
-8. **Dérive des textes repris des maquettes** — le sous-titre de l'accueil, les 3 paragraphes d'introduction du parcours et les 15 descriptions de poste ont été écrits à la main et doivent être repris au mot près. Les comparer au fichier correspondant de `maquettes/`. Une reformulation, même meilleure, est un défaut.
 
 ## Étapes
 
