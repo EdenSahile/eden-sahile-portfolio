@@ -51,3 +51,12 @@ next-env.d.ts
 .playwright-mcp/
 test-results/
 playwright-report/
+
+# Captures d'écran posées à la racine par un outil. Le dépôt ne range aucune image
+# à la racine : les visuels des projets sont dans public/images/, les images du
+# runtime dans src/assets/. Tout fichier image ici est donc un artefact.
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif

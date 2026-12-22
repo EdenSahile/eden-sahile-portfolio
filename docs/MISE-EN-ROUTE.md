@@ -595,6 +595,17 @@ les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destin
 Distinct de la §7 : celle-ci se vide à mesure qu'Eden fournit des fichiers, celle-là porte des
 corrections à faire dans `.claude/`. Aucune n'est urgente, aucune ne doit se perdre.
 
+### Quand cette liste se vide : une branche `chore/dette`
+
+**Après les 7 fiches, avant le lancement.** Une seule branche `chore/dette` les purge d'un
+bloc, et cette section revient à vide.
+
+Sans ce rendez-vous, la liste s'allonge et ne se vide jamais : chaque point est trop petit
+pour mériter sa branche sur le moment, et le lancement arrive avant qu'aucun n'ait été
+traité. Le moment est choisi là parce que les fiches réécrivent le contenu, pas la
+configuration : ces 2 chantiers ne se gênent donc pas, et faire la dette avant les fiches
+n'avancerait pas la mise en ligne.
+
 ### L'arbitrage d'un `AccordionRow` partagé n'a été tenu qu'à moitié
 
 **Ce n'est pas un confort de relecture, c'est une intention annoncée puis perdue.** Au plan de
@@ -697,3 +708,61 @@ Les 2 parades, à appliquer avant de conclure :
   explicitement `"ignored": true` ou `false`, là où `--check` et `--list-different` restent
   muets dans les 2 cas. Pour un code de sortie, écrire la sortie dans un fichier avant de lire
   `$?`, jamais derrière un tube.
+
+
+### `ButtonLink` et `InlineLink` dupliquent leur règle de lien
+
+Les 2 composants portent **les mêmes 7 lignes**, mot pour mot, depuis que les liens vers un
+fichier ont été traités comme externes :
+
+```tsx
+const isFile = /\.[a-z0-9]+$/i.test(href)
+const isInternalRoute = href.startsWith('/') && !isFile
+const isExternal = href.startsWith('http') || isFile
+```
+
+Une correction future devra être faite 2 fois, ou les 2 composants divergeront sans que rien
+ne le signale.
+
+**La limite connue de cette règle** : un slug contenant un point, par exemple
+`/projets/flowdiff.v2`, serait classé comme un fichier et ouvert dans un nouvel onglet. Aucun
+des 7 projets n'est dans ce cas, donc rien ne casse aujourd'hui. Mais c'est exactement ce
+qu'un test attraperait, et il n'y en a pas.
+
+**Pourquoi ce n'est pas extrait tout de suite** : sortir la règle dans `src/logic/` appelle un
+test, et `tests.md` limite explicitement le périmètre de test à 2 unités, le filtre de projets
+et la validation du formulaire. Extraire sans test déplacerait le problème, extraire avec test
+élargirait un périmètre posé volontairement. L'arbitrage se tranche sur la branche
+`chore/dette`, pas au détour d'une PR de contenu.
+
+### « Expected, waiting for status to be reported » : faire démarrer, jamais contourner
+
+Le check `ci` est **requis**. Quand GitHub l'affiche en « Expected — Waiting for status to be
+reported », il attend un résultat que personne ne lui enverra, et le merge est bloqué pour de
+bon. Ce n'est pas une lenteur : c'est qu'**aucune exécution du workflow n'a démarré**.
+
+2 causes distinctes se sont produites sur ce projet :
+
+1. **Une branche sans le fichier de workflow.** `.github/workflows/` n'existait pas encore sur
+   la branche, donc rien ne pouvait se déclencher.
+2. **Un conflit de fusion.** GitHub ne sait pas calculer la fusion d'une PR en conflit, donc il
+   ne construit pas la révision de test et les workflows `pull_request` ne partent pas.
+
+**Dans les 2 cas, la réponse est de faire démarrer l'exécution, jamais de contourner le
+contrôle requis.** Ne pas retirer `ci` des checks requis, ne pas forcer le merge, ne pas
+pousser un commit vide en espérant que ça passe.
+
+**Le diagnostic tient en une commande**, et c'est par elle qu'il faut commencer :
+
+```
+gh pr view <n> --json mergeable,mergeStateStatus
+```
+
+`CONFLICTING` et `DIRTY` désignent la cause 2. Le 22/12/2026, la page de statut de GitHub a
+été consultée et la facturation soupçonnée avant cette commande, alors qu'elle donnait la
+réponse en une ligne. Le dépôt étant public, ses minutes Actions sont d'ailleurs illimitées :
+l'hypothèse du quota ne pouvait pas tenir.
+
+**Vercel rend la panne trompeuse** : il construit le commit de la branche, pas la fusion, donc
+ses checks passent au vert pendant que `ci` reste muet. Des checks verts sur une PR bloquée ne
+disent donc rien de l'état de la CI.
