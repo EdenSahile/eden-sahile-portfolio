@@ -2,8 +2,14 @@
 export type ProjectTag =
   'Produit IA' | 'Agent IA' | 'RAG' | 'Automatisation' | 'Full stack' | 'B2B' | 'Code manuel'
 
-/** Ce que le lien ouvre. Le comportement se décide là-dessus, jamais sur le libellé. */
-export type ProjectLinkKind = 'demo' | 'repo' | 'article'
+/**
+ * Ce que le lien ouvre. Le comportement se décide là-dessus, jamais sur le libellé.
+ * L'union ne distingue que ce sur quoi le code agit : seul FeaturedProject choisit,
+ * et il ne cherche que la démo. `other` assume d'être le fourre-tout. Le jour où une
+ * fiche devra traiter un type à part, l'ajouter ici fera échouer le build aux endroits
+ * à reprendre.
+ */
+export type ProjectLinkKind = 'demo' | 'repo' | 'other'
 
 export type ProjectLink = {
   kind: ProjectLinkKind
