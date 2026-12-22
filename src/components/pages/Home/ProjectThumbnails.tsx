@@ -6,7 +6,11 @@ type ProjectThumbnailsProps = {
   projects: readonly Project[]
 }
 
-/** Bande volontairement rognée à 270 px de haut : le bas des vignettes est coupé. */
+/**
+ * Bande volontairement rognée : le bas des vignettes est coupé. Le rognage vit sur
+ * chaque lien et non sur la section, pour que la bordure suive le rectangle visible
+ * au lieu d'être coupée avec l'image.
+ */
 export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) {
   // next/image rejette un src vide. Le prédicat écarte le cas au lieu de le repousser
   // sur l'appelant, qui pourrait changer d'ordre ou de filtre sans le savoir.
@@ -15,16 +19,13 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
   )
 
   return (
-    <section
-      aria-label="Aperçu des projets"
-      className="mx-auto mt-[23px] h-[270px] max-w-[1200px] overflow-hidden px-[40px]"
-    >
+    <section aria-label="Aperçu des projets" className="mx-auto mt-[23px] max-w-[1200px] px-[40px]">
       <div className="grid grid-cols-3 gap-[22px]">
         {withImage.map((project) => (
           <Link
             key={project.slug}
             href={`/projets/${project.slug}`}
-            className="group block"
+            className="group block h-[270px] overflow-hidden border-2 border-rule transition-colors hover:border-accent"
             aria-label={project.name}
           >
             <Image
@@ -33,7 +34,7 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
               width={400}
               height={300}
               sizes="(min-width: 1200px) 372px, 33vw"
-              className="block aspect-4/3 w-full border border-rule object-cover object-left-top transition-colors group-hover:border-accent"
+              className="block aspect-4/3 w-full object-cover object-left-top"
             />
           </Link>
         ))}
