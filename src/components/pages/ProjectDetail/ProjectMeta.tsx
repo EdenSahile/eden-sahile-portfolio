@@ -15,7 +15,8 @@ export default function ProjectMeta({ meta }: ProjectMetaProps) {
   ]
 
   return (
-    <dl className="m-0">
+    // Le filet du bas ferme la liste : la maquette pose 4 border-top et 1 border-bottom.
+    <dl className="m-0 border-b border-rule">
       {rows.map(({ label, value, isAccent }) => (
         <div key={label} className="flex justify-between gap-[18px] border-t border-rule py-[14px]">
           <dt className="shrink-0 text-meta whitespace-nowrap text-subtle">{label}</dt>
