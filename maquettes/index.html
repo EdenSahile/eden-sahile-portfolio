@@ -69,8 +69,10 @@ a:hover{color:#CFF245}
 
   </section>
 
+  <!-- gap de 23 et non 22 : 1120 - 46 donne 358 px pile par colonne. Sur une valeur
+       fractionnaire, le navigateur étale les bordures sur 2 pixels. -->
   <section aria-label="Aperçu des projets" style="max-width: 1200px; margin: 0 auto; padding: 0 40px; margin-top: 23px">
-    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:22px">
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:23px">
       <a class="vignette" href="projet-detail.html"><img src="images/flowdiff-tableau-de-bord.png" alt="FlowDiff, tableau de bord pour les libraires" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top"></a>
       <a class="vignette" href="projet-detail.html"><img src="images/storypilot-redaction-brief.png" alt="StoryPilot AI, écran de rédaction d'un brief" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top"></a>
       <a class="vignette" href="projet-detail.html"><img src="images/maison-buna-devis.png" alt="Maison Buna, formulaire de demande de devis" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top"></a>
