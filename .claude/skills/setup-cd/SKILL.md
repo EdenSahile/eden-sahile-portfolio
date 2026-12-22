@@ -36,16 +36,33 @@ Les valeurs en jeu : le **nom du projet Vercel**, la **branche de production** (
 
 ### 1. Brancher le projet Vercel
 
-Import du repo depuis le dashboard Vercel. **Next.js est détecté automatiquement** : ne pas toucher au preset, ni à la commande de build, ni au dossier de sortie. Définir la **Production Branch** sur `main`. Les autres branches sortiront en preview, ce qui est le comportement voulu.
+Import du repo depuis le dashboard Vercel. **Next.js est détecté automatiquement** : ne pas toucher au preset ni au dossier de sortie. Définir la **Production Branch** sur `main`. Les autres branches sortiront en preview, ce qui est le comportement voulu.
+
+**La commande de build se pose dans un `vercel.json` à la racine, jamais dans le dashboard** :
+
+```json
+{
+  "buildCommand": "pnpm check:publication && pnpm build"
+}
+```
+
+Ce fichier a priorité sur la case du dashboard, qui reste vide.
+
+**Pourquoi dans le dépôt et pas dans le formulaire.** `check:publication` est le verrou de publication : il refuse de livrer un site dont le contenu n'est pas fini. C'est une sécurité, et une sécurité ne vit pas dans un champ de formulaire. Dans le dashboard, elle se modifie sans laisser de trace, elle ne se relit pas en PR, et elle disparaît le jour où le projet Vercel est recréé. Dans `vercel.json`, elle est versionnée et reproductible.
 
 ### 2. Les variables d'environnement
 
 C'est le seul point délicat, et il porte sur la confidentialité, pas sur la configuration.
 
-- **`CONTACT_EMAIL`** : l'adresse de destination du formulaire.
-- **La clé du service d'envoi** (Resend ou équivalent).
+`.env.example` fait foi. Il en nomme 3 :
 
-**Aucune de ces deux variables ne doit être préfixée `NEXT_PUBLIC_`.** En Next.js, ce préfixe est exactement ce qui fait entrer une variable dans le code envoyé au navigateur. Une adresse ou une clé qui porte ce préfixe est publique, lisible par n'importe qui et moissonnable par les robots.
+- **`BREVO_API_KEY`** : la clé API de Brevo, le service d'envoi. Onglet SMTP & API du tableau de bord Brevo.
+- **`CONTACT_EMAIL`** : l'adresse de destination du formulaire.
+- **`CONTACT_SENDER_EMAIL`** : l'expéditeur, qui doit être un expéditeur vérifié dans Brevo. Brevo refuse l'envoi si cette adresse n'est pas validée chez lui.
+
+**Aucune de ces 3 variables ne doit être préfixée `NEXT_PUBLIC_`.** En Next.js, ce préfixe est exactement ce qui fait entrer une variable dans le code envoyé au navigateur. Une adresse ou une clé qui porte ce préfixe est publique, lisible par n'importe qui et moissonnable par les robots.
+
+**Contrairement à la commande de build, ces 3 variables restent dans le dashboard** : ce sont des secrets, et un secret ne se commite pas.
 
 Les poser dans Vercel pour **Production et Preview**. Vérifier ensuite qu'elles ne sont lues que depuis `src/app/api/contact/route.ts`.
 
