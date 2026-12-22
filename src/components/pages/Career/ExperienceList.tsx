@@ -23,18 +23,18 @@ export default function ExperienceList() {
 
   return (
     <div className="flex flex-col gap-[18px]">
-      <div className="flex flex-wrap gap-[10px]">
+      <div className="flex flex-wrap items-center justify-end gap-[10px] py-[22px]">
         <button
           type="button"
           onClick={() => setOpen(new Set(EXPERIENCES.map((e) => e.title)))}
-          className="inline-flex min-h-[44px] items-center rounded-full border border-rule px-[16px] text-label font-medium text-muted"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-rule px-[16px] py-[9px] text-[14px] font-medium text-muted"
         >
           {CAREER.expandAllLabel}
         </button>
         <button
           type="button"
           onClick={() => setOpen(new Set())}
-          className="inline-flex min-h-[44px] items-center rounded-full border border-rule px-[16px] text-label font-medium text-muted"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-rule px-[16px] py-[9px] text-[14px] font-medium text-muted"
         >
           {CAREER.collapseAllLabel}
         </button>

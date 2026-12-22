@@ -3,14 +3,15 @@ import { CAREER } from '@/data/career'
 
 export default function CareerIntro() {
   return (
-    <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[56px] px-[40px] pt-[72px] pb-[48px]">
-      <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[26px]">
-        <h1 className="font-display text-[72px] leading-[1.02] font-normal tracking-[-0.03em]">
+    <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[56px] px-[40px] pt-[72px] pb-[56px]">
+      <div className="flex min-w-0 flex-[999_1_460px] flex-col gap-[26px]">
+        <h1 className="font-display text-[72px] leading-[1.04] font-normal tracking-[-0.015em]">
           {CAREER.heading}
         </h1>
-        <div className="flex flex-col gap-[18px]">
+        {/* La maquette sépare les paragraphes par un <br> vide, soit 18 × 1,7. */}
+        <div className="flex flex-col gap-[30.6px]">
           {CAREER.intro.map((paragraph) => (
-            <p key={paragraph.slice(0, 40)} className="m-0 text-lead leading-[1.7] text-prose">
+            <p key={paragraph.slice(0, 40)} className="m-0 text-lead leading-[1.7] text-muted">
               {paragraph}
             </p>
           ))}

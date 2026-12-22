@@ -12,8 +12,8 @@ export default function FeaturedProject({ project }: FeaturedProjectProps) {
   const demo = project.links.find((link) => link.kind === 'demo')
 
   return (
-    <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-[40px] pt-[72px] pb-[72px]">
-      <div className="flex flex-wrap items-baseline justify-between gap-[24px]">
+    <section className="mx-auto flex max-w-[1200px] flex-col gap-[26px] px-[40px] pt-[64px] pb-[80px]">
+      <div className="flex flex-wrap items-baseline justify-between gap-[20px] border-t border-rule pt-[20px]">
         <h2 className="text-label font-semibold tracking-[0.09em] text-subtle uppercase">
           {HOME.featured.heading}
         </h2>
@@ -49,7 +49,7 @@ export default function FeaturedProject({ project }: FeaturedProjectProps) {
           width={1175}
           height={600}
           sizes="(min-width: 1200px) 1120px, 100vw"
-          className="mt-[30px] w-full border border-rule object-cover"
+          className="w-full object-cover"
         />
       ) : null}
     </section>

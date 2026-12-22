@@ -14,7 +14,10 @@ type ProjectDetailPageProps = {
   next: Project
 }
 
-const SECTION_HEADING = 'text-label font-semibold tracking-[0.09em] text-subtle uppercase'
+const HEADING_BASE = 'text-label font-semibold tracking-[0.09em] uppercase'
+/** Les 4 sections du récit sont en accent, l'encart Stack et la galerie en gris. */
+const SECTION_HEADING = `${HEADING_BASE} text-accent`
+const ASIDE_HEADING = `${HEADING_BASE} text-subtle`
 
 export default function ProjectDetailPage({ project, next }: ProjectDetailPageProps) {
   const { sections } = PROJECTS_SCREEN.detail
@@ -33,17 +36,17 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
       </div>
 
       <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[56px] px-[40px] pt-[24px] pb-[56px]">
-        <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[22px]">
+        <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[24px]">
           <h1 className="text-[66px] leading-[1.02] font-normal tracking-[-0.04em]">
             {project.name}
           </h1>
-          <p className="max-w-[46ch] text-lead leading-[1.65] text-prose">{detail.tagline}</p>
+          <p className="max-w-[46ch] text-[21px] leading-[1.55] text-ink">{detail.tagline}</p>
 
-          <div className="flex flex-wrap gap-[10px]">
+          <div className="flex flex-wrap gap-[9px]">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center rounded-full border border-rule px-[14px] py-[6px] text-label text-muted"
+                className="inline-flex items-center rounded-full border border-rule px-[14px] py-[7px] text-label font-medium text-subtle"
               >
                 {tag}
               </span>
@@ -106,7 +109,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
         </div>
 
         <aside className="flex min-w-0 flex-[1_1_260px] flex-col gap-[14px]">
-          <h2 className={SECTION_HEADING}>{sections.stack}</h2>
+          <h2 className={ASIDE_HEADING}>{sections.stack}</h2>
           {/* Un seul paragraphe, une techno par ligne, comme la maquette : pas de pastilles. */}
           <p className="text-body leading-[2] whitespace-pre-line text-prose">
             {detail.stack.join('\n')}
@@ -119,7 +122,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
 
       {detail.media.length > 0 ? (
         <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-[40px] pb-[72px]">
-          <h2 className={SECTION_HEADING}>{sections.gallery}</h2>
+          <h2 className={ASIDE_HEADING}>{sections.gallery}</h2>
           <ProjectGallery media={detail.media} />
         </section>
       ) : null}
