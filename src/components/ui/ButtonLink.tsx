@@ -14,10 +14,10 @@ type ButtonLinkProps = {
 
 /**
  * Les 3 gabarits relevés sur les maquettes. Les valeurs ne sont pas arrondies.
- * `nav` se resserre sous 768 px pour que le nom tienne sur une ligne à 360 px.
+ * `nav` se resserre sous 375 px pour que le nom tienne sur une ligne à 360 px.
  */
 const SIZES: Record<ButtonLinkSize, string> = {
-  nav: 'min-h-[44px] px-[16px] md:px-[22px] text-meta rounded-full',
+  nav: 'min-h-[44px] px-[16px] min-[375px]:px-[22px] text-meta rounded-full',
   cta: 'min-h-[50px] px-[28px] text-body rounded-full',
   flat: 'min-h-12 px-[26px] text-body',
 }
