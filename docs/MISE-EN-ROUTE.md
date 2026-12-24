@@ -62,10 +62,10 @@ porte afficherait un bouton qui ne renvoie rien.
   collante. Au fil du scroll, un filet citron se trace dessous et « AI Product Builder »
   apparaît à droite du nom, pendant que le hero s'efface. Partout ailleurs, elle défile avec
   la page.
-  **Sous 768 px**, elle fait 105 px : le nom, puis Projets et Parcours dessous, en cibles de
-  44 px, et « Me contacter » à droite. Le lien Contact y est masqué, le bouton mène au même
-  endroit. **Critère : « Eden Sahilé » tient sur une seule ligne** dès 360 px, à vérifier aussi
-  dans Safari iOS, qui ne rend pas les polices comme Chromium.
+  **Sous 768 px**, elle fait 105 px : le nom, puis Projets, Parcours et Contact dessous, en
+  cibles de 44 px. Le bouton « Me contacter » y est masqué, faute de place : le lien Contact mène
+  au même endroit. **Critère : « Eden Sahilé » tient sur une seule ligne** dès 360 px, à vérifier
+  aussi dans Safari iOS, qui ne rend pas les polices comme Chromium.
 - **Contact** pointe vers `/#contact`, l'ancre du formulaire sur l'accueil, depuis n'importe
   quelle page.
 - **Bouton de retour en haut** : carré de 48 px, arrondi 10 px, fixé en bas à droite à 28 px
@@ -73,10 +73,16 @@ porte afficherait un bouton qui ne renvoie rien.
   chevauchement est voulu. En React, utiliser
   `ArrowUpIcon` de `lucide-react`, **pas** le SVG dessiné à la main dans la maquette (règle
   `icones.md`).
+- **Appel au contact** : « Disponible pour un CDI. » en serif, et le bouton « Me contacter »
+  plein citron juste après, sous un filet d'un pixel. **Le bouton reste à gauche** : poussé à
+  droite, il passait sous le bouton de retour en haut. Il ferme `/projets`, chaque fiche projet, avant la
+  navigation entre projets, et Parcours, où « Voir mes projets » s'y ajoute. C'est
+  `components/ui/ContactCall.tsx`. **Ne pas le retirer des pages projets** : la barre n'y est pas
+  collante, un recruteur qui finit de lire n'aurait plus aucun accès au contact à l'écran. Sur
+  ces pages, il n'est pas dans les maquettes : c'est un ajout du 24/12/2026.
 - **Pied de page** : il n'est **pas commun aux 4 pages**, contrairement à ce que ce document
   affirmait. Les maquettes en montrent **2 différents, sur 2 pages seulement** :
-  - `parcours.html` : phrase en serif « Disponible pour un CDI. », puis 2 boutons,
-    « Me contacter » plein citron et « Voir mes projets » en contour ;
+  - `parcours.html` : l'appel au contact ci-dessus, avec ses 2 boutons ;
   - `projet-detail.html` : une navigation entre projets, « Tous les projets » à gauche et
     « Projet suivant, <nom> » à droite.
   - `index.html` et `projets.html` n'ont **aucun** pied de page.
@@ -868,6 +874,18 @@ Quand un bouton du hero est effacé par le scroll, l'atteindre au clavier le fai
 
 - **Firefox** : scroller l'accueil au-delà du hero, revenir en arrière avec Maj+Tab, et vérifier que les 2 boutons réapparaissent et que le contour des vignettes n'est pas coupé par la barre.
 - **VoiceOver** : refaire ce parcours en déplaçant le curseur VoiceOver au lieu de Tab. Il peut poser le focus lui-même, sans déclencher `:focus-visible` : les boutons resteraient alors invisibles.
+
+### Le bouton de retour en haut recouvre la fin des pages
+
+**3 cas le 24/12/2026**, tous dus au même bouton fixe, qui passe par-dessus ce qui se trouve en bas à droite :
+
+- le tableau Type / Statut / Période / Mon rôle des fiches : une marge lui est réservée sous 768 px, il reste recouvert de 768 à 1 271 px ;
+- l'appel au contact de Parcours et de `/projets` : ses boutons sont passés à gauche. Il reste un contact de 5 à 21 px sur le bord d'un bouton, sans toucher son texte, vers 430 et 720-730 px sur Parcours, et vers 530-540 px sur `/projets` ;
+- « Projet suivant », en bas des fiches : recouvert à 320 px, puis de 480 à 1 240 px environ. **Accepté pour l'instant**, il est secondaire.
+
+Les 2 premiers ont été corrigés un par un, et le prochain élément posé en bas à droite aura le même défaut.
+
+**À faire** : un bouton collant jusqu'au pied de page, qui se range au-dessus du contenu final au lieu de passer dessus. Une fois en place, retirer la marge réservée dans `ProjectMeta.tsx` si elle ne sert plus, et revoir la ligne de `ui.md` qui présente le chevauchement comme voulu.
 
 ### À traiter dans la PR des fiches projet
 
