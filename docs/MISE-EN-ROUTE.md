@@ -157,8 +157,9 @@ bandeau (`images-projet.md`) et les vidéos : elle n'apparaît que si la fiche e
 sont en 4/3 sur 2 colonnes, empilées sous 768 px ; seule sur sa ligne, une capture la prend en
 entier, en 16/9.
 
-**Sous 768 px, le tableau Type / Statut / Période / Mon rôle garde une marge à droite**, pour que
-le bouton de retour en haut ne couvre pas ses valeurs. Elle se calcule à partir de la taille du
+**Sous 768 px, le tableau Type / Statut / Période / Mon rôle empile l'étiquette au-dessus de la
+valeur, et garde une marge à droite** pour que le bouton de retour en haut ne couvre pas les
+valeurs longues. Elle se calcule à partir de la taille du
 bouton, de sa distance au bord et de la gouttière : 48 + 16 - 40 = 24 px.
 
 ### Parcours
@@ -166,7 +167,7 @@ bouton, de sa distance au bord et de la gouttière : 48 + 16 - 40 = 24 px.
 C'est la page la plus riche, ~6200 px de haut.
 
 1. **Introduction** : titre « Mon parcours » en serif 72 px, 40 px sous 768 px, trois paragraphes écrits à la main
-   par Eden (à reprendre au mot près), et son portrait en cercle de 260 px à droite, centré sous le texte en dessous de 1024 px.
+   par Eden (à reprendre au mot près), et son portrait en cercle de 260 px à droite, centré sous le texte en dessous de 856 px, la largeur à partir de laquelle les 2 tiennent côte à côte.
    Le bloc de texte occupe toute la largeur disponible jusqu'à la photo, **sans `max-width`**.
 2. **Navigation de sections collante** : trois puces, Expérience / Compétences / Formation,
    dans une barre qui reste en haut pendant tout le défilement. Elles pointent vers des ancres.
@@ -685,7 +686,7 @@ disent donc rien de l'état de la CI.
 
 ## 7. Ce que je dois encore fournir
 
-Les fichiers de `src/data/projects/` sont en place, mais 4 éléments ne peuvent venir que
+Les fichiers de `src/data/projects/` sont en place, mais 3 éléments ne peuvent venir que
 d'Eden. Ils sont listés ici pour qu'aucun ne se perde entre 2 sessions. Les textes manquants,
 eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 `pnpm check:publication` les compte tout seul.
@@ -693,13 +694,8 @@ eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 | À fournir | Où ça se pose | Sans ça |
 |---|---|---|
 | L'**identifiant YouTube** de la démo de l'agent de service client, et son **image d'affiche** | `agentServiceClient.ts`, champ `detail.media` | la fiche n'a pas de bloc vidéo. `detail.media` reste un tableau **vide**, volontairement : un identifiant marqué `[À RÉDIGER]` afficherait une iframe en erreur au milieu de la fiche, et l'affiche n'existe pas non plus |
-| La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc `pnpm check:publication` interrompt le build Vercel |
-| La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
 | Un **portrait en plus grande définition** que le 400 × 400 actuel | `career.ts`, champ `portrait` | affiché à 260 px, le fichier de 400 px ne couvre pas un écran Retina, qui en demande 520. Le flou se verra sur la page Parcours |
-| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre à 2 470 px de large au moins**, ce que demande une fiche projet en Retina |
-
-Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
-les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destination.
+| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 fiches n'ont pas de bandeau. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre à 2 470 px de large au moins**, ce que demande une fiche projet en Retina |
 
 ---
 

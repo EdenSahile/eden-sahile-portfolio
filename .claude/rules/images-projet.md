@@ -19,10 +19,10 @@ page, en bandeau en haut et dans la galerie en bas.
 
 ## Pourquoi cette rule existe
 
-Le 24/12/2026, `maisonBuna.ts` et `storypilot.ts` affichaient chacun leur capture 2 fois.
-`flowdiff.ts` portait pourtant, juste au-dessus de son `media: []`, un commentaire qui disait
-exactement quoi ne pas faire. Les 2 autres fiches ne l'ont pas suivi, parce qu'**un commentaire
-ne se lit que dans le fichier où il est écrit**. Il a été retiré de `flowdiff.ts`, le seul à le
+Les 3 fiches avec capture ont été créées avec le doublon, le 20/12/2026. Il a été corrigé le soir
+même dans `flowdiff.ts` seulement, avec un commentaire qui expliquait quoi ne pas faire.
+`maisonBuna.ts` et `storypilot.ts` l'ont gardé jusqu'au 24/12/2026, parce qu'**un commentaire ne
+se lit que dans le fichier où il est écrit**. Il a été retiré de `flowdiff.ts`, le seul à le
 porter, au profit de cette rule.
 
 Rien dans le build ne signale la répétition : ni `pnpm build`, ni la CI, ni
