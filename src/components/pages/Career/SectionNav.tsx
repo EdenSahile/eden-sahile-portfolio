@@ -29,7 +29,7 @@ export default function SectionNav() {
         return heading.getBoundingClientRect().top <= landing + LANDING_TOLERANCE
       })
 
-      // En bas de page, le dernier titre peut ne jamais atteindre la barre sur un grand écran.
+      // En bas de page, le dernier titre peut ne jamais atteindre la barre (limite : runbook §1).
       const isAtBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 1
       const current = isAtBottom ? CAREER.sections.at(-1) : crossed.at(-1)
 
