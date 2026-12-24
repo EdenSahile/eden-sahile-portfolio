@@ -13,18 +13,30 @@ export default function ProjectGallery({ media }: ProjectGalleryProps) {
   return (
     <>
       {images.length > 0 ? (
-        <div className="grid grid-cols-2 gap-[22px]">
-          {images.map((image) => (
-            <Image
-              key={image.src}
-              src={image.src}
-              alt={image.alt}
-              width={560}
-              height={420}
-              sizes="(min-width: 1200px) 549px, 50vw"
-              className="aspect-4/3 w-full border border-rule object-cover"
-            />
-          ))}
+        <div className="grid grid-cols-1 gap-[22px] md:grid-cols-2">
+          {images.map((image, index) => {
+            // Une capture seule sur sa ligne la prend en entier : en demi-colonne,
+            // elle laisserait une cellule vide à côté d'elle.
+            const isFullWidth = index === images.length - 1 && images.length % 2 === 1
+
+            return (
+              <Image
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                width={1175}
+                height={881}
+                sizes={
+                  isFullWidth
+                    ? '(min-width: 1200px) 1120px, 100vw'
+                    : '(min-width: 1200px) 549px, (min-width: 768px) 50vw, 100vw'
+                }
+                className={`aspect-4/3 w-full border border-rule object-cover ${
+                  isFullWidth ? 'md:col-span-2' : ''
+                }`}
+              />
+            )
+          })}
         </div>
       ) : null}
 
