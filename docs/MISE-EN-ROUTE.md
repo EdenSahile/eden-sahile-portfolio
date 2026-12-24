@@ -72,13 +72,15 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
   collante. Au fil du scroll, un filet citron se trace dessous et « AI Product Builder »
   apparaît à droite du nom, pendant que le hero s'efface. Partout ailleurs, elle défile avec
   la page.
-  **Sous 768 px**, elle tient en 79 px : le nom, puis Projets et Parcours dessous, et « Me
-  contacter » à droite. Le lien Contact y est masqué, le bouton mène au même endroit.
+  **Sous 768 px**, elle fait 105 px : le nom, puis Projets et Parcours dessous, en cibles de
+  44 px, et « Me contacter » à droite. Le lien Contact y est masqué, le bouton mène au même
+  endroit. **Critère : « Eden Sahilé » tient sur une seule ligne** dès 360 px, à vérifier aussi
+  dans Safari iOS, qui ne rend pas les polices comme Chromium.
 - **Contact** pointe vers `/#contact`, l'ancre du formulaire sur l'accueil, depuis n'importe
   quelle page.
 - **Bouton de retour en haut** : carré de 48 px, arrondi 10 px, fixé en bas à droite à 28 px
-  des bords, fond citron, flèche sombre. **Sous 1300 px**, il est collé au bord droit et large
-  de 40 px, la marge de la page, pour ne recouvrir aucun contenu. En React, utiliser
+  des bords, 16 px sous 768 px, fond citron, flèche sombre. Il flotte au-dessus du contenu, le
+  chevauchement est voulu. En React, utiliser
   `ArrowUpIcon` de `lucide-react`, **pas** le SVG dessiné à la main dans la maquette (règle
   `icones.md`).
 - **Pied de page** : il n'est **pas commun aux 4 pages**, contrairement à ce que ce document
@@ -115,6 +117,10 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 
 **Tailles sous 768 px** : titre 48 px, « Parlons de votre produit » 36 px, chiffres 36 px, projet
 mis en avant 28 px. Les autres textes ne changent pas.
+
+**Rythme vertical sous 768 px**, sur l'accueil et Parcours : 88 px entre 2 sections
+(`--spacing-section`), et toujours plus d'espace autour d'un filet qu'à l'intérieur du bloc
+qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
 
 ### Projets (liste)
 
@@ -156,12 +162,12 @@ C'est la page la plus riche, ~6200 px de haut.
    Le bloc de texte occupe toute la largeur disponible jusqu'à la photo, **sans `max-width`**.
 2. **Navigation de sections collante** : trois puces, Expérience / Compétences / Formation,
    dans une barre qui reste en haut pendant tout le défilement. Elles pointent vers des ancres.
-   En React, **ajouter un `IntersectionObserver`** pour passer la puce de la section courante
-   en citron. La maquette ne le fait pas, c'est une limite du canvas, pas un choix.
+   La puce de la section courante passe en citron. La marge d'ancre et le seuil de la puce se
+   dérivent tous 2 de la hauteur réelle de la barre, mesurée par `SectionNav.tsx`.
 3. **Trois séparateurs de section** : un filet citron continu de 2 px sur toute la largeur,
    puis le nom de la section en Instrument Serif 34 px. Les filets internes aux listes font
    1 px en `#2A2A27` : deux épaisseurs, deux niveaux de hiérarchie.
-4. **Expérience** : 15 postes, **les 3 premiers dépliés** au chargement. Chaque ligne se
+4. **Expérience** : 15 postes, **tous repliés** au chargement, à toutes les largeurs. Chaque ligne se
    déplie au clic, avec un `+` ou un `−` à droite. Deux boutons en haut, « Tout déplier » et
    « Tout replier », qui agissent sur les 15 sans exception.
    Chaque ligne : période en citron et entreprise à gauche sur 220 px, intitulé en 25 px et
@@ -540,7 +546,8 @@ Lance le site en local et vérifie, avec Playwright :
 1. le rendu des quatre pages à 360, 768 et 1280 px, en comparant chacune à son fichier
    de maquettes/, et signale tout écart de mise en page
 2. les comportements de la section 1 de docs/MISE-EN-ROUTE.md, un par un :
-   recherche, filtres, accordéons, navigation de sections, envoi du formulaire
+   recherche, filtres, accordéons, navigation de sections, envoi du formulaire,
+   et le nom sur une seule ligne dans la barre à 360 px
 3. la console, en corrigeant toutes les erreurs et tous les avertissements
 4. qu'aucune adresse email en clair n'apparaît dans le bundle client
 ```
@@ -593,7 +600,7 @@ au second.
 **Une barre collante de hauteur variable casse les ancres.** Quand les puces passaient à la
 ligne, la barre grandissait de 162 à 538 px selon la largeur, et le titre visé atterrissait
 derrière elle. Si une barre collante revient, sa hauteur doit être constante, ou le décalage
-d'ancre doit suivre par media query.
+d'ancre doit se dériver de sa hauteur mesurée, comme sur Parcours (règle `seuils-derives.md`).
 
 **Les cibles tactiles sont à 44 px minimum**, y compris les puces de filtre.
 
@@ -834,15 +841,14 @@ filtre ? Le jour où un 9e tag arrive, la question se posera plus durement.
 
 **À faire** : observer les 3 prochains merges, sorties redirigées vers des fichiers, et noter si le verrou revient. S'il revient, le tube est hors de cause et il faut chercher ailleurs. `merge-pr` porte déjà la consigne de redirection et la marche à suivre quand le verrou est là.
 
-### Les bords des vignettes se lissent sous 1280 px de fenêtre
+### Les bords des vignettes se lissent entre 1024 et 1280 px de fenêtre
 
-L'écart de 23 px entre colonnes ne donne un nombre entier de pixels **que lorsque `max-w-[1200px]` s'applique**, soit au-delà de 1280 px de fenêtre : en dessous, la grille redevient fluide, la colonne tombe sur des valeurs comme 319,66 px, et le navigateur étale les bords verticaux sur 2 pixels, inégalement d'une vignette à l'autre.
+L'écart de 23 px entre colonnes ne donne un nombre entier de pixels **que lorsque `max-w-[1200px]` s'applique**, soit au-delà de 1280 px de fenêtre : en dessous, la grille redevient fluide jusqu'à 1024 px, où les vignettes s'empilent. La colonne tombe sur des valeurs comme 319,66 px, et le navigateur étale les bords verticaux sur 2 pixels, inégalement d'une vignette à l'autre.
 
 ```
 fenêtre 1512 → colonne 358     bords nets
 fenêtre 1280 → colonne 358     bords nets
 fenêtre 1100 → colonne 319,66  bords lissés
-fenêtre 1000 → colonne 286,33  bords lissés
 ```
 
 Aucune valeur d'écart ne corrige ça : une largeur fluide divisée par 3 tombe rarement sur un entier. Un vrai correctif voudrait dire renoncer à la grille fluide sous 1280 px. Constaté le 22/12/2026, l'inspecteur ouvert rétrécissant la fenêtre sous ce seuil.
@@ -856,9 +862,8 @@ Quand un bouton du hero est effacé par le scroll, l'atteindre au clavier le fai
 - **Firefox** : scroller l'accueil au-delà du hero, revenir en arrière avec Maj+Tab, et vérifier que les 2 boutons réapparaissent et que le contour des vignettes n'est pas coupé par la barre.
 - **VoiceOver** : refaire ce parcours en déplaçant le curseur VoiceOver au lieu de Tab. Il peut poser le focus lui-même, sans déclencher `:focus-visible` : les boutons resteraient alors invisibles.
 
-### À traiter dans la PR `/parcours` et fiches projet
+### À traiter dans la PR des fiches projet
 
 Relevé le 24/12/2026 pendant l'adaptation mobile de l'accueil, non corrigé :
 
 - **`/projets/automatisation-qa` défile horizontalement à 375 px** : le titre est plus large que l'écran, la page mesure 471 px. À 320 px, celui de `/projets/storypilot` déborde aussi.
-- **`/parcours`, navigation de sections** : sous 768 px, la puce allumée a un cran de retard, un clic sur Formation allume Compétences. `STICKY_OFFSET` vaut 120 dans `SectionNav.tsx`, alors que le titre s'arrête à 148 px. **Dériver le seuil de la hauteur réelle de la navigation collée** (règle `seuils-derives.md`). Attendre la vérification d'Eden sur son téléphone, qui dira si la page défile bien au clic.
