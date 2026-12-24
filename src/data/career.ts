@@ -11,7 +11,7 @@ export const CAREER = {
     "Pendant quatre ans chez Amalivre, j'ai piloté quatre produits en parallèle avec six développeurs : deux sites e-commerce et deux modules de gestion commerciale. Entretiens métier, maquettes, user stories, recette.\u00a0",
     "Depuis l'été 2026, je construis. J'ai livré une première application à une cliente avec Eden IA Studio, et je développe mes propres produits IA avec Claude Code, dans un cadre que j'ai construit moi-même : règles de projet, agents de test et de revue, contrôles automatiques avant chaque livraison. Je ne tape pas le code ligne à ligne : je le dirige, je le lis et je le corrige. J'automatise aussi des processus métier avec n8n et Make.",
   ],
-  /** Les 3 sections, dans l'ordre d'affichage. L'id sert d'ancre et de cible à l'observateur. */
+  /** Les 3 sections, dans l'ordre d'affichage. L'id sert d'ancre et de repère à la puce active. */
   sections: [
     { id: 'sect-experience', label: 'Expérience' },
     { id: 'sect-competences', label: 'Compétences' },

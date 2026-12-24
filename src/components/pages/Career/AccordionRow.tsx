@@ -66,16 +66,15 @@ export default function AccordionRow({
         donc toujours, et le Ctrl+F trouve le texte d'une expérience repliée. Un
         navigateur qui ignore la valeur « until-found » applique quand même le
         `hidden`, donc le repli est préservé.
+        Il ne porte aucune classe : un `flex` annulerait ce repli dans ces navigateurs, et
+        une marge intérieure resterait visible sous la ligne repliée.
       */}
-      <div
-        ref={panelRef}
-        id={panelId}
-        hidden={!isOpen}
-        className="pb-[32px] md:flex md:gap-[40px] md:pb-[26px]"
-      >
-        <span aria-hidden="true" className="hidden w-[220px] flex-[0_0_220px] md:block" />
-        <div className="min-w-0 text-body leading-[1.7] whitespace-pre-line text-prose md:flex-1">
-          {children}
+      <div ref={panelRef} id={panelId} hidden={!isOpen}>
+        <div className="pb-[32px] md:flex md:gap-[40px] md:pb-[26px]">
+          <span aria-hidden="true" className="hidden w-[220px] flex-[0_0_220px] md:block" />
+          <div className="min-w-0 text-body leading-[1.7] whitespace-pre-line text-prose md:flex-1">
+            {children}
+          </div>
         </div>
       </div>
     </div>

@@ -164,6 +164,9 @@ C'est la page la plus riche, ~6200 px de haut.
    dans une barre qui reste en haut pendant tout le défilement. Elles pointent vers des ancres.
    La puce de la section courante passe en citron. La marge d'ancre et le seuil de la puce se
    dérivent tous 2 de la hauteur réelle de la barre, mesurée par `SectionNav.tsx`.
+   **Limite acceptée, à ne pas signaler en revue** : sur une fenêtre de plus de 1 440 px de haut
+   environ, accordéons repliés, un clic sur Compétences allume Formation. La page bute en bas
+   avant que le titre atteigne la barre, et aucun réglage de seuil n'y change rien.
 3. **Trois séparateurs de section** : un filet citron continu de 2 px sur toute la largeur,
    puis le nom de la section en Instrument Serif 34 px. Les filets internes aux listes font
    1 px en `#2A2A27` : deux épaisseurs, deux niveaux de hiérarchie.
@@ -487,8 +490,8 @@ Utilise next/image avec la prop fill : le parent est déjà en position relative
 ### Étape 10 : Les finitions que la maquette ne peut pas faire
 
 ```
-1. Sur la page Parcours, ajoute un IntersectionObserver qui passe en citron la puce de
-   la section visible dans la barre collante.
+1. Sur la page Parcours, passe en citron la puce de la section visible dans la barre
+   collante, avec un seuil dérivé de la hauteur mesurée de cette barre.
 2. Vérifie qu'aucun SVG écrit à la main ne subsiste : tous doivent venir de lucide-react.
 3. Pour les ancres, utilise scroll-margin-top en CSS. La maquette utilise une ancre
    décalée par position relative, qui était un contournement du canvas et n'a pas lieu
