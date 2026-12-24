@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { SITE } from '@/data/site'
 
-/** Seul morceau client de l'en-tête : il lui faut la route courante pour allumer la bonne puce. */
+/** Client : il lui faut la route courante pour allumer la bonne puce. */
 export default function NavLinks() {
   const pathname = usePathname()
 

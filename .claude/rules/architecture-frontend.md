@@ -58,7 +58,22 @@ Le test, quand on hésite sur un fichier : **est-ce qu'il décide (logic), est-c
 
 Par défaut, tout composant est un composant serveur. **`'use client'` ne se pose que sur les composants qui en ont réellement besoin**, et le plus bas possible dans l'arbre.
 
-Sur ce projet, cela concerne exactement : le filtre de la liste de projets, les accordéons de la page Parcours, la navigation de sections de la page Parcours, le formulaire de contact et le lecteur vidéo. **Tout le reste est statique et doit le rester.**
+Sur ce projet, cela concerne exactement :
+
+- le filtre de la liste de projets ;
+- les accordéons de la page Parcours ;
+- la navigation de sections de la page Parcours ;
+- le formulaire de contact ;
+- le lecteur vidéo ;
+- les liens de la barre de navigation (`NavLinks`), qui lisent la route courante ;
+- l'animation du hero de l'accueil au scroll : `HeroScrub` et `HeroLayer` côté hero, `NavProgressLine` et `NavSignature` côté barre, et `MotionProvider` qui charge le moteur de `motion` ;
+- `NavbarShell` et `HomeNavPiece`, qui lisent la route courante pour réserver cette animation à l'accueil.
+
+`HeroScrub`, `HeroLayer`, `MotionProvider` et `NavbarShell` sont des **enveloppes** : elles reçoivent leur contenu en `children`, et ce contenu reste rendu côté serveur. `HomePage`, `StatBand` et `Navbar` restent des composants serveur.
+
+**`app/layout.tsx` ne connaît pas l'animation d'une page.** `MotionProvider` se monte autour de ce qui anime, jamais dans le layout.
+
+**Tout le reste est statique et doit le rester.**
 
 Marquer une page entière `'use client'` pour un seul bouton interactif annule l'intérêt du rendu serveur sur toute la page.
 
