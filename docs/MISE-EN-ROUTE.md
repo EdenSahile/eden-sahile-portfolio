@@ -45,24 +45,13 @@ puces de filtre issues d'un vocabulaire de tags abandonné. La maquette garde la
 **l'apparence**, elle ne l'a plus sur **ce contenu-là**. Un écart entre les 2 sur ces 2 points
 précis n'est pas une dérive d'intégration, c'est la mise à jour attendue.
 
-**Les 4 projets en ligne**, dans l'ordre d'affichage : FlowDiff, StoryPilot AI, Maison Buna,
-Automatisation QA. Les 3 premiers sont ceux de la bande de vignettes de l'accueil.
-
-**3 projets attendent leur rédaction** et ne sont pas dans le site : Agent service client,
-Kommit et Crazy Burger. Leurs fichiers n'ont pas été supprimés, ils vivent dans
-`docs/fiches-a-rediger/`, parce que leurs tags, leurs liens et leurs noms sont déjà justes :
-seuls leurs textes manquent. Les remettre en ligne tient en 2 gestes, déplacer le fichier
-dans `src/data/projects/` et l'ajouter à `PROJECT_LIST`.
-
-Le site est donc parti avec 4 projets plutôt que d'attendre les 7. Le verrou de publication
-refusait toute mise en ligne tant qu'un marqueur `[À RÉDIGER]` subsistait dans `src/`, et
-sortir ces 3 fiches de `src/` est ce qui l'a fait passer au vert, sans rien publier
-d'inachevé.
+**Les 7 projets en ligne**, dans l'ordre d'affichage : FlowDiff, StoryPilot AI, Maison Buna,
+Agent service client, Automatisation QA, Kommit et Crazy Burger. Les 3 premiers sont ceux de la
+bande de vignettes de l'accueil.
 
 **Les puces de filtre se déduisent des projets réellement présents**, et non de
-`PROJECT_TAGS`, qui ne donne plus que l'ordre d'affichage. Sans ça, « Agent IA » et « Code
-manuel » afficheraient des boutons qui ne renvoient aucun projet. Les puces reviendront
-d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
+`PROJECT_TAGS`, qui ne donne plus que l'ordre d'affichage. Sans ça, un tag qu'aucun projet ne
+porte afficherait un bouton qui ne renvoie rien.
 
 ### Commun aux quatre pages
 
@@ -119,7 +108,7 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 **Tailles sous 768 px** : titre 48 px, « Parlons de votre produit » 36 px, chiffres 36 px, projet
 mis en avant 28 px. Les autres textes ne changent pas.
 
-**Les titres des 3 autres pages passent à 40 px sous 768 px** : `/projets` (62 px au-dessus),
+**Les titres des 3 autres pages passent à 40 px sous 768 px** (`--text-title`) : `/projets` (62 px au-dessus),
 `/parcours` (72 px) et une fiche projet (66 px). Une seule valeur pour les 3 : l'écart qui les
 sépare au-dessus de 768 px ne se perçoit pas, on ne voit jamais 2 de ces pages en même temps.
 48 px reste au seul héros de l'accueil, qui doit dominer. Le choix de 40 px est contraint par
@@ -163,14 +152,21 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
 
 Titre, tags, deux boutons, puis une liste de méta-données, une image en bandeau, et les
 sections : Le problème, Mon rôle, Décisions produit (quatre entrées numérotées), Le résultat.
-Un encart Stack sur le côté. En bas, une galerie de deux images et une vidéo.
+Un encart Stack sur le côté. En bas, une galerie pour les captures **autres** que celle du
+bandeau (`images-projet.md`) et les vidéos : elle n'apparaît que si la fiche en a. Les captures
+sont en 4/3 sur 2 colonnes, empilées sous 768 px ; seule sur sa ligne, une capture la prend en
+entier, en 16/9.
+
+**Sous 768 px, le tableau Type / Statut / Période / Mon rôle garde une marge à droite**, pour que
+le bouton de retour en haut ne couvre pas ses valeurs. Elle se calcule à partir de la taille du
+bouton, de sa distance au bord et de la gouttière : 48 + 16 - 40 = 24 px.
 
 ### Parcours
 
 C'est la page la plus riche, ~6200 px de haut.
 
-1. **Introduction** : titre « Mon parcours » en serif 72 px, trois paragraphes écrits à la main
-   par Eden (à reprendre au mot près), et son portrait en cercle de 260 px à droite.
+1. **Introduction** : titre « Mon parcours » en serif 72 px, 40 px sous 768 px, trois paragraphes écrits à la main
+   par Eden (à reprendre au mot près), et son portrait en cercle de 260 px à droite, centré sous le texte en dessous de 1024 px.
    Le bloc de texte occupe toute la largeur disponible jusqu'à la photo, **sans `max-width`**.
 2. **Navigation de sections collante** : trois puces, Expérience / Compétences / Formation,
    dans une barre qui reste en haut pendant tout le défilement. Elles pointent vers des ancres.

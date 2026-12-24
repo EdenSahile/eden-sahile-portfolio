@@ -9,4 +9,4 @@ La règle vaut pour tout ce qui passe sous les yeux : une capture d'écran, un r
 
 ## Pourquoi
 
-Le 24/12/2026, pendant l'animation du hero, une capture à 1024 px montrait un vide sous les vignettes de l'accueil. Elle avait été prise pour contrôler la barre de navigation, et le vide n'a pas été signalé. C'est l'utilisatrice qui a trouvé le défaut, en ouvrant le site sur mobile, où il laisse 207 px vides sous chaque image.
+Le 24/12/2026, pendant l'animation du hero, une capture à 1024 px montrait un vide sous les vignettes de l'accueil. Elle avait été prise pour contrôler la barre de navigation, et le vide n'a pas été signalé. C'est l'utilisatrice qui a trouvé le défaut, en ouvrant le site sur mobile, où il laissait 207 px vides sous chaque image. Corrigé le même jour.
