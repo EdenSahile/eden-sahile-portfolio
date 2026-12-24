@@ -2,8 +2,8 @@ import { ArrowUpIcon } from 'lucide-react'
 import { SITE } from '@/data/site'
 
 /**
- * Sous 1300 px, le bouton tient dans la marge de 40 px de la page, donc ne recouvre rien.
- * Le pseudo-élément porte la zone de clic à 44 px (ui.md).
+ * Sous 1300 px, le bouton visible occupe toute la marge de 40 px de la page. Le pseudo-élément
+ * porte la zone de clic à 44 px (ui.md) : elle dépasse donc de 4 px, invisibles, sur le contenu.
  */
 export default function BackToTopButton() {
   return (
