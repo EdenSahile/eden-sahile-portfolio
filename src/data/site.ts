@@ -11,6 +11,8 @@ export const SITE = {
     { label: 'Contact', href: '/#contact' },
   ],
   contactCta: { label: 'Me contacter', href: '/#contact' },
+  /** La phrase de l'appel au contact, en bas de Parcours, de /projets et des fiches. */
+  availability: 'Disponible pour un CDI.',
   projectsCta: { label: 'Voir mes projets', href: '/projets' },
   backToTop: {
     href: '#haut',

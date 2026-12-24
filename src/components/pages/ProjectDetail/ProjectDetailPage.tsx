@@ -6,6 +6,7 @@ import ProjectGallery from '@/components/pages/ProjectDetail/ProjectGallery'
 import ProjectMeta from '@/components/pages/ProjectDetail/ProjectMeta'
 import ProjectNav from '@/components/pages/ProjectDetail/ProjectNav'
 import ButtonLink from '@/components/ui/ButtonLink'
+import ContactCall from '@/components/ui/ContactCall'
 import { PROJECTS_SCREEN } from '@/data/projectsScreen'
 import type { Project } from '@/types/project'
 
@@ -131,6 +132,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
         </section>
       ) : null}
 
+      <ContactCall />
       <ProjectNav next={next} />
     </main>
   )
