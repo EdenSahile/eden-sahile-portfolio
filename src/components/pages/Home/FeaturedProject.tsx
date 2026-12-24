@@ -24,7 +24,7 @@ export default function FeaturedProject({ project }: FeaturedProjectProps) {
 
       <div className="flex flex-wrap items-start gap-[30px] border-t border-rule pt-[26px]">
         <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-[11px]">
-          <h3 className="font-display text-[32px] font-normal">{project.name}</h3>
+          <h3 className="font-display text-[28px] font-normal md:text-[32px]">{project.name}</h3>
           <p className="text-body leading-[1.6] text-muted">
             {project.featuredTagline ?? project.cardTagline}
           </p>

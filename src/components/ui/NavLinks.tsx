@@ -9,15 +9,17 @@ export default function NavLinks() {
   const pathname = usePathname()
 
   return (
-    <nav className="flex flex-wrap items-center gap-[28px] text-meta">
+    <nav className="flex flex-wrap items-center gap-x-[20px] text-meta md:gap-[28px]">
       {SITE.nav.map(({ label, href }) => {
-        const isActive = href === '/#contact' ? false : pathname.startsWith(href)
+        const isContact = href === SITE.contactCta.href
+        const isActive = !isContact && pathname.startsWith(href)
 
         return (
           <Link
             key={href}
             href={href}
-            className={`inline-flex min-h-6 items-center ${isActive ? 'text-accent' : 'text-muted'}`}
+            // Sous 768 px, le bouton « Me contacter » voisin mène déjà au même endroit.
+            className={`min-h-6 items-center ${isContact ? 'hidden md:inline-flex' : 'inline-flex'} ${isActive ? 'text-accent' : 'text-muted'}`}
           >
             {label}
           </Link>
