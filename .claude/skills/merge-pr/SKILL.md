@@ -69,6 +69,10 @@ Aucun merge sans accord explicite **pour cette PR précise**.
 
    **Attention au code de sortie derrière un tube.** `vercel inspect ... | head` rend le code de `head`, pas celui de `vercel` : écrire la sortie dans un fichier, puis lire le code, puis lire le fichier.
 
+   **Rediriger aussi les sorties git vers un fichier plutôt que vers un tube.** Le 22/12/2026, 7 merges enchaînés avec `gh pr merge … | tail` ont laissé un `.git/ORIG_HEAD.lock` résiduel qui bloquait le `git pull` suivant ; le merge fait le 24/12 avec des redirections vers des fichiers n'en a laissé aucun. **C'est le meilleur candidat qu'on ait, pas une cause établie** : un seul essai propre, et le mécanisme reste inexpliqué.
+
+   **Si le verrou est quand même là** : `git` indique lui-même de supprimer le fichier. Vérifier d'abord qu'aucune opération git ne tourne (`ps`), puis `rm -f .git/ORIG_HEAD.lock`, puis relancer le `git pull`. Le dire dans la Restitution plutôt que de le passer sous silence.
+
 8. **Restituer selon l'état final.** **Ne jamais annoncer un déploiement, une URL ou un site qui répond sans avoir lu ce statut.** 3 issues possibles :
 
    - **`● Ready`** : le site est en ligne. Donner l'URL de production et vérifier qu'elle répond vraiment, au lieu de le supposer :

@@ -803,3 +803,16 @@ un mauvais bouton.
 **À revoir** : est-ce que 8 puces servent encore la page Projets, ou faut-il séparer les 2
 vocabulaires, des valeurs affichées sur les cartes et un sous-ensemble plus court proposé au
 filtre ? Le jour où un 9e tag arrive, la question se posera plus durement.
+
+### Un `.git/ORIG_HEAD.lock` résiduel bloque le `git pull` après un merge
+
+**7 occurrences le 22/12/2026**, à chaque merge ou presque. `gh pr merge` réussit côté GitHub, puis sa mise à jour locale échoue sur un verrou vide laissé par un git précédent, et le `git pull` qui suit refuse de partir. Le dépôt reste alors en retard sur `origin/main` sans que rien ne le signale, sinon le message de git.
+
+**L'hypothèse GitLens est écartée, par mesure et non par raisonnement.** Elle était la mienne, fondée sur la seule présence de processus `gk` de l'extension pendant les merges. Deux constats l'invalident :
+
+- ces processus sont des utilitaires de configuration MCP et de hooks, **ce ne sont pas des commandes `git`** et ils n'écrivent pas `.git/ORIG_HEAD` ;
+- le merge du 24/12/2026 s'est fait **avec GitLens actif** et n'a laissé aucun verrou, à aucune des 4 étapes.
+
+**Le meilleur candidat restant**, et il n'est pas établi : les 7 merges en échec passaient leurs sorties par un tube (`gh pr merge … | tail`), celui qui a réussi les redirigeait vers des fichiers. Un seul essai propre ne fait pas une cause, et le mécanisme reste inexpliqué.
+
+**À faire** : observer les 3 prochains merges, sorties redirigées vers des fichiers, et noter si le verrou revient. S'il revient, le tube est hors de cause et il faut chercher ailleurs. `merge-pr` porte déjà la consigne de redirection et la marche à suivre quand le verrou est là.
