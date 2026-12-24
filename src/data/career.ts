@@ -19,7 +19,4 @@ export const CAREER = {
   ],
   expandAllLabel: 'Tout déplier',
   collapseAllLabel: 'Tout replier',
-  footer: {
-    line: 'Disponible pour un CDI.',
-  },
 } as const

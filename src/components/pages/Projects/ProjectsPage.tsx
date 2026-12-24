@@ -1,4 +1,5 @@
 import ProjectFilters from '@/components/pages/Projects/ProjectFilters'
+import ContactCall from '@/components/ui/ContactCall'
 import { PROJECT_LIST } from '@/data/projectList'
 import { PROJECTS_SCREEN } from '@/data/projectsScreen'
 
@@ -11,6 +12,8 @@ export default function ProjectsPage() {
         </h1>
         <ProjectFilters projects={PROJECT_LIST} />
       </section>
+
+      <ContactCall />
     </main>
   )
 }
