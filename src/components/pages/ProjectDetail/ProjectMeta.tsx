@@ -21,10 +21,12 @@ export default function ProjectMeta({ meta }: ProjectMetaProps) {
       {rows.map(({ label, value, isAccent }) => (
         <div
           key={label}
-          className="flex justify-between gap-[18px] border-t border-rule py-[14px] pr-[calc(var(--spacing-back-to-top)+var(--spacing-back-to-top-inset)-var(--spacing-gutter))] md:pr-0"
+          className="flex flex-col gap-[4px] border-t border-rule py-[14px] pr-[calc(var(--spacing-back-to-top)+var(--spacing-back-to-top-inset)-var(--spacing-gutter))] md:flex-row md:justify-between md:gap-[18px] md:pr-0"
         >
           <dt className="shrink-0 text-meta whitespace-nowrap text-subtle">{label}</dt>
-          <dd className={`m-0 text-right text-meta ${isAccent ? 'text-accent' : ''}`}>{value}</dd>
+          <dd className={`m-0 text-meta md:text-right ${isAccent ? 'text-accent' : ''}`}>
+            {value}
+          </dd>
         </div>
       ))}
     </dl>
