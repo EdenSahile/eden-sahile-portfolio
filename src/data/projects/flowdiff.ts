@@ -43,8 +43,6 @@ const flowdiff: Project = {
       'Claude',
       'Vercel',
     ],
-    // L'image principale est affichée en bandeau depuis cardImage : la répéter
-    // ici la ferait apparaître 2 fois sur la même fiche.
     media: [],
   },
 }

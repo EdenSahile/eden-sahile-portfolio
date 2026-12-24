@@ -33,13 +33,7 @@ const storypilot: Project = {
     outcome:
       "L'outil est en ligne et a été adopté par deux collègues pour leur travail quotidien, le développeur alternant et la responsable catalogage, qui demandait régulièrement des améliorations.",
     stack: ['React', 'Vite', 'API Claude', 'Pinecone', 'embeddings OpenAI', 'Vercel'],
-    media: [
-      {
-        kind: 'image',
-        src: '/images/storypilot-redaction-brief.png',
-        alt: "Écran de rédaction d'un brief dans StoryPilot AI",
-      },
-    ],
+    media: [],
   },
 }
 

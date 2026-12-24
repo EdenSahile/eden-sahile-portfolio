@@ -53,9 +53,10 @@
   --text-body: 16px; /* corps courant                                      */
   --text-lead: 18px; /* accroches et texte long des fiches projet          */
   --text-stat: 46px; /* les quatre chiffres du bandeau d'accueil           */
+  --text-title: 40px; /* titres de page sous 768 px, hors accueil          */
 
-  /* Les tailles de titre (62, 66, 70, 72px) sont propres à chaque page :
-     elles restent en valeurs arbitraires, pas en tokens.                    */
+  /* À partir de 768 px, les tailles de titre (62, 66, 70, 72px) sont propres à
+     chaque page : elles restent en valeurs arbitraires, pas en tokens.      */
 
   /* --- Hauteur de la barre de navigation -----------------------------------
      Générée en h-navbar et scroll-mt-navbar. La barre en tire sa hauteur à
@@ -76,6 +77,13 @@
      l'espacement relevé sur sa maquette.                                    */
 
   --spacing-section: 88px;
+
+  /* --- Bouton de retour en haut ---------------------------------------------
+     Son côté, et sa distance aux bords sous 768 px. Le bouton en tire sa taille
+     et sa place, ProjectMeta la réserve qui garde ses valeurs hors de portée. */
+
+  --spacing-back-to-top: 48px;
+  --spacing-back-to-top-inset: 16px;
 }
 
 /* ---------------------------------------------------------------------------

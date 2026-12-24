@@ -27,8 +27,9 @@ sections, bouton de retour en haut) et l'adaptation mobile du 24 décembre.
 | Branches | travail sur branche, PR vers `main`, pas de commit direct |
 
 **Règle de style à ne pas perdre** : aucune carte, aucune ombre portée, aucun arrondi sur les
-images. Les séparations se font au filet d'un pixel. C'est cette contrainte qui évite l'effet
-« site généré », bien plus que la palette.
+images. Les séparations se font au filet d'un pixel. **Sous 768 px, les filets des listes de
+`/parcours` passent en `--color-rule-strong`** : c'est le contraste qui monte, jamais
+l'épaisseur. C'est cette contrainte qui évite l'effet « site généré », bien plus que la palette.
 
 ---
 
@@ -44,24 +45,13 @@ puces de filtre issues d'un vocabulaire de tags abandonné. La maquette garde la
 **l'apparence**, elle ne l'a plus sur **ce contenu-là**. Un écart entre les 2 sur ces 2 points
 précis n'est pas une dérive d'intégration, c'est la mise à jour attendue.
 
-**Les 4 projets en ligne**, dans l'ordre d'affichage : FlowDiff, StoryPilot AI, Maison Buna,
-Automatisation QA. Les 3 premiers sont ceux de la bande de vignettes de l'accueil.
-
-**3 projets attendent leur rédaction** et ne sont pas dans le site : Agent service client,
-Kommit et Crazy Burger. Leurs fichiers n'ont pas été supprimés, ils vivent dans
-`docs/fiches-a-rediger/`, parce que leurs tags, leurs liens et leurs noms sont déjà justes :
-seuls leurs textes manquent. Les remettre en ligne tient en 2 gestes, déplacer le fichier
-dans `src/data/projects/` et l'ajouter à `PROJECT_LIST`.
-
-Le site est donc parti avec 4 projets plutôt que d'attendre les 7. Le verrou de publication
-refusait toute mise en ligne tant qu'un marqueur `[À RÉDIGER]` subsistait dans `src/`, et
-sortir ces 3 fiches de `src/` est ce qui l'a fait passer au vert, sans rien publier
-d'inachevé.
+**Les 7 projets en ligne**, dans l'ordre d'affichage : FlowDiff, StoryPilot AI, Maison Buna,
+Agent service client, Automatisation QA, Kommit et Crazy Burger. Les 3 premiers sont ceux de la
+bande de vignettes de l'accueil.
 
 **Les puces de filtre se déduisent des projets réellement présents**, et non de
-`PROJECT_TAGS`, qui ne donne plus que l'ordre d'affichage. Sans ça, « Agent IA » et « Code
-manuel » afficheraient des boutons qui ne renvoient aucun projet. Les puces reviendront
-d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
+`PROJECT_TAGS`, qui ne donne plus que l'ordre d'affichage. Sans ça, un tag qu'aucun projet ne
+porte afficherait un bouton qui ne renvoie rien.
 
 ### Commun aux quatre pages
 
@@ -118,6 +108,19 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 **Tailles sous 768 px** : titre 48 px, « Parlons de votre produit » 36 px, chiffres 36 px, projet
 mis en avant 28 px. Les autres textes ne changent pas.
 
+**Les titres des 3 autres pages passent à 40 px sous 768 px** (`--text-title`) : `/projets` (62 px au-dessus),
+`/parcours` (72 px) et une fiche projet (66 px). Une seule valeur pour les 3 : l'écart qui les
+sépare au-dessus de 768 px ne se perçoit pas, on ne voit jamais 2 de ces pages en même temps.
+48 px reste au seul héros de l'accueil, qui doit dominer. Le choix de 40 px est contraint par
+« Automatisation », le mot le plus large du site, qui mesure **6,535 px de large par px de
+taille de police** : à 44 px il fait défiler un écran de 320 px.
+
+Le titre d'une fiche porte en plus **`hyphens-auto`**, qui le coupe avec un trait d'union au
+lieu de le laisser sortir de l'écran. C'est le seul des 3 dont le texte est une donnée qui peut
+s'allonger, et `lang="fr"` sur le `<html>` est ce dont la coupure a besoin. Aucun titre actuel
+n'est coupé à 360 ni à 375 px : la seule coupure va de 320 à 341 px, sur « Automatisation QA »
+(mesuré dans Chrome, de 320 à 1280 px).
+
 **Rythme vertical sous 768 px**, sur l'accueil et Parcours : 88 px entre 2 sections
 (`--spacing-section`), et toujours plus d'espace autour d'un filet qu'à l'intérieur du bloc
 qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
@@ -131,9 +134,7 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
   l'ordre, pas la liste. Le tag actif est en aplat citron, les autres en contour. **Hauteur
   minimale 44 px** sur chaque puce. Aucun projet n'est sans tag, et **une puce qui ne renvoie
   rien est un défaut** : c'est la raison même pour laquelle les puces se déduisent des projets.
-  Avec les 4 projets en ligne, 6 puces s'affichent : Produit IA, RAG, Automatisation,
-  Full stack, B2B et Mission client. Manquent donc Agent IA et Code manuel, qui reviendront
-  avec les 3 fiches.
+  Avec les 7 projets en ligne, les 8 puces s'affichent, et aucune ne manque.
 - La recherche et le tag **se combinent**.
 - **État vide** quand aucun projet ne correspond.
 - **Aucune image sur cette page, pour aucun projet**, tant que les 7 n'en ont pas une. Remplir
@@ -151,14 +152,22 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
 
 Titre, tags, deux boutons, puis une liste de méta-données, une image en bandeau, et les
 sections : Le problème, Mon rôle, Décisions produit (quatre entrées numérotées), Le résultat.
-Un encart Stack sur le côté. En bas, une galerie de deux images et une vidéo.
+Un encart Stack sur le côté. En bas, une galerie pour les captures **autres** que celle du
+bandeau (`images-projet.md`) et les vidéos : elle n'apparaît que si la fiche en a. Les captures
+sont en 4/3 sur 2 colonnes, empilées sous 768 px ; seule sur sa ligne, une capture la prend en
+entier, en 16/9.
+
+**Sous 768 px, le tableau Type / Statut / Période / Mon rôle empile l'étiquette au-dessus de la
+valeur, et garde une marge à droite** pour que le bouton de retour en haut ne couvre pas les
+valeurs longues. Elle se calcule à partir de la taille du
+bouton, de sa distance au bord et de la gouttière : 48 + 16 - 40 = 24 px.
 
 ### Parcours
 
 C'est la page la plus riche, ~6200 px de haut.
 
-1. **Introduction** : titre « Mon parcours » en serif 72 px, trois paragraphes écrits à la main
-   par Eden (à reprendre au mot près), et son portrait en cercle de 260 px à droite.
+1. **Introduction** : titre « Mon parcours » en serif 72 px, 40 px sous 768 px, trois paragraphes écrits à la main
+   par Eden (à reprendre au mot près), et son portrait en cercle de 260 px à droite, centré sous le texte en dessous de 856 px, la largeur à partir de laquelle les 2 tiennent côte à côte.
    Le bloc de texte occupe toute la largeur disponible jusqu'à la photo, **sans `max-width`**.
 2. **Navigation de sections collante** : trois puces, Expérience / Compétences / Formation,
    dans une barre qui reste en haut pendant tout le défilement. Elles pointent vers des ancres.
@@ -677,7 +686,7 @@ disent donc rien de l'état de la CI.
 
 ## 7. Ce que je dois encore fournir
 
-Les fichiers de `src/data/projects/` sont en place, mais 4 éléments ne peuvent venir que
+Les fichiers de `src/data/projects/` sont en place, mais 3 éléments ne peuvent venir que
 d'Eden. Ils sont listés ici pour qu'aucun ne se perde entre 2 sessions. Les textes manquants,
 eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 `pnpm check:publication` les compte tout seul.
@@ -685,13 +694,8 @@ eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 | À fournir | Où ça se pose | Sans ça |
 |---|---|---|
 | L'**identifiant YouTube** de la démo de l'agent de service client, et son **image d'affiche** | `agentServiceClient.ts`, champ `detail.media` | la fiche n'a pas de bloc vidéo. `detail.media` reste un tableau **vide**, volontairement : un identifiant marqué `[À RÉDIGER]` afficherait une iframe en erreur au milieu de la fiche, et l'affiche n'existe pas non plus |
-| La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc `pnpm check:publication` interrompt le build Vercel |
-| La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
 | Un **portrait en plus grande définition** que le 400 × 400 actuel | `career.ts`, champ `portrait` | affiché à 260 px, le fichier de 400 px ne couvre pas un écran Retina, qui en demande 520. Le flou se verra sur la page Parcours |
-| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre à 2 470 px de large au moins**, ce que demande une fiche projet en Retina |
-
-Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
-les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destination.
+| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 fiches n'ont pas de bandeau. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre à 2 470 px de large au moins**, ce que demande une fiche projet en Retina |
 
 ---
 
@@ -867,6 +871,5 @@ Quand un bouton du hero est effacé par le scroll, l'atteindre au clavier le fai
 
 ### À traiter dans la PR des fiches projet
 
-Relevé le 24/12/2026 pendant l'adaptation mobile de l'accueil, non corrigé :
-
-- **`/projets/automatisation-qa` défile horizontalement à 375 px** : le titre est plus large que l'écran, la page mesure 471 px. À 320 px, celui de `/projets/storypilot` déborde aussi.
+Vide. Le débordement horizontal de `/projets/automatisation-qa` et de `/projets/storypilot` a
+été corrigé le 24/12/2026, en étendant l'échelle typographique mobile aux titres de page.
