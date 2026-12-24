@@ -17,11 +17,11 @@ Les couleurs, les polices et l'échelle de tailles sont déclarées une seule fo
 
 **Une couleur écrite en dur dans un composant est un défaut**, même si elle est juste : le jour où l'accent change, elle ne suivra pas.
 
-**L'exception, ce sont les valeurs uniques de mise en page.** Une taille de titre qui n'existe qu'à un endroit, un espacement particulier relevé sur la maquette, se notent en valeur arbitraire : `text-[70px]`, `pt-[26px]`, `max-w-[17ch]`. **Une valeur qui revient trois fois ou plus devient un token.** Ne pas créer un token par valeur.
+**L'exception, ce sont les valeurs uniques de mise en page.** Une taille de titre qui n'existe qu'à un endroit, un espacement particulier, se notent en valeur arbitraire : `text-[70px]`, `pt-[26px]`, `max-w-[17ch]`. **Une valeur qui revient trois fois ou plus devient un token.** Ne pas créer un token par valeur.
 
-## Ne jamais arrondir une valeur de la maquette
+## Ne jamais approximer une valeur de design
 
-Les valeurs de la maquette sont exactes. `padding: 26px` ne devient pas `p-6` (24px) parce que c'est la classe la plus proche. Un écart de 2 pixels répété sur toute une page donne un rendu qui **ressemble** à la maquette sans l'être, et personne ne sait dire pourquoi.
+Une valeur décidée est exacte, quelle que soit sa source : une maquette, une capture annotée, une mesure relevée à l'écran, un chiffre donné à l'oral. `padding: 26px` ne devient pas `p-6` (24 px) parce que c'est la classe la plus proche. Un écart de 2 pixels répété sur toute une page donne un rendu qui **ressemble** à ce qui était voulu sans l'être, et personne ne sait dire pourquoi.
 
 En cas de doute : valeur arbitraire fidèle plutôt que classe approchante.
 
