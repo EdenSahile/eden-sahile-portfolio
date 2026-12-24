@@ -771,7 +771,24 @@ Contrôle refait le jour même sans dépendre des noms : `src/` lit 3 variables,
 - **Conseillée** : donner au relecteur la commande `grep -rnw env src`. Elle trouve toute lecture par `process.env`, quel que soit le nom de la variable, et le hook la laisse passer, parce qu'elle cherche le mot `env` sans le point.
 - Assouplir le hook pour qu'il laisse passer `process.env`. À éviter tant que la 1re voie suffit : il protège tous les projets, et chaque exception l'affaiblit.
 
-Aucune des 2 ne voit une clé écrite en dur dans le code : c'est une autre recherche, dont la limite s'énonce de la même façon.
+Aucune des 2 ne voit une clé écrite en dur dans le code : c'est l'objet de la règle suivante.
+
+### Le relecteur doit chercher les clés écrites en dur, par motifs
+
+**À écrire dans `code-reviewer.md` en même temps que la règle précédente.** Le dépôt est public : une clé écrite en dur est lisible par tout le monde dès le push, et le reste dans l'historique une fois la ligne supprimée. C'est le risque le plus sérieux des 2, et chercher les lectures de variables ne le couvre pas.
+
+La recherche se fait **par motifs, jamais par noms de variables**, avec 2 familles :
+
+- **les préfixes des fournisseurs** : `xkeysib-` et `xsmtpsib-` (Brevo), `sk-`, `ghp_`, `github_pat_`, `AKIA`, `AIza`, `BEGIN … PRIVATE KEY` ;
+- **les affectations suspectes** : un nom qui contient `key`, `token`, `secret` ou `password`, suivi d'une chaîne d'au moins 16 caractères entre guillemets.
+
+Elle couvre tous les fichiers suivis (`git grep`), pas seulement `src/`, et l'historique (`git log --all -G`). 3 consignes :
+
+- **afficher le fichier et le commit, jamais la valeur trouvée** : un rapport de revue se copie et se partage ;
+- **une clé trouvée est ⛔, et se révoque chez le fournisseur** : supprimer la ligne ne suffit pas ;
+- **énoncer la limite sur la ligne du résultat** : une clé sans préfixe connu ni nom évocateur passe au travers.
+
+Passé une 1re fois à la main le 24/12/2026, sur les fichiers suivis et les 122 commits : aucune correspondance. Côté GitHub, la détection de secrets et le blocage au push sont actifs sur le dépôt. Ils ne remplacent pas la revue : la détection des clés sans format de fournisseur connu y est désactivée.
 
 ### Deux conventions d'apostrophe cohabitent dans `src/`
 
