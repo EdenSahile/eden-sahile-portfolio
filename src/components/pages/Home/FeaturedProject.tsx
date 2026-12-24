@@ -12,7 +12,7 @@ export default function FeaturedProject({ project }: FeaturedProjectProps) {
   const demo = project.links.find((link) => link.kind === 'demo')
 
   return (
-    <section className="mx-auto flex max-w-[1200px] flex-col gap-[26px] px-gutter pt-[64px] pb-[80px]">
+    <section className="mx-auto flex max-w-[1200px] flex-col gap-[26px] px-gutter pt-section pb-section md:pt-[64px] md:pb-[80px]">
       <div className="flex flex-wrap items-baseline justify-between gap-[20px] border-t border-rule pt-[20px]">
         <h2 className="text-label font-semibold tracking-[0.09em] text-subtle uppercase">
           {HOME.featured.heading}

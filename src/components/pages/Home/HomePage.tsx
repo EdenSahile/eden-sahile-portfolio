@@ -61,8 +61,8 @@ export default function HomePage() {
 
       <FeaturedProject project={featured} />
 
-      <section id="contact" className="mx-auto max-w-[1200px] px-gutter pb-[96px]">
-        <div className="flex flex-wrap items-start gap-[72px] border-t border-rule pt-[56px]">
+      <section id="contact" className="mx-auto max-w-[1200px] px-gutter pb-section md:pb-[96px]">
+        <div className="flex flex-wrap items-start gap-[48px] border-t border-rule pt-[40px] md:gap-[72px] md:pt-[56px]">
           <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-[20px]">
             <h2 className="font-display text-[36px] leading-[1.08] font-normal tracking-[-0.02em] md:text-[44px]">
               {HOME.contact.heading}
