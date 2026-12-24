@@ -62,6 +62,13 @@
      visibles sous la barre collante. Filet du bas compris.                  */
 
   --spacing-navbar: 89px;
+
+  /* --- Marge latérale des pages --------------------------------------------
+     Générée en px-gutter et w-gutter. Les pages en tirent leur marge, et le
+     bouton de retour en haut sa largeur sous 1300 px. L'attribut sizes de
+     ProjectThumbnails la suppose aussi, mais ne peut pas lire un token.     */
+
+  --spacing-gutter: 40px;
 }
 
 /* ---------------------------------------------------------------------------

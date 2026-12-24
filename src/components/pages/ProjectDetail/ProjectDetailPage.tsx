@@ -25,7 +25,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
 
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-[1200px] px-[40px] pt-[40px]">
+      <div className="mx-auto max-w-[1200px] px-gutter pt-[40px]">
         <Link
           href="/projets"
           className="inline-flex min-h-6 items-center gap-[10px] text-meta text-subtle"
@@ -35,7 +35,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
         </Link>
       </div>
 
-      <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[56px] px-[40px] pt-[24px] pb-[56px]">
+      <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[56px] px-gutter pt-[24px] pb-[56px]">
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[24px]">
           <h1 className="text-[66px] leading-[1.02] font-normal tracking-[-0.04em]">
             {project.name}
@@ -73,7 +73,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
       </section>
 
       {project.cardImage ? (
-        <div className="mx-auto max-w-[1200px] px-[40px] pb-[72px]">
+        <div className="mx-auto max-w-[1200px] px-gutter pb-[72px]">
           <Image
             src={project.cardImage}
             alt={`${project.name}, capture principale`}
@@ -85,7 +85,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
         </div>
       ) : null}
 
-      <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[72px] px-[40px] pb-[64px]">
+      <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[72px] px-gutter pb-[64px]">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[48px]">
           <div className="flex flex-col gap-[16px]">
             <h2 className={SECTION_HEADING}>{sections.problem}</h2>
@@ -121,7 +121,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
       </section>
 
       {detail.media.length > 0 ? (
-        <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-[40px] pb-[72px]">
+        <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-gutter pb-[72px]">
           <h2 className={ASIDE_HEADING}>{sections.gallery}</h2>
           <ProjectGallery media={detail.media} />
         </section>

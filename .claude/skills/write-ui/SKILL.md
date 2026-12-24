@@ -86,7 +86,7 @@ Puis **s'arrêter**, dans tous les cas : présenter le plan et **attendre la val
 
 1. Lancer le serveur de développement.
 2. **Comparer visuellement chaque page à sa maquette. C'est au modèle de le faire, pas à l'utilisatrice.** Ouvrir `maquettes/<page>.html` et la page rendue côte à côte. Si aucun outil de navigateur n'est disponible, le dire.
-3. **Passe responsive**, à 375, 768 et 1280 px : mise en page qui casse, texte qui déborde, images mal dimensionnées, cibles tactiles sous 44 px.
+3. **Passe responsive**, à 360, 768 et 1280 px : mise en page qui casse, texte qui déborde, images mal dimensionnées, cibles tactiles sous 44 px.
 4. **Passe accessibilité** : `aria-label` sur les boutons d'icône, `alt` sur les images, `type` sur les boutons, navigation au clavier, focus visible.
 5. **Audit console** : corriger toutes les erreurs et tous les avertissements.
 6. **Vérifier les comportements** de la section 1 du runbook, un par un.

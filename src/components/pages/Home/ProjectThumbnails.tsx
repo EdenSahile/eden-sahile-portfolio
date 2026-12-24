@@ -39,7 +39,7 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
   )
 
   return (
-    <section aria-label="Aperçu des projets" className="mx-auto mt-[23px] max-w-[1200px] px-[40px]">
+    <section aria-label="Aperçu des projets" className="mx-auto mt-[23px] max-w-[1200px] px-gutter">
       {/* 23 et non 22 : 1120 - 46 donne 358 px pile par colonne. Sur une valeur
           fractionnaire, le navigateur étale les bordures sur 2 pixels. */}
       <div className="grid grid-cols-1 gap-[23px] lg:grid-cols-3">
