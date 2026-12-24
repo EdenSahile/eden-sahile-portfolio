@@ -37,7 +37,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
 
       <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[56px] px-gutter pt-[24px] pb-[56px]">
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[24px]">
-          <h1 className="text-[66px] leading-[1.02] font-normal tracking-[-0.04em]">
+          <h1 className="text-title leading-[1.02] font-normal tracking-[-0.04em] hyphens-auto md:text-[66px]">
             {project.name}
           </h1>
           <p className="max-w-[46ch] text-[21px] leading-[1.55] text-ink">{detail.tagline}</p>
@@ -110,10 +110,14 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
 
         <aside className="flex min-w-0 flex-[1_1_260px] flex-col gap-[14px]">
           <h2 className={ASIDE_HEADING}>{sections.stack}</h2>
-          {/* Un seul paragraphe, une techno par ligne, comme la maquette : pas de pastilles. */}
-          <p className="text-body leading-[2] whitespace-pre-line text-prose">
-            {detail.stack.join('\n')}
-          </p>
+          {/* Le retrait suspendu rattache la 2e ligne d'une techno longue à la 1re. */}
+          <ul className="text-body leading-[2] text-prose">
+            {detail.stack.map((tool) => (
+              <li key={tool} className="pl-[1.2em] -indent-[1.2em]">
+                {tool}
+              </li>
+            ))}
+          </ul>
           {detail.stackNote ? (
             <p className="text-meta leading-[1.6] text-subtle">{detail.stackNote}</p>
           ) : null}
