@@ -16,7 +16,8 @@ export default function HomePage() {
   const [leftStats, rightStats] = [HOME.stats.slice(0, 2), HOME.stats.slice(2)]
 
   return (
-    <main className="flex-1 motion-safe:lg:[&_:is(a,button,input,textarea,section)]:scroll-mt-navbar">
+    // 8 px de plus que la barre pour un élément focalisé : son contour déborde du lien.
+    <main className="flex-1 motion-safe:lg:[&_:is(a,button,input,textarea)]:scroll-mt-[calc(var(--spacing-navbar)+8px)] motion-safe:lg:[&_section]:scroll-mt-navbar">
       <MotionProvider>
         <HeroScrub className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-[40px] pt-[76px] pb-[56px]">
           <StatBand stats={[...leftStats]} />

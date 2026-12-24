@@ -68,6 +68,10 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 - **En-tête** : pastille citron avec un « E », nom « Eden Sahilé », navigation
   Projets / Parcours / Contact, puis une pastille citron « Me contacter ». Identique partout,
   l'élément de la page courante en citron, les autres en `#B5B5AC`.
+  **Une exception, l'accueil** : à partir de 1024 px et hors mouvement réduit, la barre y est
+  collante. Au fil du scroll, un filet citron se trace dessous et « AI Product Builder »
+  apparaît à droite du nom, pendant que le hero s'efface. Partout ailleurs, elle défile avec
+  la page.
 - **Contact** pointe vers `/#contact`, l'ancre du formulaire sur l'accueil, depuis n'importe
   quelle page.
 - **Bouton de retour en haut** : carré de 48 px, arrondi 10 px, fixé en bas à droite à 28 px
@@ -829,3 +833,12 @@ fenêtre 1000 → colonne 286,33  bords lissés
 ```
 
 Aucune valeur d'écart ne corrige ça : une largeur fluide divisée par 3 tombe rarement sur un entier. Un vrai correctif voudrait dire renoncer à la grille fluide sous 1280 px. Constaté le 22/12/2026, l'inspecteur ouvert rétrécissant la fenêtre sous ce seuil.
+
+### Le parcours clavier de l'accueil n'est vérifié ni dans Firefox, ni avec VoiceOver
+
+Quand un bouton du hero est effacé par le scroll, l'atteindre au clavier le fait réapparaître. Le code s'appuie sur `:focus-visible`, dont le déclenchement varie selon le navigateur, et sur le fait que le navigateur ramène l'élément focalisé sous la barre collante. Vérifié dans Chrome le 24/12/2026.
+
+**À faire** :
+
+- **Firefox** : scroller l'accueil au-delà du hero, revenir en arrière avec Maj+Tab, et vérifier que les 2 boutons réapparaissent et que le contour des vignettes n'est pas coupé par la barre.
+- **VoiceOver** : refaire ce parcours en déplaçant le curseur VoiceOver au lieu de Tab. Il peut poser le focus lui-même, sans déclencher `:focus-visible` : les boutons resteraient alors invisibles.
