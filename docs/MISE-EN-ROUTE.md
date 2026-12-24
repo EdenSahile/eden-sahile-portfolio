@@ -2,9 +2,9 @@
 
 Document de travail, à poser dans `docs/` du dépôt. Claude Code doit le lire au démarrage.
 
-Dernière mise à jour : 20 décembre 2026. Il décrit la maquette **telle qu'elle est aujourd'hui**,
+Dernière mise à jour : 24 décembre 2026. Il décrit la maquette **telle qu'elle est aujourd'hui**,
 après les ajouts du 18 et du 20 décembre (formulaire de contact, accordéons, navigation de
-sections, bouton de retour en haut).
+sections, bouton de retour en haut) et l'adaptation mobile du 24 décembre.
 
 ---
 
@@ -78,8 +78,9 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
   quelle page.
 - **Bouton de retour en haut** : carré de 48 px, arrondi 10 px, fixé en bas à droite à 28 px
   des bords, fond citron, flèche sombre. **Sous 1300 px**, il est collé au bord droit et large
-  de 40 px, la marge de la page, pour ne recouvrir aucun contenu. En React, utiliser `ArrowUpIcon` de `lucide-react`,
-  **pas** le SVG dessiné à la main dans la maquette (règle `icones.md`).
+  de 40 px, la marge de la page, pour ne recouvrir aucun contenu. Sa zone de clic, elle, fait
+  44 px. En React, utiliser `ArrowUpIcon` de `lucide-react`, **pas** le SVG dessiné à la main dans la maquette (règle
+  `icones.md`).
 - **Pied de page** : il n'est **pas commun aux 4 pages**, contrairement à ce que ce document
   affirmait. Les maquettes en montrent **2 différents, sur 2 pages seulement** :
   - `parcours.html` : phrase en serif « Disponible pour un CDI. », puis 2 boutons,
@@ -677,7 +678,7 @@ eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 | La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc `pnpm check:publication` interrompt le build Vercel |
 | La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
 | Un **portrait en plus grande définition** que le 400 × 400 actuel | `career.ts`, champ `portrait` | affiché à 260 px, le fichier de 400 px ne couvre pas un écran Retina, qui en demande 520. Le flou se verra sur la page Parcours |
-| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1 |
+| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre en densité 2×, à 2 470 px de large au moins** : c'est ce que demande une fiche projet en Retina, l'accueil se contentant de 2 030. Les 3 captures en place, refaites le 24/12/2026, font 2 300 à 2 380 px |
 
 Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
 les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destination.
@@ -854,3 +855,10 @@ Quand un bouton du hero est effacé par le scroll, l'atteindre au clavier le fai
 
 - **Firefox** : scroller l'accueil au-delà du hero, revenir en arrière avec Maj+Tab, et vérifier que les 2 boutons réapparaissent et que le contour des vignettes n'est pas coupé par la barre.
 - **VoiceOver** : refaire ce parcours en déplaçant le curseur VoiceOver au lieu de Tab. Il peut poser le focus lui-même, sans déclencher `:focus-visible` : les boutons resteraient alors invisibles.
+
+### À traiter dans la PR `/parcours` et fiches projet
+
+Relevé le 24/12/2026 pendant l'adaptation mobile de l'accueil, non corrigé :
+
+- **`/projets/automatisation-qa` défile horizontalement à 375 px** : le titre est plus large que l'écran, la page mesure 471 px. À 320 px, celui de `/projets/storypilot` déborde aussi.
+- **`/parcours`, navigation de sections** : sous 768 px, la puce allumée a un cran de retard, un clic sur Formation allume Compétences. `STICKY_OFFSET` vaut 120 dans `SectionNav.tsx`, alors que le titre s'arrête à 148 px. **Dériver le seuil de la hauteur réelle de la navigation collée** (règle `seuils-derives.md`). Attendre la vérification d'Eden sur son téléphone, qui dira si la page défile bien au clic.
