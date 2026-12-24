@@ -75,22 +75,18 @@ Les défauts couvrent, dans cet ordre de priorité : **correction** (bugs, cas l
 
 ## Les conventions du repo font autorité — les lire d'abord
 
-Ce repo a ses règles écrites. **Lire `.claude/rules/` en premier** (`Glob` sur `.claude/rules/*.md`), en particulier :
+Ce repo a ses règles écrites. **Lire `.claude/rules/` en premier** (`Glob` sur `.claude/rules/*.md`), puis le `CLAUDE.md` du repo. Elles font foi telles qu'elles sont écrites.
 
-- **`architecture-frontend.md`** — le découpage est par couche technique et il est figé : `app/` route, `components/ui/` et `components/pages/` affichent, `logic/` décide en fonctions pures, `data/` et `types/` ne dépendent de rien. **Le sens des dépendances ne s'inverse jamais** : `logic/` n'importe ni React, ni un composant, ni une route API. `'use client'` se pose le plus bas possible dans l'arbre, jamais sur une page entière pour un seul bouton.
-- **`tests.md`** — la logique métier vit dans `src/logic/` en fonctions pures et se teste en Vitest sans rendu ; RTL est l'exception, jamais le défaut ; on ne teste pas ce qu'une librairie garantit déjà. **Le périmètre de test de ce projet est de 2 fonctions, et 2 seulement** : le filtre de la liste de projets et la validation du formulaire. Ne pas réclamer de test ailleurs. En revanche, de la logique métier coincée dans un composant qui aurait dû aller dans `src/logic/` est un défaut ⚠️.
-- **`files.md`** — un composant par fichier (export par défaut), un SVG par fichier, tests colocalisés en `<nom>.test.ts`. Dans `src/logic/`, **2 niveaux** : un dossier-fichier par unité (`filter/filter.ts` + `filter/filter.test.ts`), ces dossiers regroupés par domaine (`projects/`, `contact/`). Jamais de `.ts` à plat, jamais de barrel `index.ts`. Le composant d'écran prend le suffixe `Page`, son dossier non. **Les noms imposés par Next.js (`page.tsx`, `layout.tsx`, `route.ts`, `not-found.tsx`, `globals.css`) ne sont pas des exceptions à la règle PascalCase** : ce sont des conventions du framework, à ne jamais signaler comme défaut.
-- **`ui.md`** — **aucune bibliothèque de composants** : ni shadcn, ni Radix, ni Headless UI, ni MUI. Tout en Tailwind direct sur du HTML sémantique. Les valeurs viennent des tokens `@theme` de `globals.css`, jamais en dur. Aucune carte, aucune ombre portée, fond uniforme, séparations au filet d'un pixel. **Une image n'est jamais arrondie elle-même** (`globals.css` porte `img { border-radius: 0 }`), mais un arrondi posé sur un conteneur en `overflow-hidden` est la façon normale d'arrondir : `ui.md` en liste 6 dans le site. **Ne jamais arrondir une valeur de maquette** vers la classe Tailwind la plus proche.
-- **`icones.md`** — toute icône vient de `lucide-react` ; jamais de `<svg>` à la main, jamais d'emoji comme icône (y compris dans un libellé de bouton), jamais d'autre librairie d'icônes.
-- **`imports.md`** — alias `@/` pour tout import interne, y compris vers un voisin du même dossier. Ni `./` ni `../` dans `src/`.
-- **`code-naming.md`** — le code est en anglais, les booléens en forme interrogative (`is` / `has` / `should`). Le **contenu affiché reste en français** et vit dans `data/`.
-- **`button.md`** — le curseur main vient d'une règle globale de `globals.css`. Ne pas ajouter `cursor-pointer` dans un `className`, ce serait redondant.
-- **`commentaires.md`** — un commentaire ne se justifie que s'il dit un **pourquoi** que le code ne dit pas. Paraphraser un nom de variable ou recopier la doc d'une librairie est un défaut 💡.
-- **`pnpm.md`** — le gestionnaire de paquets est pnpm, sans exception. Un `npm install`, un `npx` ou un `yarn` dans un script, une doc ou un fichier de CI est un défaut, de même qu'un `package-lock.json` ou un `yarn.lock` apparu dans le diff.
-- **`perimetre-frontend.md`** — le seul endroit où écrire est l'arborescence de ce dépôt ; le dossier parent et les autres dépôts sont fermés. `.env.local` n'est jamais commité, et son contenu n'est jamais recopié dans un autre fichier, un commentaire, un message de commit ou le corps d'une PR.
-- **`tests-arrange-act-assert.md`** — les 3 phases Arrange/Act/Assert séparées par une ligne vide, les variables nommées par leur contenu (jamais `result`/`expected` seuls).
+**Ce fichier ne les recopie pas.** Un résumé des rules vieillit sans prévenir : le 24/12/2026, 2 de ses lignes affirmaient encore le contraire des rules et auraient fait signaler du code conforme. Les rules se lisent à la source, à chaque revue.
 
 Signaler un écart aux conventions du repo en **citant la règle** concernée. Ne pas inventer une convention que le repo n'a pas.
+
+### Les 2 faux positifs à ne pas produire
+
+Ces 2 points ne sont pas des règles de plus, ce sont des **erreurs de revue déjà commises**, que la lecture des rules ne suffit pas à éviter.
+
+- **Ne pas réclamer de test hors du périmètre.** `tests.md` le limite à 2 fonctions, et 2 seulement : le filtre de la liste de projets et la validation du formulaire. Réclamer un test ailleurs est un faux positif. En revanche, de la logique métier coincée dans un composant qui aurait dû aller dans `src/logic/` reste un défaut ⚠️.
+- **Ne pas signaler les noms de fichiers imposés par Next.js.** `page.tsx`, `layout.tsx`, `route.ts`, `not-found.tsx` et `globals.css` ne sont pas des exceptions à la règle PascalCase de `files.md` : ce sont des conventions du framework.
 
 ## Points de vigilance de cette stack
 
