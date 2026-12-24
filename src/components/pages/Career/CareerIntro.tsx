@@ -3,7 +3,7 @@ import { CAREER } from '@/data/career'
 
 export default function CareerIntro() {
   return (
-    <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[56px] px-gutter pt-[72px] pb-[56px]">
+    <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-gutter pt-[48px] pb-[40px] md:gap-[56px] md:pt-[72px] md:pb-[56px]">
       <div className="flex min-w-0 flex-[999_1_460px] flex-col gap-[26px]">
         <h1 className="font-display text-[72px] leading-[1.04] font-normal tracking-[-0.015em]">
           {CAREER.heading}
