@@ -41,7 +41,7 @@ function matchesSearchWords(
 
 function getSearchWords(search: string): string[] {
   return normalizeText(search)
-    .split(/\s+/)
+    .split(/[\s/,;]+/)
     .map((word) => word.replace(/[^\p{L}\p{N}]/gu, ''))
     .filter((word) => word !== '')
 }

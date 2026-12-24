@@ -147,8 +147,41 @@ test('plusieurs mots doivent tous être présents, dans des champs différents o
   ])
 })
 
-test.each(
-  PROJECT_LIST.flatMap((project) => project.detail.stack.map((tool) => ({ project, tool }))),
-)('$project.name est trouvé par « $tool »', ({ project, tool }) => {
-  expect(filterProjects(PROJECT_LIST, { search: tool, tag: null })).toContain(project)
+test.each(['React/TypeScript', 'react,typescript', 'React, TypeScript', 'react;typescript'])(
+  '« %s » cherche les 2 mots, comme avec une espace',
+  (search) => {
+    const kommit = makeProject('Kommit', ['Full stack'], { stack: ['React', 'Vite', 'TypeScript'] })
+    const maisonBuna = makeProject('Maison Buna', ['B2B'], { stack: ['React', 'Vite'] })
+
+    expect(filterProjects([kommit, maisonBuna], { search, tag: null })).toEqual([kommit])
+  },
+)
+
+test.each([
+  'Next.js',
+  'shadcn/ui',
+  'better-auth',
+  'React Router',
+  'n8n (no-code)',
+  'RAG alimenté depuis Google Drive',
+])('un projet est trouvé par « %s », écrit comme dans sa stack', (tool) => {
+  const projectWithTool = makeProject('Outillé', ['Full stack'], { stack: ['Vite', tool] })
+
+  expect(filterProjects([projectWithTool], { search: tool, tag: null })).toEqual([projectWithTool])
+})
+
+test('chaque techno des vrais projets retrouve son projet', () => {
+  const projectTools = PROJECT_LIST.flatMap((project) =>
+    project.detail.stack.map((tool) => ({ project, tool })),
+  )
+
+  const unfindableTools = projectTools
+    .filter(
+      ({ project, tool }) =>
+        !filterProjects(PROJECT_LIST, { search: tool, tag: null }).includes(project),
+    )
+    .map(({ project, tool }) => `${project.name} : ${tool}`)
+
+  expect(projectTools).not.toEqual([])
+  expect(unfindableTools).toEqual([])
 })

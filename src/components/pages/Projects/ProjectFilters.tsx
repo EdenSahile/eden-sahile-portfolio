@@ -61,7 +61,7 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
             className="w-full border-0 border-b border-rule bg-transparent pb-[12px] text-[24px] text-ink outline-none focus-visible:border-accent"
           />
         </div>
-        <p className="mb-[14px] flex-[0_0_auto] text-meta text-subtle">
+        <p role="status" className="mb-[14px] flex-[0_0_auto] text-meta text-subtle">
           {PROJECTS_SCREEN.count(shown.length, projects.length)}
         </p>
       </div>
@@ -98,19 +98,21 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
       </div>
 
       <div ref={resultsRef} tabIndex={-1} className="pt-[10px]">
-        {shown.length === 0 ? (
-          <EmptyResults
-            search={search.trim()}
-            tag={tag}
-            countWithoutTag={countWithoutTag}
-            onRemoveTag={removeTag}
-            onReset={resetFilters}
-          />
-        ) : (
-          shown.map((project, index) => (
-            <ProjectRow key={project.slug} project={project} position={index + 1} />
-          ))
-        )}
+        {/* Toujours monté : un lecteur d'écran n'annonce que ce qui change dans une zone déjà là. */}
+        <div role="status">
+          {shown.length === 0 && (
+            <EmptyResults
+              search={search.trim()}
+              tag={tag}
+              countWithoutTag={countWithoutTag}
+              onRemoveTag={removeTag}
+              onReset={resetFilters}
+            />
+          )}
+        </div>
+        {shown.map((project, index) => (
+          <ProjectRow key={project.slug} project={project} position={index + 1} />
+        ))}
       </div>
     </>
   )
