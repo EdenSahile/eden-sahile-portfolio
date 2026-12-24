@@ -9,7 +9,7 @@ export default function NavLinks() {
   const pathname = usePathname()
 
   return (
-    <nav className="flex flex-wrap items-center gap-x-[20px] text-meta md:gap-[28px]">
+    <nav className="flex flex-wrap items-center gap-x-[20px] gap-y-[4px] text-meta md:gap-[28px]">
       {SITE.nav.map(({ label, href }) => {
         const isContact = href === SITE.contactCta.href
         const isActive = !isContact && pathname.startsWith(href)
