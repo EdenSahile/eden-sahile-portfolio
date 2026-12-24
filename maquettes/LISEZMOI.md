@@ -1,8 +1,17 @@
 # Maquettes du portfolio
 
+> **Ces maquettes sont un instantané de conception, elles ne sont plus tenues à jour.
+> Le site en ligne fait foi.** Un écart entre une maquette et le site n'est donc pas un
+> défaut d'intégration : c'est la maquette qui a vieilli.
+>
+> Pourquoi ça compte : la règle de survol des vignettes de `index.html` était du **code
+> mort**, la couleur étant posée en style inline sur l'image, ce qui l'emporte sur la
+> feuille de style. La maquette annonçait un effet qu'elle ne produisait pas, et le
+> 22/12/2026 cet écart a fait chercher pendant une heure un défaut d'intégration qui
+> n'existait pas.
+
 Quatre pages en HTML autonome, générées depuis le canvas Claude Design le 20 décembre 2026.
-**C'est la source de vérité visuelle du projet.** Elles s'ouvrent dans un navigateur par un
-double-clic, sans serveur.
+Elles s'ouvrent dans un navigateur par un double-clic, sans serveur.
 
 | Fichier | Page | Hauteur à 1280 px |
 |---|---|---|
