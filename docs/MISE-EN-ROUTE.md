@@ -788,7 +788,16 @@ Elle couvre tous les fichiers suivis (`git grep`), pas seulement `src/`, et l'hi
 - **une clé trouvée est ⛔, et se révoque chez le fournisseur** : supprimer la ligne ne suffit pas ;
 - **énoncer la limite sur la ligne du résultat** : une clé sans préfixe connu ni nom évocateur passe au travers.
 
-Passé une 1re fois à la main le 24/12/2026, sur les fichiers suivis et les 122 commits : aucune correspondance. Côté GitHub, la détection de secrets et le blocage au push sont actifs sur le dépôt. Ils ne remplacent pas la revue : la détection des clés sans format de fournisseur connu y est désactivée.
+Passé une 1re fois à la main le 24/12/2026, sur les fichiers suivis et les 122 commits : aucune correspondance. Côté GitHub, la détection de secrets et le blocage au push sont actifs sur le dépôt. Ils ne remplacent pas la revue. L'option « Generic patterns », désactivée sur le dépôt, n'y changerait pas grand-chose : elle ajoute 10 formats, des clés privées, des en-têtes d'authentification et des URL de connexion à une base, pas une clé d'API quelconque.
+
+### Le hook qui protège les `.env` évite les accidents, il n'est pas une serrure
+
+`~/.claude/hooks/block-env-read.sh` refuse une commande Bash quand elle contient le texte `.env`. Il compare du texte, il ne sait pas quels fichiers la commande ouvre. **Écrire `[.]env` au lieu de `.env` suffit à passer** : c'est arrivé le 24/12/2026, pour lister des noms de fichiers, sans rien ouvrir.
+
+- **Ce qu'il fait** : empêcher Claude d'ouvrir un `.env` par inadvertance.
+- **Ce qu'il ne fait pas** : empêcher une lecture volontaire, ni celle d'un script qui ouvre le fichier lui-même.
+
+Ne pas compter sur lui pour protéger une clé. Ce qui protège, c'est qu'aucune clé ne soit commitée, et qu'une clé exposée soit révoquée.
 
 ### Deux conventions d'apostrophe cohabitent dans `src/`
 
