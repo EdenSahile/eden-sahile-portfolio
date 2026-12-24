@@ -27,8 +27,9 @@ sections, bouton de retour en haut) et l'adaptation mobile du 24 décembre.
 | Branches | travail sur branche, PR vers `main`, pas de commit direct |
 
 **Règle de style à ne pas perdre** : aucune carte, aucune ombre portée, aucun arrondi sur les
-images. Les séparations se font au filet d'un pixel. C'est cette contrainte qui évite l'effet
-« site généré », bien plus que la palette.
+images. Les séparations se font au filet d'un pixel. **Sous 768 px, les filets des listes de
+`/parcours` passent en `--color-rule-strong`** : c'est le contraste qui monte, jamais
+l'épaisseur. C'est cette contrainte qui évite l'effet « site généré », bien plus que la palette.
 
 ---
 
@@ -118,6 +119,19 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 **Tailles sous 768 px** : titre 48 px, « Parlons de votre produit » 36 px, chiffres 36 px, projet
 mis en avant 28 px. Les autres textes ne changent pas.
 
+**Les titres des 3 autres pages passent à 40 px sous 768 px** : `/projets` (62 px au-dessus),
+`/parcours` (72 px) et une fiche projet (66 px). Une seule valeur pour les 3 : l'écart qui les
+sépare au-dessus de 768 px ne se perçoit pas, on ne voit jamais 2 de ces pages en même temps.
+48 px reste au seul héros de l'accueil, qui doit dominer. Le choix de 40 px est contraint par
+« Automatisation », le mot le plus large du site, qui mesure **6,535 px de large par px de
+taille de police** : à 44 px il fait défiler un écran de 320 px.
+
+Le titre d'une fiche porte en plus **`hyphens-auto`**, qui le coupe avec un trait d'union au
+lieu de le laisser sortir de l'écran. C'est le seul des 3 dont le texte est une donnée qui peut
+s'allonger, et `lang="fr"` sur le `<html>` est ce dont la coupure a besoin. Aucun titre actuel
+n'est coupé à 360 ni à 375 px : la seule coupure va de 320 à 341 px, sur « Automatisation QA »
+(mesuré dans Chrome, de 320 à 1280 px).
+
 **Rythme vertical sous 768 px**, sur l'accueil et Parcours : 88 px entre 2 sections
 (`--spacing-section`), et toujours plus d'espace autour d'un filet qu'à l'intérieur du bloc
 qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
@@ -131,9 +145,7 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
   l'ordre, pas la liste. Le tag actif est en aplat citron, les autres en contour. **Hauteur
   minimale 44 px** sur chaque puce. Aucun projet n'est sans tag, et **une puce qui ne renvoie
   rien est un défaut** : c'est la raison même pour laquelle les puces se déduisent des projets.
-  Avec les 4 projets en ligne, 6 puces s'affichent : Produit IA, RAG, Automatisation,
-  Full stack, B2B et Mission client. Manquent donc Agent IA et Code manuel, qui reviendront
-  avec les 3 fiches.
+  Avec les 7 projets en ligne, les 8 puces s'affichent, et aucune ne manque.
 - La recherche et le tag **se combinent**.
 - **État vide** quand aucun projet ne correspond.
 - **Aucune image sur cette page, pour aucun projet**, tant que les 7 n'en ont pas une. Remplir
@@ -867,6 +879,5 @@ Quand un bouton du hero est effacé par le scroll, l'atteindre au clavier le fai
 
 ### À traiter dans la PR des fiches projet
 
-Relevé le 24/12/2026 pendant l'adaptation mobile de l'accueil, non corrigé :
-
-- **`/projets/automatisation-qa` défile horizontalement à 375 px** : le titre est plus large que l'écran, la page mesure 471 px. À 320 px, celui de `/projets/storypilot` déborde aussi.
+Vide. Le débordement horizontal de `/projets/automatisation-qa` et de `/projets/storypilot` a
+été corrigé le 24/12/2026, en étendant l'échelle typographique mobile aux titres de page.
