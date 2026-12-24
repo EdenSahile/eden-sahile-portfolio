@@ -3,6 +3,8 @@ export const SITE = {
   name: 'Eden Sahilé',
   /** L'initiale de la pastille citron de l'en-tête. */
   initial: 'E',
+  /** Apparaît à droite du nom quand le hero de l'accueil s'efface. */
+  signature: 'AI Product Builder',
   nav: [
     { label: 'Projets', href: '/projets' },
     { label: 'Parcours', href: '/parcours' },
