@@ -12,7 +12,7 @@ export default function ProjectNav({ next }: ProjectNavProps) {
 
   return (
     <footer className="border-t border-rule">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-[24px] p-[40px]">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-[24px] px-gutter py-[40px]">
         <Link
           href="/projets"
           className="inline-flex min-h-6 items-center gap-[10px] text-meta text-subtle"

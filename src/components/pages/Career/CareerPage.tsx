@@ -15,17 +15,17 @@ export default function CareerPage() {
       <CareerIntro />
       <SectionNav />
 
-      <section className="mx-auto flex max-w-[1200px] flex-col px-[40px] pt-[16px] pb-[64px]">
+      <section className="mx-auto flex max-w-[1200px] flex-col px-gutter pt-[16px] pb-[64px]">
         <SectionHeading id={experience.id} label={experience.label} className="mb-0" />
         <ExperienceList />
       </section>
 
-      <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-[40px] pt-[72px] pb-[56px]">
+      <section className="mx-auto flex max-w-[1200px] flex-col gap-[22px] px-gutter pt-[72px] pb-[56px]">
         <SectionHeading id={skills.id} label={skills.label} className="mb-[10px]" />
         <SkillList />
       </section>
 
-      <section className="mx-auto flex max-w-[1200px] flex-col px-[40px] pt-[72px] pb-[72px]">
+      <section className="mx-auto flex max-w-[1200px] flex-col px-gutter pt-[72px] pb-[72px]">
         <SectionHeading id={training.id} label={training.label} className="mb-[26px]" />
         <TrainingList />
       </section>

@@ -19,14 +19,12 @@ export default function HomePage() {
     // 8 px de plus que la barre pour un élément focalisé : son contour déborde du lien.
     <main className="flex-1 motion-safe:lg:[&_:is(a,button,input,textarea)]:scroll-mt-[calc(var(--spacing-navbar)+8px)] motion-safe:lg:[&_section]:scroll-mt-navbar">
       <MotionProvider>
-        <HeroScrub className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-[40px] pt-[76px] pb-[56px]">
-          <StatBand stats={[...leftStats]} />
-
-          <div className="flex min-w-0 flex-[999_1_520px] flex-col items-center gap-[26px] text-center">
+        <HeroScrub className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-[32px] px-gutter pt-[36px] pb-[40px] md:pt-[56px] md:pb-[56px] lg:grid-cols-[170px_minmax(0,1fr)_170px] lg:gap-x-[32px] lg:pt-[76px] xl:gap-x-[40px]">
+          <div className="flex min-w-0 flex-col items-center gap-[20px] text-center md:gap-[26px] lg:col-start-2 lg:row-start-1">
             <HeroLayer
               layer="title"
               as="h1"
-              className="max-w-[17ch] font-display text-[70px] leading-[1.06] font-normal tracking-[-0.015em]"
+              className="max-w-[17ch] font-display text-[48px] leading-[1.06] font-normal tracking-[-0.015em] md:text-[70px]"
             >
               {HOME.title.lead}
               <em className="text-accent">{HOME.title.emphasis}</em>
@@ -53,7 +51,9 @@ export default function HomePage() {
             </HeroLayer>
           </div>
 
-          <StatBand stats={[...rightStats]} />
+          {/* Lues après le titre à toutes les largeurs. À partir de 1024 px, elles l'encadrent. */}
+          <StatBand stats={[...leftStats]} className="lg:col-start-1 lg:row-start-1" />
+          <StatBand stats={[...rightStats]} className="lg:col-start-3 lg:row-start-1" />
         </HeroScrub>
       </MotionProvider>
 
@@ -61,10 +61,10 @@ export default function HomePage() {
 
       <FeaturedProject project={featured} />
 
-      <section id="contact" className="mx-auto max-w-[1200px] px-[40px] pb-[96px]">
+      <section id="contact" className="mx-auto max-w-[1200px] px-gutter pb-[96px]">
         <div className="flex flex-wrap items-start gap-[72px] border-t border-rule pt-[56px]">
           <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-[20px]">
-            <h2 className="font-display text-[44px] leading-[1.08] font-normal tracking-[-0.02em]">
+            <h2 className="font-display text-[36px] leading-[1.08] font-normal tracking-[-0.02em] md:text-[44px]">
               {HOME.contact.heading}
             </h2>
             <p className="text-body leading-[1.7] text-muted">{HOME.contact.intro}</p>

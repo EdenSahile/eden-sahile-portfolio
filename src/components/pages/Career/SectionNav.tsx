@@ -52,7 +52,7 @@ export default function SectionNav() {
     <div className="sticky top-0 z-40 border-b border-rule bg-canvas">
       <nav
         aria-label="Sections de la page"
-        className="mx-auto flex max-w-[1200px] flex-wrap gap-[8px] px-[40px] pt-[14px] pb-[13px]"
+        className="mx-auto flex max-w-[1200px] flex-wrap gap-[8px] px-gutter pt-[14px] pb-[13px]"
       >
         {CAREER.sections.map(({ id, label }) => (
           <a

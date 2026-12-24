@@ -12,7 +12,7 @@ export default function FeaturedProject({ project }: FeaturedProjectProps) {
   const demo = project.links.find((link) => link.kind === 'demo')
 
   return (
-    <section className="mx-auto flex max-w-[1200px] flex-col gap-[26px] px-[40px] pt-[64px] pb-[80px]">
+    <section className="mx-auto flex max-w-[1200px] flex-col gap-[26px] px-gutter pt-[64px] pb-[80px]">
       <div className="flex flex-wrap items-baseline justify-between gap-[20px] border-t border-rule pt-[20px]">
         <h2 className="text-label font-semibold tracking-[0.09em] text-subtle uppercase">
           {HOME.featured.heading}
@@ -24,7 +24,7 @@ export default function FeaturedProject({ project }: FeaturedProjectProps) {
 
       <div className="flex flex-wrap items-start gap-[30px] border-t border-rule pt-[26px]">
         <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-[11px]">
-          <h3 className="font-display text-[32px] font-normal">{project.name}</h3>
+          <h3 className="font-display text-[28px] font-normal md:text-[32px]">{project.name}</h3>
           <p className="text-body leading-[1.6] text-muted">
             {project.featuredTagline ?? project.cardTagline}
           </p>
