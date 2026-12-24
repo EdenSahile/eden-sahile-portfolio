@@ -33,13 +33,7 @@ const maisonBuna: Project = {
     outcome:
       "L'outil a été livré et facturé. Il n'a jamais été mis en service : la cliente n'a pas trouvé de torréfacteur et a préféré fermer son entreprise, en conservant l'outil pour une éventuelle réouverture. La démonstration publique reste en ligne et fonctionnelle.",
     stack: ['React', 'Vite', 'Node.js', 'Express', 'Puppeteer', 'Brevo', 'Render'],
-    media: [
-      {
-        kind: 'image',
-        src: '/images/maison-buna-devis.png',
-        alt: "Écran de génération d'un devis pour Maison Buna",
-      },
-    ],
+    media: [],
   },
 }
 
