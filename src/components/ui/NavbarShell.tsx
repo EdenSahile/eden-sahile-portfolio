@@ -15,7 +15,7 @@ export default function NavbarShell({ children }: NavbarShellProps) {
 
   return (
     <header
-      className={`border-b border-rule bg-canvas ${isHome ? 'motion-safe:lg:sticky motion-safe:lg:top-0 motion-safe:lg:z-40' : ''}`}
+      className={`border-b border-rule bg-canvas lg:h-navbar ${isHome ? 'motion-safe:lg:sticky motion-safe:lg:top-0 motion-safe:lg:z-40' : ''}`}
     >
       {children}
       {isHome ? (

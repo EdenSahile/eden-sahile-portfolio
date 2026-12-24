@@ -55,6 +55,13 @@
 
   /* Les tailles de titre (62, 66, 70, 72px) sont propres à chaque page :
      elles restent en valeurs arbitraires, pas en tokens.                    */
+
+  /* --- Hauteur de la barre de navigation -----------------------------------
+     Générée en h-navbar et scroll-mt-navbar. La barre en tire sa hauteur à
+     partir de 1024 px, et l'accueil la marge qui garde ancres et focus
+     visibles sous la barre collante. Filet du bas compris.                  */
+
+  --spacing-navbar: 89px;
 }
 
 /* ---------------------------------------------------------------------------
