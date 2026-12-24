@@ -594,6 +594,63 @@ passer par un nom intermédiaire.
 
 ---
 
+### Un test muet n'est pas une réponse
+
+**Avant de conclure qu'une chose est absente, prouver que le test sait la trouver.** Un `grep`
+qui rend zéro doit d'abord être essayé sur une chaîne dont on sait qu'elle est présente. Tant
+que ce contrôle n'a pas été fait, « rien trouvé » et « le test ne cherche pas au bon endroit »
+sont indiscernables.
+
+C'est arrivé **4 fois** sur ce projet, et chaque fois un test muet a été pris pour une réponse :
+
+| Le test | Ce qu'il semblait dire | Ce qu'il disait vraiment |
+| --- | --- | --- |
+| `$?` lu derrière un tube | le script sort en 0 | le code lu était celui de `head`, pas celui de la commande |
+| `prettier --check` sur un `.md` | le fichier est conforme | `*.md` est dans `.prettierignore`, il n'a pas été lu |
+| `prettier --list-different` | rien à reformater | même angle mort, la sortie est vide dans les 2 cas |
+| `grep` d'une phrase jamais lue | le texte n'est pas dans la maquette | la phrase cherchée n'existait nulle part, elle avait été supposée |
+
+Les 2 parades, à appliquer avant de conclure :
+
+- **Un témoin positif.** Chercher d'abord quelque chose dont la présence est certaine. Si le
+  témoin ne ressort pas, c'est l'outil qui est en cause, pas le contenu.
+- **La commande qui ne laisse pas de doute.** `prettier --file-info <fichier>` répond
+  explicitement `"ignored": true` ou `false`, là où `--check` et `--list-different` restent
+  muets dans les 2 cas. Pour un code de sortie, écrire la sortie dans un fichier avant de lire
+  `$?`, jamais derrière un tube.
+
+### « Expected, waiting for status to be reported » : faire démarrer, jamais contourner
+
+Le check `ci` est **requis**. Quand GitHub l'affiche en « Expected — Waiting for status to be
+reported », il attend un résultat que personne ne lui enverra, et le merge est bloqué pour de
+bon. Ce n'est pas une lenteur : c'est qu'**aucune exécution du workflow n'a démarré**.
+
+2 causes distinctes se sont produites sur ce projet :
+
+1. **Une branche sans le fichier de workflow.** `.github/workflows/` n'existait pas encore sur
+   la branche, donc rien ne pouvait se déclencher.
+2. **Un conflit de fusion.** GitHub ne sait pas calculer la fusion d'une PR en conflit, donc il
+   ne construit pas la révision de test et les workflows `pull_request` ne partent pas.
+
+**Dans les 2 cas, la réponse est de faire démarrer l'exécution, jamais de contourner le
+contrôle requis.** Ne pas retirer `ci` des checks requis, ne pas forcer le merge, ne pas
+pousser un commit vide en espérant que ça passe.
+
+**Le diagnostic tient en une commande**, et c'est par elle qu'il faut commencer :
+
+```
+gh pr view <n> --json mergeable,mergeStateStatus
+```
+
+`CONFLICTING` et `DIRTY` désignent la cause 2. Le 22/12/2026, la page de statut de GitHub a
+été consultée et la facturation soupçonnée avant cette commande, alors qu'elle donnait la
+réponse en une ligne. Le dépôt étant public, ses minutes Actions sont d'ailleurs illimitées :
+l'hypothèse du quota ne pouvait pas tenir.
+
+**Vercel rend la panne trompeuse** : il construit le commit de la branche, pas la fusion, donc
+ses checks passent au vert pendant que `ci` reste muet. Des checks verts sur une PR bloquée ne
+disent donc rien de l'état de la CI.
+
 ## 7. Ce que je dois encore fournir
 
 Les fichiers de `src/data/projects/` sont en place, mais 4 éléments ne peuvent venir que
@@ -708,32 +765,6 @@ l'écrit droite ne renvoie rien, et fait conclure à tort que le texte n'y est p
 22/12/2026 : `grep -c "J’ai mené le cadrage" maquettes/projet-detail.html` rend 0, la même
 recherche avec une droite rend 1. **Normaliser les apostrophes avant toute comparaison.**
 
-### Un test muet n'est pas une réponse
-
-**Avant de conclure qu'une chose est absente, prouver que le test sait la trouver.** Un `grep`
-qui rend zéro doit d'abord être essayé sur une chaîne dont on sait qu'elle est présente. Tant
-que ce contrôle n'a pas été fait, « rien trouvé » et « le test ne cherche pas au bon endroit »
-sont indiscernables.
-
-C'est arrivé **4 fois** sur ce projet, et chaque fois un test muet a été pris pour une réponse :
-
-| Le test | Ce qu'il semblait dire | Ce qu'il disait vraiment |
-| --- | --- | --- |
-| `$?` lu derrière un tube | le script sort en 0 | le code lu était celui de `head`, pas celui de la commande |
-| `prettier --check` sur un `.md` | le fichier est conforme | `*.md` est dans `.prettierignore`, il n'a pas été lu |
-| `prettier --list-different` | rien à reformater | même angle mort, la sortie est vide dans les 2 cas |
-| `grep` d'une phrase jamais lue | le texte n'est pas dans la maquette | la phrase cherchée n'existait nulle part, elle avait été supposée |
-
-Les 2 parades, à appliquer avant de conclure :
-
-- **Un témoin positif.** Chercher d'abord quelque chose dont la présence est certaine. Si le
-  témoin ne ressort pas, c'est l'outil qui est en cause, pas le contenu.
-- **La commande qui ne laisse pas de doute.** `prettier --file-info <fichier>` répond
-  explicitement `"ignored": true` ou `false`, là où `--check` et `--list-different` restent
-  muets dans les 2 cas. Pour un code de sortie, écrire la sortie dans un fichier avant de lire
-  `$?`, jamais derrière un tube.
-
-
 ### `ButtonLink` et `InlineLink` dupliquent leur règle de lien
 
 Les 2 composants portent **les mêmes 7 lignes**, mot pour mot, depuis que les liens vers un
@@ -758,38 +789,6 @@ test, et `tests.md` limite explicitement le périmètre de test à 2 unités, le
 et la validation du formulaire. Extraire sans test déplacerait le problème, extraire avec test
 élargirait un périmètre posé volontairement. L'arbitrage se tranche sur la branche
 `chore/dette`, pas au détour d'une PR de contenu.
-
-### « Expected, waiting for status to be reported » : faire démarrer, jamais contourner
-
-Le check `ci` est **requis**. Quand GitHub l'affiche en « Expected — Waiting for status to be
-reported », il attend un résultat que personne ne lui enverra, et le merge est bloqué pour de
-bon. Ce n'est pas une lenteur : c'est qu'**aucune exécution du workflow n'a démarré**.
-
-2 causes distinctes se sont produites sur ce projet :
-
-1. **Une branche sans le fichier de workflow.** `.github/workflows/` n'existait pas encore sur
-   la branche, donc rien ne pouvait se déclencher.
-2. **Un conflit de fusion.** GitHub ne sait pas calculer la fusion d'une PR en conflit, donc il
-   ne construit pas la révision de test et les workflows `pull_request` ne partent pas.
-
-**Dans les 2 cas, la réponse est de faire démarrer l'exécution, jamais de contourner le
-contrôle requis.** Ne pas retirer `ci` des checks requis, ne pas forcer le merge, ne pas
-pousser un commit vide en espérant que ça passe.
-
-**Le diagnostic tient en une commande**, et c'est par elle qu'il faut commencer :
-
-```
-gh pr view <n> --json mergeable,mergeStateStatus
-```
-
-`CONFLICTING` et `DIRTY` désignent la cause 2. Le 22/12/2026, la page de statut de GitHub a
-été consultée et la facturation soupçonnée avant cette commande, alors qu'elle donnait la
-réponse en une ligne. Le dépôt étant public, ses minutes Actions sont d'ailleurs illimitées :
-l'hypothèse du quota ne pouvait pas tenir.
-
-**Vercel rend la panne trompeuse** : il construit le commit de la branche, pas la fusion, donc
-ses checks passent au vert pendant que `ci` reste muet. Des checks verts sur une PR bloquée ne
-disent donc rien de l'état de la CI.
 
 ### 8 puces de filtre : toutes ne sont pas de bons sélecteurs
 
