@@ -816,3 +816,16 @@ filtre ? Le jour où un 9e tag arrive, la question se posera plus durement.
 **Le meilleur candidat restant**, et il n'est pas établi : les 7 merges en échec passaient leurs sorties par un tube (`gh pr merge … | tail`), celui qui a réussi les redirigeait vers des fichiers. Un seul essai propre ne fait pas une cause, et le mécanisme reste inexpliqué.
 
 **À faire** : observer les 3 prochains merges, sorties redirigées vers des fichiers, et noter si le verrou revient. S'il revient, le tube est hors de cause et il faut chercher ailleurs. `merge-pr` porte déjà la consigne de redirection et la marche à suivre quand le verrou est là.
+
+### Les bords des vignettes se lissent sous 1280 px de fenêtre
+
+L'écart de 23 px entre colonnes ne donne un nombre entier de pixels **que lorsque `max-w-[1200px]` s'applique**, soit au-delà de 1280 px de fenêtre : en dessous, la grille redevient fluide, la colonne tombe sur des valeurs comme 319,66 px, et le navigateur étale les bords verticaux sur 2 pixels, inégalement d'une vignette à l'autre.
+
+```
+fenêtre 1512 → colonne 358     bords nets
+fenêtre 1280 → colonne 358     bords nets
+fenêtre 1100 → colonne 319,66  bords lissés
+fenêtre 1000 → colonne 286,33  bords lissés
+```
+
+Aucune valeur d'écart ne corrige ça : une largeur fluide divisée par 3 tombe rarement sur un entier. Un vrai correctif voudrait dire renoncer à la grille fluide sous 1280 px. Constaté le 22/12/2026, l'inspecteur ouvert rétrécissant la fenêtre sous ce seuil.
