@@ -86,9 +86,9 @@ porte afficherait un bouton qui ne renvoie rien.
   - `projet-detail.html` : une navigation entre projets, « Tous les projets » à gauche et
     « Projet suivant, <nom> » à droite.
   - `index.html` et `projets.html` n'ont **aucun** pied de page.
-  Ce sont donc 2 composants distincts, chacun dans son dossier d'écran, et non un
-  composant de `ui/`. Un relecteur qui trouve un pied de page absent de l'accueil ne
-  signale pas une dérive : c'est la maquette.
+  Ce sont donc 2 composants distincts, chacun dans son dossier d'écran : `CareerFooter` et
+  `ProjectNav`. Seul l'appel au contact affiché par `CareerFooter` vient de `ui/`. Un relecteur
+  qui trouve un pied de page absent de l'accueil ne signale pas une dérive : c'est la maquette.
 
 ### Accueil
 
@@ -757,6 +757,21 @@ site. Une régression d'accessibilité tombe donc mécaniquement en bas du class
 (focus perdu ou invisible, nom accessible absent, cible sous 44 px, transition hors
 `prefers-reduced-motion`) **n'est jamais 💡**. Il vaut au minimum ⚠️, et ⛔ quand il rend une
 fonction inutilisable au clavier ou au lecteur d'écran.
+
+### « Secrets : rien trouvé » peut dire plus que ce qui a été vérifié
+
+Le 24/12/2026, pendant la revue de la PR 33, le hook `~/.claude/hooks/block-env-read.sh` a bloqué la recherche de `process.env` dans le code. Il refuse toute commande Bash qui contient le texte `.env`, même quand elle n'ouvre aucun fichier `.env`. Le relecteur a donc cherché les 3 variables dont il connaissait le nom. **Une variable au nom inconnu n'aurait pas été vue**, alors que le verdict annonçait « rien trouvé ». Il a signalé la limite de lui-même, en fin de rapport, mais rien ne l'y oblige.
+
+Contrôle refait le jour même sans dépendre des noms : `src/` lit 3 variables, toutes dans `src/app/api/contact/route.ts`.
+
+**La règle à écrire dans `code-reviewer.md`** : une recherche bloquée ou partielle s'énonce **sur la ligne du résultat**, pas en fin de rapport. « Secrets : 3 noms connus vérifiés, les autres non », et jamais « rien trouvé ».
+
+**Pour que la recherche soit complète**, 2 voies :
+
+- **Conseillée** : donner au relecteur la commande `grep -rnw env src`. Elle trouve toute lecture par `process.env`, quel que soit le nom de la variable, et le hook la laisse passer, parce qu'elle cherche le mot `env` sans le point.
+- Assouplir le hook pour qu'il laisse passer `process.env`. À éviter tant que la 1re voie suffit : il protège tous les projets, et chaque exception l'affaiblit.
+
+Aucune des 2 ne voit une clé écrite en dur dans le code : c'est une autre recherche, dont la limite s'énonce de la même façon.
 
 ### Deux conventions d'apostrophe cohabitent dans `src/`
 
