@@ -1,6 +1,8 @@
 import { ArrowRightIcon } from 'lucide-react'
 import ContactForm from '@/components/pages/Home/ContactForm'
 import FeaturedProject from '@/components/pages/Home/FeaturedProject'
+import HeroLayer from '@/components/pages/Home/HeroLayer'
+import HeroScrub from '@/components/pages/Home/HeroScrub'
 import ProjectThumbnails from '@/components/pages/Home/ProjectThumbnails'
 import StatBand from '@/components/pages/Home/StatBand'
 import ButtonLink from '@/components/ui/ButtonLink'
@@ -13,18 +15,31 @@ export default function HomePage() {
   const [leftStats, rightStats] = [HOME.stats.slice(0, 2), HOME.stats.slice(2)]
 
   return (
-    <main className="flex-1">
-      <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-[40px] pt-[76px] pb-[56px]">
+    <main className="flex-1 motion-safe:lg:[&_:is(a,button,input,textarea,section)]:scroll-mt-[89px]">
+      <HeroScrub className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-[40px] pt-[76px] pb-[56px]">
         <StatBand stats={[...leftStats]} />
 
         <div className="flex min-w-0 flex-[999_1_520px] flex-col items-center gap-[26px] text-center">
-          <h1 className="max-w-[17ch] font-display text-[70px] leading-[1.06] font-normal tracking-[-0.015em]">
+          <HeroLayer
+            layer="title"
+            as="h1"
+            className="max-w-[17ch] font-display text-[70px] leading-[1.06] font-normal tracking-[-0.015em]"
+          >
             {HOME.title.lead}
             <em className="text-accent">{HOME.title.emphasis}</em>
             <span className="text-accent">{HOME.title.period}</span>
-          </h1>
-          <p className="max-w-[50ch] text-lead leading-[1.65] text-muted">{HOME.subtitle}</p>
-          <div className="flex flex-wrap justify-center gap-[14px] pt-[4px]">
+          </HeroLayer>
+          <HeroLayer
+            layer="subtitle"
+            as="p"
+            className="max-w-[50ch] text-lead leading-[1.65] text-muted"
+          >
+            {HOME.subtitle}
+          </HeroLayer>
+          <HeroLayer
+            layer="ctas"
+            className="flex flex-wrap justify-center gap-[14px] pt-[4px] focus-within:opacity-100!"
+          >
             {HOME.ctas.map((cta) => (
               <ButtonLink
                 key={cta.href}
@@ -35,11 +50,11 @@ export default function HomePage() {
                 {cta.label}
               </ButtonLink>
             ))}
-          </div>
+          </HeroLayer>
         </div>
 
         <StatBand stats={[...rightStats]} />
-      </section>
+      </HeroScrub>
 
       <ProjectThumbnails projects={thumbnails} />
 
