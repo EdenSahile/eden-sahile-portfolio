@@ -8,7 +8,7 @@ import { SITE } from '@/data/site'
 export default function Navbar() {
   return (
     <NavbarShell>
-      <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto] items-center gap-x-[12px] gap-y-[10px] px-gutter py-[10px] md:flex md:flex-wrap md:justify-between md:gap-[24px] md:py-[22px]">
+      <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-[10px] px-gutter py-[10px] md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-[24px] md:py-[22px]">
         <div className="relative">
           <Link href="/" className="flex items-center gap-[11px]">
             <span
@@ -26,11 +26,8 @@ export default function Navbar() {
 
         <NavLinks />
 
-        <ButtonLink
-          href={SITE.contactCta.href}
-          size="nav"
-          className="col-start-2 row-span-2 row-start-1"
-        >
+        {/* Sous 768 px, le lien « Contact » voisin mène au même endroit. */}
+        <ButtonLink href={SITE.contactCta.href} size="nav" className="max-md:hidden">
           {SITE.contactCta.label}
         </ButtonLink>
       </div>
