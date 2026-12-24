@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import ButtonLink from '@/components/ui/ButtonLink'
+import HomeNavPiece from '@/components/ui/HomeNavPiece'
 import NavbarShell from '@/components/ui/NavbarShell'
 import NavLinks from '@/components/ui/NavLinks'
-import NavSignature from '@/components/ui/NavSignature'
 import { SITE } from '@/data/site'
 
 export default function Navbar() {
@@ -19,7 +19,7 @@ export default function Navbar() {
             </span>
             <span className="text-lead font-medium tracking-[-0.01em]">{SITE.name}</span>
           </Link>
-          <NavSignature />
+          <HomeNavPiece piece="signature" />
         </div>
 
         <NavLinks />
