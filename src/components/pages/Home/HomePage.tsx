@@ -19,7 +19,7 @@ export default function HomePage() {
     // 8 px de plus que la barre pour un élément focalisé : son contour déborde du lien.
     <main className="flex-1 motion-safe:lg:[&_:is(a,button,input,textarea)]:scroll-mt-[calc(var(--spacing-navbar)+8px)] motion-safe:lg:[&_section]:scroll-mt-navbar">
       <MotionProvider>
-        <HeroScrub className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-[32px] px-[40px] pt-[36px] pb-[40px] md:pt-[56px] md:pb-[56px] lg:grid-cols-[170px_minmax(0,1fr)_170px] lg:gap-x-[32px] lg:pt-[76px] xl:gap-x-[40px]">
+        <HeroScrub className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-[32px] px-gutter pt-[36px] pb-[40px] md:pt-[56px] md:pb-[56px] lg:grid-cols-[170px_minmax(0,1fr)_170px] lg:gap-x-[32px] lg:pt-[76px] xl:gap-x-[40px]">
           <div className="flex min-w-0 flex-col items-center gap-[20px] text-center md:gap-[26px] lg:col-start-2 lg:row-start-1">
             <HeroLayer
               layer="title"
@@ -61,7 +61,7 @@ export default function HomePage() {
 
       <FeaturedProject project={featured} />
 
-      <section id="contact" className="mx-auto max-w-[1200px] px-[40px] pb-[96px]">
+      <section id="contact" className="mx-auto max-w-[1200px] px-gutter pb-[96px]">
         <div className="flex flex-wrap items-start gap-[72px] border-t border-rule pt-[56px]">
           <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-[20px]">
             <h2 className="font-display text-[36px] leading-[1.08] font-normal tracking-[-0.02em] md:text-[44px]">

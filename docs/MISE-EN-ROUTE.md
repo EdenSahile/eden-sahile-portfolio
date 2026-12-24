@@ -78,8 +78,8 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
   quelle page.
 - **Bouton de retour en haut** : carré de 48 px, arrondi 10 px, fixé en bas à droite à 28 px
   des bords, fond citron, flèche sombre. **Sous 1300 px**, il est collé au bord droit et large
-  de 40 px, la marge de la page, pour ne recouvrir aucun contenu. Sa zone de clic, elle, fait
-  44 px. En React, utiliser `ArrowUpIcon` de `lucide-react`, **pas** le SVG dessiné à la main dans la maquette (règle
+  de 40 px, la marge de la page, pour ne recouvrir aucun contenu. En React, utiliser
+  `ArrowUpIcon` de `lucide-react`, **pas** le SVG dessiné à la main dans la maquette (règle
   `icones.md`).
 - **Pied de page** : il n'est **pas commun aux 4 pages**, contrairement à ce que ce document
   affirmait. Les maquettes en montrent **2 différents, sur 2 pages seulement** :
@@ -95,7 +95,7 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 ### Accueil
 
 1. **Bandeau de chiffres** : quatre blocs autour du titre, deux à gauche, deux à droite.
-   2022 / 06 / 03 / 02, chiffre en Instrument Serif 46 px, légende en 11 px capitales
+   2022 / 07 / 04 / 02, chiffre en Instrument Serif 46 px, légende en 11 px capitales
    espacées, couleur `#85857C`. Dans le HTML, ils viennent **après** les boutons, pour qu'un
    lecteur d'écran annonce le titre d'abord. Ils n'encadrent le titre qu'à partir de 1024 px ;
    en dessous, ils s'affichent sous les boutons, sur 2 colonnes.
@@ -537,7 +537,7 @@ accessibilité. Ce contrôle-ci est la relecture de fin, sur le site assemblé e
 
 ```
 Lance le site en local et vérifie, avec Playwright :
-1. le rendu des quatre pages à 375, 768 et 1280 px, en comparant chacune à son fichier
+1. le rendu des quatre pages à 360, 768 et 1280 px, en comparant chacune à son fichier
    de maquettes/, et signale tout écart de mise en page
 2. les comportements de la section 1 de docs/MISE-EN-ROUTE.md, un par un :
    recherche, filtres, accordéons, navigation de sections, envoi du formulaire
@@ -678,7 +678,7 @@ eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 | La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc `pnpm check:publication` interrompt le build Vercel |
 | La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
 | Un **portrait en plus grande définition** que le 400 × 400 actuel | `career.ts`, champ `portrait` | affiché à 260 px, le fichier de 400 px ne couvre pas un écran Retina, qui en demande 520. Le flou se verra sur la page Parcours |
-| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre en densité 2×, à 2 470 px de large au moins** : c'est ce que demande une fiche projet en Retina, l'accueil se contentant de 2 030. Les 3 captures en place, refaites le 24/12/2026, font 2 300 à 2 380 px |
+| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre à 2 470 px de large au moins**, ce que demande une fiche projet en Retina |
 
 Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
 les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destination.
