@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import EmptyResults from '@/components/pages/Projects/EmptyResults'
 import ProjectRow from '@/components/pages/Projects/ProjectRow'
 import { PROJECTS_SCREEN } from '@/data/projectsScreen'
 import { PROJECT_TAGS } from '@/data/tags'
@@ -18,7 +19,21 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
   const [search, setSearch] = useState('')
   const [tag, setTag] = useState<ProjectTag | null>(null)
 
+  const resultsRef = useRef<HTMLDivElement>(null)
+
   const shown = filterProjects(projects, { search, tag })
+  const countWithoutTag = filterProjects(projects, { search, tag: null }).length
+
+  function removeTag() {
+    setTag(null)
+    // Le bouton cliqué disparaît : sans ça, le focus clavier repart en haut de la page.
+    resultsRef.current?.focus()
+  }
+
+  function resetFilters() {
+    setSearch('')
+    removeTag()
+  }
 
   // Une puce qui ne renverrait aucun projet n'a pas à s'afficher. PROJECT_TAGS garde
   // son rôle : il donne l'ordre, pas la liste. Les puces reviennent donc d'elles-mêmes
@@ -82,11 +97,15 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
         ))}
       </div>
 
-      <div className="pt-[10px]">
+      <div ref={resultsRef} tabIndex={-1} className="pt-[10px]">
         {shown.length === 0 ? (
-          <p className="border-t border-rule py-[40px] text-lead text-subtle">
-            {PROJECTS_SCREEN.emptyState}
-          </p>
+          <EmptyResults
+            search={search.trim()}
+            tag={tag}
+            countWithoutTag={countWithoutTag}
+            onRemoveTag={removeTag}
+            onReset={resetFilters}
+          />
         ) : (
           shown.map((project, index) => (
             <ProjectRow key={project.slug} project={project} position={index + 1} />

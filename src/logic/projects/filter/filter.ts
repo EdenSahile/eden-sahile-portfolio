@@ -10,12 +10,67 @@ export function filterProjects(
   projects: readonly Project[],
   { search, tag }: ProjectFilter,
 ): Project[] {
-  const needle = search.trim().toLowerCase()
+  const searchWords = getSearchWords(search)
 
   return projects.filter((project) => {
-    const matchesSearch = needle === '' || project.name.toLowerCase().includes(needle)
+    const matchesSearch =
+      searchWords.length === 0 || matchesSearchWords(getProjectWords(project), searchWords)
     const matchesTag = tag === null || project.tags.includes(tag)
 
     return matchesSearch && matchesTag
   })
+}
+
+function matchesSearchWords(
+  projectWords: readonly string[],
+  searchWords: readonly string[],
+): boolean {
+  const joinedSearch = searchWords.join('')
+  if (projectWords.some((word) => word.startsWith(joinedSearch))) return true
+
+  return searchWords.every((searchWord, index) => {
+    const isLastWord = index === searchWords.length - 1
+    // Un mot court suivi d'un autre doit être exact, sinon « no code » trouve « Node.js ».
+    const mustBeExact = searchWord.length <= 2 && !isLastWord
+
+    return projectWords.some((word) =>
+      mustBeExact ? word === searchWord : word.startsWith(searchWord),
+    )
+  })
+}
+
+function getSearchWords(search: string): string[] {
+  return normalizeText(search)
+    .split(/\s+/)
+    .map((word) => word.replace(/[^\p{L}\p{N}]/gu, ''))
+    .filter((word) => word !== '')
+}
+
+function getProjectWords({ name, cardTagline, tags, detail }: Project): string[] {
+  // Les longs textes sont exclus : ils citent des mots pour dire leur absence.
+  const searchableTexts = [
+    name,
+    cardTagline,
+    ...tags,
+    ...detail.stack,
+    detail.tagline,
+    detail.meta.roleSummary,
+  ]
+
+  return searchableTexts.flatMap(getTextWords)
+}
+
+function getTextWords(text: string): string[] {
+  const words = normalizeText(text)
+    .split(/[^\p{L}\p{N}-]+/u)
+    .map((word) => word.replaceAll('-', ''))
+    .filter((word) => word !== '')
+  // « next » + « js » donne « nextjs », pour trouver Next.js écrit sans le point.
+  const joinedPairs = words.slice(1).map((word, index) => words[index] + word)
+
+  return [...words, ...joinedPairs]
+}
+
+function normalizeText(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 }

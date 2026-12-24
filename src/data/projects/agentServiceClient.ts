@@ -29,7 +29,7 @@ const agentServiceClient: Project = {
     outcome:
       "L'agent tourne toujours sur mon instance et traite une demande de bout en bout : il comprend, il transmet, et il rend compte au client de ce qui a réellement été fait. C'est une démonstration, pas un produit en service : elle n'a jamais traité de demande d'un vrai client. Ce qu'elle établit, c'est qu'un agent peut être tenu à ne pas inventer ce qu'il a fait.",
     stack: [
-      'n8n',
+      'n8n (no-code)',
       'Claude Sonnet',
       'base de connaissances en RAG alimentée depuis Google Drive',
       'Google Sheets',
