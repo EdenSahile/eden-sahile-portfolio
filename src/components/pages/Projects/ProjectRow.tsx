@@ -19,7 +19,12 @@ export default function ProjectRow({ project, position }: ProjectRowProps) {
 
       <p className="text-body leading-[1.6] text-subtle">{project.cardTagline}</p>
 
-      <TagList tags={project.tags} />
+      <div className="flex flex-col gap-[4px]">
+        <TagList tags={project.tags} />
+        <p className="text-label tracking-[0.02em] text-subtle">
+          {project.detail.stack.join(', ')}
+        </p>
+      </div>
 
       <div className="flex flex-wrap gap-[18px] pt-[6px]">
         {project.links.map((link) => (

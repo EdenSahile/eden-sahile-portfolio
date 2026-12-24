@@ -1,12 +1,17 @@
 import { expect, test } from 'vitest'
+import { PROJECT_LIST } from '@/data/projectList'
 import { filterProjects } from '@/logic/projects/filter/filter'
-import type { Project, ProjectTag } from '@/types/project'
+import type { Project, ProjectDetail, ProjectTag } from '@/types/project'
 
-function makeProject(name: string, tags: readonly ProjectTag[]): Project {
+function makeProject(
+  name: string,
+  tags: readonly ProjectTag[],
+  { cardTagline = '', ...detail }: Partial<ProjectDetail> & { cardTagline?: string } = {},
+): Project {
   return {
     slug: name.toLowerCase().replaceAll(' ', '-'),
     name,
-    cardTagline: '',
+    cardTagline,
     tags,
     buildApproach: '',
     links: [],
@@ -19,6 +24,7 @@ function makeProject(name: string, tags: readonly ProjectTag[]): Project {
       outcome: '',
       stack: [],
       media: [],
+      ...detail,
     },
   }
 }
@@ -59,4 +65,90 @@ test('la recherche et le tag se combinent', () => {
   expect(filterProjects(projects, { search: 'flow', tag: 'Automatisation' })).toEqual([
     flowAutomatise,
   ])
+})
+
+test.each([
+  ['le nom', 'storypilot'],
+  ["l'accroche de la liste", 'gherkin'],
+  ['un tag', 'produit ia'],
+  ['la stack', 'pinecone'],
+  ["l'accroche de la fiche", 'hebdomadaire'],
+  ['le résumé du rôle', 'claude code'],
+])('la recherche porte sur %s', (_field, search) => {
+  const storypilot = makeProject('StoryPilot AI', ['Produit IA'], {
+    cardTagline: 'User stories en Gherkin',
+    stack: ['Pinecone'],
+    tagline: "Né d'un besoin hebdomadaire",
+    meta: { kind: '', status: '', period: '', roleSummary: 'Pilotage de Claude Code' },
+  })
+  const crazyBurger = makeProject('Crazy Burger', ['Code manuel'])
+
+  expect(filterProjects([crazyBurger, storypilot], { search, tag: null })).toEqual([storypilot])
+})
+
+test('la recherche ignore les longs textes, où un mot peut être cité pour dire son absence', () => {
+  const crazyBurger = makeProject('Crazy Burger', ['Code manuel'], {
+    outcome: "Il n'y a pas de paiement.",
+  })
+
+  expect(filterProjects([crazyBurger], { search: 'paiement', tag: null })).toEqual([])
+})
+
+test.each(['modelisees', 'MODÉLISÉES'])(
+  'la recherche « %s » ignore les accents et la casse',
+  (search) => {
+    const flowdiff = makeProject('FlowDiff', ['B2B'], { tagline: 'Les règles modélisées' })
+
+    expect(filterProjects([flowdiff], { search, tag: null })).toEqual([flowdiff])
+  },
+)
+
+test('la recherche compare des débuts de mots, pas des morceaux', () => {
+  const maisonBuna = makeProject('Maison Buna', ['B2B'], { cardTagline: 'Café de spécialité' })
+
+  expect(filterProjects([maisonBuna], { search: 'ci', tag: null })).toEqual([])
+})
+
+test.each([
+  ['next.js', 'Next.js'],
+  ['nextjs', 'Next.js'],
+  ['next js', 'Next.js'],
+  ['no-code', 'Make (no-code)'],
+  ['nocode', 'Make (no-code)'],
+  ['no code', 'Make (no-code)'],
+])('« %s » trouve « %s »', (search, tool) => {
+  const projectWithTool = makeProject('Outillé', ['Automatisation'], { stack: [tool] })
+  const projectWithNode = makeProject('Autre', ['B2B'], { stack: ['Node.js', 'Claude Code'] })
+
+  expect(filterProjects([projectWithTool, projectWithNode], { search, tag: null })).toEqual([
+    projectWithTool,
+  ])
+})
+
+// « no » est le début de « Node » et « code » celui de « Code » : sans l'exception sur les mots de 1 ou 2 lettres, chercher le no-code afficherait des projets codés.
+test('« no code » ne trouve pas un projet qui cite Node.js et Claude Code', () => {
+  const codedProject = makeProject('Codé', ['Full stack'], { stack: ['Node.js', 'Claude Code'] })
+
+  expect(filterProjects([codedProject], { search: 'no code', tag: null })).toEqual([])
+})
+
+test('« Claude Code » ne trouve pas un projet qui cite Claude et le no-code', () => {
+  const agent = makeProject('Agent', ['Agent IA'], { stack: ['n8n (no-code)', 'Claude Sonnet'] })
+
+  expect(filterProjects([agent], { search: 'Claude Code', tag: null })).toEqual([])
+})
+
+test('plusieurs mots doivent tous être présents, dans des champs différents ou non', () => {
+  const flowdiff = makeProject('FlowDiff', ['B2B'], { stack: ['TypeScript', 'Vercel'] })
+  const maisonBuna = makeProject('Maison Buna', ['B2B'], { stack: ['React', 'Render'] })
+
+  expect(filterProjects([flowdiff, maisonBuna], { search: 'vercel b2b', tag: null })).toEqual([
+    flowdiff,
+  ])
+})
+
+test.each(
+  PROJECT_LIST.flatMap((project) => project.detail.stack.map((tool) => ({ project, tool }))),
+)('$project.name est trouvé par « $tool »', ({ project, tool }) => {
+  expect(filterProjects(PROJECT_LIST, { search: tool, tag: null })).toContain(project)
 })

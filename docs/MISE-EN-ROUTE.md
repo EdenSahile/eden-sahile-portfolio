@@ -133,7 +133,11 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
 
 ### Projets (liste)
 
-- **Recherche par nom**, champ contrôlé, insensible à la casse.
+- **Recherche par techno ou par sujet**, champ contrôlé, sans tenir compte de la casse ni des
+  accents. Elle porte sur le nom, les 2 accroches, les tags, la stack et le résumé du rôle, jamais
+  sur les longs textes, qui citent des mots pour dire leur absence. Elle compare des débuts de
+  mots : « ci » ne trouve pas « spécialité ». Les fautes de frappe ne sont pas tolérées.
+- **La stack s'affiche sur chaque ligne**, sous les tags : elle est cherchable, donc visible.
 - **Filtre par tag**, sélection unique, valeurs : Tous, puis **les seuls tags portés par un
   projet présent**, dans l'ordre de déclaration de `src/data/tags.ts` : Produit IA, Agent IA,
   RAG, Automatisation, Full stack, B2B, Mission client, Code manuel. `PROJECT_TAGS` donne
@@ -142,7 +146,9 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
   rien est un défaut** : c'est la raison même pour laquelle les puces se déduisent des projets.
   Avec les 7 projets en ligne, les 8 puces s'affichent, et aucune ne manque.
 - La recherche et le tag **se combinent**.
-- **État vide** quand aucun projet ne correspond.
+- **État vide, 2 cas.** Rien ne correspond nulle part : « Voir tous les projets » vide la recherche
+  et le tag. Seul le tag bloque : le message donne le nombre de projets trouvés sans lui, et
+  « Retirer le filtre » garde la recherche.
 - **Aucune image sur cette page, pour aucun projet**, tant que les 7 n'en ont pas une. Remplir
   3 lignes sur 7 donnerait une page qui a l'air cassée. Les cadres vides de la maquette, qui
   portaient « Capture FlowDiff », ont été supprimés le 24/12/2026 : ils n'affichaient rien.
