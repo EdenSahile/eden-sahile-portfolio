@@ -26,6 +26,7 @@
   --color-subtle: #85857c; /* libellés, métadonnées, texte des espaces     */
 
   --color-rule: #2a2a27; /* filets de séparation                         */
+  --color-rule-strong: #4f4f49; /* filets des listes sous 768 px        */
   --color-edge: #3a3a35; /* bordure des boutons secondaires              */
 
   --color-accent: #cff245; /* citron : boutons, filtre actif, liens        */
@@ -64,11 +65,17 @@
   --spacing-navbar: 89px;
 
   /* --- Marge latérale des pages --------------------------------------------
-     Générée en px-gutter et w-gutter. Les pages en tirent leur marge, et le
-     bouton de retour en haut sa largeur sous 1300 px. L'attribut sizes de
-     ProjectThumbnails la suppose aussi, mais ne peut pas lire un token.     */
+     Générée en px-gutter. Les attributs sizes des images la supposent aussi,
+     mais ne peuvent pas lire un token : ProjectThumbnails, FeaturedProject,
+     ProjectDetailPage, VideoDemo, ProjectGallery.                           */
 
   --spacing-gutter: 40px;
+
+  /* --- Rupture entre 2 sections, sous 768 px -------------------------------
+     Générée en pt-section et pb-section. Au-dessus, chaque section garde
+     l'espacement relevé sur sa maquette.                                    */
+
+  --spacing-section: 88px;
 }
 
 /* ---------------------------------------------------------------------------

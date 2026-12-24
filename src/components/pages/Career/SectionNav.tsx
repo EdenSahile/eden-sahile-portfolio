@@ -1,58 +1,71 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CAREER } from '@/data/career'
 
-/** Hauteur de la barre collante : une section est « atteinte » quand son titre passe dessous. */
-const STICKY_OFFSET = 120
+/** Tolérance sous la ligne d'arrivée : un défilement s'arrête sur une fraction de pixel. */
+const LANDING_TOLERANCE = 2
 
 /**
- * La maquette ne peut pas allumer la puce de la section visible : c'est une limite du canvas,
- * pas un choix.
- *
- * L'observateur ne sert qu'à déclencher le calcul. C'est la position réelle des titres qui
- * décide, car un titre de 2 lignes peut n'intersecter aucune bande au moment où on le franchit.
+ * La barre publie sa hauteur réelle dans --section-nav-height. SectionHeading en tire sa marge
+ * d'ancre, et la puce active se règle sur cette même marge : les 2 ne peuvent pas diverger,
+ * que les puces tiennent sur 1 ligne ou sur 2.
  */
 export default function SectionNav() {
+  const navRef = useRef<HTMLDivElement>(null)
   const [activeId, setActiveId] = useState<string>(CAREER.sections[0].id)
 
   useEffect(() => {
-    const update = () => {
-      const crossed = CAREER.sections.filter((section) => {
-        const element = document.getElementById(section.id)
-        return element !== null && element.getBoundingClientRect().top <= STICKY_OFFSET
+    const nav = navRef.current
+    if (!nav) return
+
+    const root = document.documentElement
+
+    const updateActive = () => {
+      const crossed = CAREER.sections.filter(({ id }) => {
+        const heading = document.getElementById(id)
+        if (!heading) return false
+        const landing = parseFloat(getComputedStyle(heading).scrollMarginTop)
+        return heading.getBoundingClientRect().top <= landing + LANDING_TOLERANCE
       })
 
-      setActiveId(crossed.at(-1)?.id ?? CAREER.sections[0].id)
+      // En bas de page, le dernier titre peut ne jamais atteindre la barre sur un grand écran.
+      const isAtBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 1
+      const current = isAtBottom ? CAREER.sections.at(-1) : crossed.at(-1)
+
+      setActiveId(current?.id ?? CAREER.sections[0].id)
     }
 
-    update()
-
-    // L'observateur ne sert qu'à déclencher le calcul au franchissement d'un titre,
-    // ce qui suffit : entre 2 franchissements, la section courante ne change pas.
-    const observer = new IntersectionObserver(update, {
-      rootMargin: `-${STICKY_OFFSET}px 0px 0px 0px`,
-      threshold: [0, 1],
-    })
-
-    for (const { id } of CAREER.sections) {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
+    const publishHeight = () => {
+      root.style.setProperty('--section-nav-height', `${nav.getBoundingClientRect().height}px`)
+      updateActive()
     }
 
-    window.addEventListener('resize', update)
+    publishHeight()
+
+    // Arrivée directe sur une ancre : le navigateur a défilé avant que la hauteur soit connue.
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (target) {
+      const { top } = target.getBoundingClientRect()
+      if (top >= 0 && top < nav.getBoundingClientRect().bottom) target.scrollIntoView()
+    }
+
+    const resizeObserver = new ResizeObserver(publishHeight)
+    resizeObserver.observe(nav)
+    window.addEventListener('scroll', updateActive, { passive: true })
 
     return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', update)
+      resizeObserver.disconnect()
+      window.removeEventListener('scroll', updateActive)
+      root.style.removeProperty('--section-nav-height')
     }
   }, [])
 
   return (
-    <div className="sticky top-0 z-40 border-b border-rule bg-canvas">
+    <div ref={navRef} className="sticky top-0 z-40 border-b border-rule bg-canvas">
       <nav
         aria-label="Sections de la page"
-        className="mx-auto flex max-w-[1200px] flex-wrap gap-[8px] px-gutter pt-[14px] pb-[13px]"
+        className="mx-auto flex max-w-[1200px] flex-wrap gap-[12px] px-gutter pt-[14px] pb-[13px]"
       >
         {CAREER.sections.map(({ id, label }) => (
           <a

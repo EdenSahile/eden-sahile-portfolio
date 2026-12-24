@@ -46,17 +46,17 @@ export default function AccordionRow({
   }, [isOpen, onToggle])
 
   return (
-    <div className="border-t border-rule">
+    <div className="border-t border-rule-strong md:border-rule">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="-mx-[14px] flex w-full flex-wrap items-start gap-[40px] bg-transparent px-[14px] py-[22px] text-left"
+        className="-mx-[14px] grid w-[calc(100%+28px)] grid-cols-[minmax(0,1fr)_auto] items-start gap-x-[16px] gap-y-[12px] bg-transparent px-[14px] py-[28px] text-left md:flex md:w-full md:gap-[40px] md:py-[22px]"
       >
-        <span className="block w-[220px] flex-[0_0_220px]">{aside}</span>
-        <span className="block min-w-0 flex-[999_1_380px]">{main}</span>
-        <span aria-hidden="true" className="block shrink-0 text-accent">
+        <span className="block md:w-[220px] md:flex-[0_0_220px]">{aside}</span>
+        <span className="col-start-1 row-start-2 block min-w-0 md:flex-1">{main}</span>
+        <span aria-hidden="true" className="col-start-2 row-start-1 block shrink-0 text-accent">
           {isOpen ? <MinusIcon className="size-5" /> : <PlusIcon className="size-5" />}
         </span>
       </button>
@@ -71,10 +71,10 @@ export default function AccordionRow({
         ref={panelRef}
         id={panelId}
         hidden={!isOpen}
-        className="flex flex-wrap gap-[40px] pb-[26px]"
+        className="pb-[32px] md:flex md:gap-[40px] md:pb-[26px]"
       >
-        <span aria-hidden="true" className="block w-[220px] flex-[0_0_220px]" />
-        <div className="min-w-0 flex-[999_1_380px] text-body leading-[1.7] whitespace-pre-line text-prose">
+        <span aria-hidden="true" className="hidden w-[220px] flex-[0_0_220px] md:block" />
+        <div className="min-w-0 text-body leading-[1.7] whitespace-pre-line text-prose md:flex-1">
           {children}
         </div>
       </div>

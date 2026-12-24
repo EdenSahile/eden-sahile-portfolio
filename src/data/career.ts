@@ -19,8 +19,6 @@ export const CAREER = {
   ],
   expandAllLabel: 'Tout déplier',
   collapseAllLabel: 'Tout replier',
-  /** Les 3 premières expériences sont dépliées au chargement, les 12 autres repliées. */
-  initiallyOpenExperiences: 3,
   footer: {
     line: 'Disponible pour un CDI.',
   },

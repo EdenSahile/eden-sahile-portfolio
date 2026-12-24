@@ -5,13 +5,9 @@ import AccordionRow from '@/components/pages/Career/AccordionRow'
 import { CAREER } from '@/data/career'
 import { EXPERIENCES } from '@/data/experiences'
 
-/** Les 3 premières sont dépliées au chargement, les 12 autres repliées (runbook §1). */
-const INITIAL = new Set(
-  EXPERIENCES.slice(0, CAREER.initiallyOpenExperiences).map((experience) => experience.title),
-)
-
+/** Les 15 expériences sont toutes repliées au chargement (runbook §1). */
 export default function ExperienceList() {
-  const [open, setOpen] = useState<Set<string>>(INITIAL)
+  const [open, setOpen] = useState<Set<string>>(new Set())
 
   const toggle = (key: string) =>
     setOpen((previous) => {
