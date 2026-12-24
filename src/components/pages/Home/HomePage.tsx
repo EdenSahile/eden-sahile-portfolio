@@ -6,6 +6,7 @@ import HeroScrub from '@/components/pages/Home/HeroScrub'
 import ProjectThumbnails from '@/components/pages/Home/ProjectThumbnails'
 import StatBand from '@/components/pages/Home/StatBand'
 import ButtonLink from '@/components/ui/ButtonLink'
+import MotionProvider from '@/components/ui/MotionProvider'
 import { HOME } from '@/data/home'
 import { PROJECT_LIST } from '@/data/projectList'
 
@@ -16,42 +17,44 @@ export default function HomePage() {
 
   return (
     <main className="flex-1 motion-safe:lg:[&_:is(a,button,input,textarea,section)]:scroll-mt-navbar">
-      <HeroScrub className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-[40px] pt-[76px] pb-[56px]">
-        <StatBand stats={[...leftStats]} />
+      <MotionProvider>
+        <HeroScrub className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-[40px] pt-[76px] pb-[56px]">
+          <StatBand stats={[...leftStats]} />
 
-        <div className="flex min-w-0 flex-[999_1_520px] flex-col items-center gap-[26px] text-center">
-          <HeroLayer
-            layer="title"
-            as="h1"
-            className="max-w-[17ch] font-display text-[70px] leading-[1.06] font-normal tracking-[-0.015em]"
-          >
-            {HOME.title.lead}
-            <em className="text-accent">{HOME.title.emphasis}</em>
-            <span className="text-accent">{HOME.title.period}</span>
-          </HeroLayer>
-          <HeroLayer
-            layer="subtitle"
-            as="p"
-            className="max-w-[50ch] text-lead leading-[1.65] text-muted"
-          >
-            {HOME.subtitle}
-          </HeroLayer>
-          <HeroLayer layer="ctas" className="flex flex-wrap justify-center gap-[14px] pt-[4px]">
-            {HOME.ctas.map((cta) => (
-              <ButtonLink
-                key={cta.href}
-                href={cta.href}
-                size="cta"
-                variant={cta.variant === 'solid' ? 'solid' : 'outline'}
-              >
-                {cta.label}
-              </ButtonLink>
-            ))}
-          </HeroLayer>
-        </div>
+          <div className="flex min-w-0 flex-[999_1_520px] flex-col items-center gap-[26px] text-center">
+            <HeroLayer
+              layer="title"
+              as="h1"
+              className="max-w-[17ch] font-display text-[70px] leading-[1.06] font-normal tracking-[-0.015em]"
+            >
+              {HOME.title.lead}
+              <em className="text-accent">{HOME.title.emphasis}</em>
+              <span className="text-accent">{HOME.title.period}</span>
+            </HeroLayer>
+            <HeroLayer
+              layer="subtitle"
+              as="p"
+              className="max-w-[50ch] text-lead leading-[1.65] text-muted"
+            >
+              {HOME.subtitle}
+            </HeroLayer>
+            <HeroLayer layer="ctas" className="flex flex-wrap justify-center gap-[14px] pt-[4px]">
+              {HOME.ctas.map((cta) => (
+                <ButtonLink
+                  key={cta.href}
+                  href={cta.href}
+                  size="cta"
+                  variant={cta.variant === 'solid' ? 'solid' : 'outline'}
+                >
+                  {cta.label}
+                </ButtonLink>
+              ))}
+            </HeroLayer>
+          </div>
 
-        <StatBand stats={[...rightStats]} />
-      </HeroScrub>
+          <StatBand stats={[...rightStats]} />
+        </HeroScrub>
+      </MotionProvider>
 
       <ProjectThumbnails projects={thumbnails} />
 

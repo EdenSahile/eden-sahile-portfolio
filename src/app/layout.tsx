@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import BackToTopButton from '@/components/ui/BackToTopButton'
-import MotionProvider from '@/components/ui/MotionProvider'
 import Navbar from '@/components/ui/Navbar'
 import './globals.css'
 
@@ -31,10 +30,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="flex min-h-full flex-col">
         <span id="haut" className="block h-0" />
-        <MotionProvider>
-          <Navbar />
-          {children}
-        </MotionProvider>
+        <Navbar />
+        {children}
         <BackToTopButton />
       </body>
     </html>

@@ -1,9 +1,8 @@
 'use client'
 
-import * as m from 'motion/react-m'
 import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
-import { heroProgress } from '@/components/ui/heroProgress'
+import HomeNavPiece from '@/components/ui/HomeNavPiece'
 
 type NavbarShellProps = {
   children: ReactNode
@@ -18,13 +17,7 @@ export default function NavbarShell({ children }: NavbarShellProps) {
       className={`border-b border-rule bg-canvas lg:h-navbar ${isHome ? 'motion-safe:lg:sticky motion-safe:lg:top-0 motion-safe:lg:z-40' : ''}`}
     >
       {children}
-      {isHome ? (
-        <m.span
-          aria-hidden="true"
-          style={{ scaleX: heroProgress }}
-          className="absolute inset-x-0 -bottom-px hidden h-px origin-left bg-accent motion-safe:lg:block"
-        />
-      ) : null}
+      <HomeNavPiece piece="progressLine" />
     </header>
   )
 }

@@ -66,9 +66,12 @@ Sur ce projet, cela concerne exactement :
 - le formulaire de contact ;
 - le lecteur vidéo ;
 - les liens de la barre de navigation (`NavLinks`), qui lisent la route courante ;
-- l'animation du hero de l'accueil au scroll : `HeroScrub` et `HeroLayer` côté hero, `NavbarShell` et `NavSignature` côté barre, et `MotionProvider` qui charge le moteur de `motion`.
+- l'animation du hero de l'accueil au scroll : `HeroScrub` et `HeroLayer` côté hero, `NavProgressLine` et `NavSignature` côté barre, et `MotionProvider` qui charge le moteur de `motion` ;
+- `NavbarShell` et `HomeNavPiece`, qui lisent la route courante pour réserver cette animation à l'accueil.
 
-Les composants de l'animation sont des **enveloppes** : elles reçoivent leur contenu en `children`, et ce contenu reste rendu côté serveur. `HomePage`, `StatBand` et `Navbar` restent des composants serveur.
+`HeroScrub`, `HeroLayer`, `MotionProvider` et `NavbarShell` sont des **enveloppes** : elles reçoivent leur contenu en `children`, et ce contenu reste rendu côté serveur. `HomePage`, `StatBand` et `Navbar` restent des composants serveur.
+
+**`app/layout.tsx` ne connaît pas l'animation d'une page.** `MotionProvider` se monte autour de ce qui anime, jamais dans le layout.
 
 **Tout le reste est statique et doit le rester.**
 
