@@ -37,7 +37,7 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
 
       <section className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-[56px] px-gutter pt-[24px] pb-[56px]">
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[24px]">
-          <h1 className="text-[40px] leading-[1.02] font-normal tracking-[-0.04em] hyphens-auto md:text-[66px]">
+          <h1 className="text-title leading-[1.02] font-normal tracking-[-0.04em] hyphens-auto md:text-[66px]">
             {project.name}
           </h1>
           <p className="max-w-[46ch] text-[21px] leading-[1.55] text-ink">{detail.tagline}</p>
