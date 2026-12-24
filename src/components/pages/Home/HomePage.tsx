@@ -15,7 +15,7 @@ export default function HomePage() {
   const [leftStats, rightStats] = [HOME.stats.slice(0, 2), HOME.stats.slice(2)]
 
   return (
-    <main className="flex-1 motion-safe:lg:[&_:is(a,button,input,textarea,section)]:scroll-mt-[89px]">
+    <main className="flex-1 motion-safe:lg:[&_:is(a,button,input,textarea,section)]:scroll-mt-navbar">
       <HeroScrub className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-[40px] px-[40px] pt-[76px] pb-[56px]">
         <StatBand stats={[...leftStats]} />
 
@@ -36,10 +36,7 @@ export default function HomePage() {
           >
             {HOME.subtitle}
           </HeroLayer>
-          <HeroLayer
-            layer="ctas"
-            className="flex flex-wrap justify-center gap-[14px] pt-[4px] focus-within:opacity-100!"
-          >
+          <HeroLayer layer="ctas" className="flex flex-wrap justify-center gap-[14px] pt-[4px]">
             {HOME.ctas.map((cta) => (
               <ButtonLink
                 key={cta.href}
