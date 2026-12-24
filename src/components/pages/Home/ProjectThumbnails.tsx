@@ -7,6 +7,13 @@ type ProjectThumbnailsProps = {
 }
 
 /**
+ * 1,47 fois la largeur affichée : les captures sont en 1,96:1 et rognées en 4/3, donc
+ * agrandies jusqu'à remplir la hauteur. Demander la largeur affichée les rendait floues.
+ */
+const THUMBNAIL_SIZES =
+  '(min-width: 1200px) 526px, (min-width: 64rem) calc(49vw - 62px), calc(147vw - 118px)'
+
+/**
  * Bande volontairement rognée : le bas des vignettes est coupé. Le rognage vit sur
  * chaque lien et non sur la section, pour que le cadre suive le rectangle visible.
  *
@@ -35,12 +42,12 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
     <section aria-label="Aperçu des projets" className="mx-auto mt-[23px] max-w-[1200px] px-[40px]">
       {/* 23 et non 22 : 1120 - 46 donne 358 px pile par colonne. Sur une valeur
           fractionnaire, le navigateur étale les bordures sur 2 pixels. */}
-      <div className="grid grid-cols-3 gap-[23px]">
+      <div className="grid grid-cols-1 gap-[23px] lg:grid-cols-3">
         {withImage.map((project) => (
           <Link
             key={project.slug}
             href={`/projets/${project.slug}`}
-            className="group block h-[270px] overflow-hidden rounded-[8px] border border-rule outline-1 outline-offset-2 outline-transparent transition-[outline-color] hover:outline-accent focus-visible:outline-accent"
+            className="group block max-h-[270px] overflow-hidden rounded-[8px] border border-rule outline-1 outline-offset-2 outline-transparent transition-[outline-color] hover:outline-accent focus-visible:outline-accent"
             aria-label={project.name}
           >
             <Image
@@ -48,7 +55,7 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
               alt={project.name}
               width={400}
               height={300}
-              sizes="(min-width: 1200px) 372px, 33vw"
+              sizes={THUMBNAIL_SIZES}
               className="block aspect-4/3 w-full object-cover object-left-top"
             />
           </Link>

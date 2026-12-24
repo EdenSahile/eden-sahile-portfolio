@@ -72,10 +72,13 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
   collante. Au fil du scroll, un filet citron se trace dessous et « AI Product Builder »
   apparaît à droite du nom, pendant que le hero s'efface. Partout ailleurs, elle défile avec
   la page.
+  **Sous 768 px**, elle tient en 79 px : le nom, puis Projets et Parcours dessous, et « Me
+  contacter » à droite. Le lien Contact y est masqué, le bouton mène au même endroit.
 - **Contact** pointe vers `/#contact`, l'ancre du formulaire sur l'accueil, depuis n'importe
   quelle page.
 - **Bouton de retour en haut** : carré de 48 px, arrondi 10 px, fixé en bas à droite à 28 px
-  des bords, fond citron, flèche sombre. En React, utiliser `ArrowUpIcon` de `lucide-react`,
+  des bords, fond citron, flèche sombre. **Sous 1300 px**, il est collé au bord droit et large
+  de 40 px, la marge de la page, pour ne recouvrir aucun contenu. En React, utiliser `ArrowUpIcon` de `lucide-react`,
   **pas** le SVG dessiné à la main dans la maquette (règle `icones.md`).
 - **Pied de page** : il n'est **pas commun aux 4 pages**, contrairement à ce que ce document
   affirmait. Les maquettes en montrent **2 différents, sur 2 pages seulement** :
@@ -92,7 +95,9 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 
 1. **Bandeau de chiffres** : quatre blocs autour du titre, deux à gauche, deux à droite.
    2022 / 06 / 03 / 02, chiffre en Instrument Serif 46 px, légende en 11 px capitales
-   espacées, couleur `#85857C`.
+   espacées, couleur `#85857C`. Dans le HTML, ils viennent **après** les boutons, pour qu'un
+   lecteur d'écran annonce le titre d'abord. Ils n'encadrent le titre qu'à partir de 1024 px ;
+   en dessous, ils s'affichent sous les boutons, sur 2 colonnes.
 2. **Titre** : « Je transforme un besoin flou *en produit IA qui tourne*. » La partie en
    italique **et le point final** sont en citron.
 3. **Sous-titre** : « AI Product Builder et Product Owner. Plus d'allers-retours entre la
@@ -101,10 +106,14 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
 4. **Deux appels à l'action** : « Voir mes projets » plein citron, « Mon parcours » en contour.
 5. **Bande de trois vignettes** cliquables vers le détail du projet, image en 4/3, recadrage
    `object-position: left top`, filet `#2A2A27` qui passe au citron au survol. La bande est
-   volontairement rognée à 270 px de haut.
+   volontairement rognée à 270 px de haut. Sous 1024 px, les vignettes s'empilent en pleine
+   largeur : en 3 colonnes, elles seraient illisibles.
 6. **Travaux récents** : un projet mis en avant, titre serif 32 px, description, deux liens
    « Voir la démo » et « En savoir plus », et les tags alignés à droite.
 7. **Formulaire de contact**, ancre `#contact`. Voir §2.
+
+**Tailles sous 768 px** : titre 48 px, « Parlons de votre produit » 36 px, chiffres 36 px, projet
+mis en avant 28 px. Les autres textes ne changent pas.
 
 ### Projets (liste)
 
@@ -120,9 +129,13 @@ d'elles-mêmes au fur et à mesure que les 3 fiches reviendront.
   avec les 3 fiches.
 - La recherche et le tag **se combinent**.
 - **État vide** quand aucun projet ne correspond.
-- **Aucune image sur cette page, pour aucun projet**, comme la maquette : chaque ligne garde
-  son cadre vide en `bg-surface` bordé de `border-rule`. Remplir 3 cadres sur 7 donnerait une
-  page qui a l'air cassée. Les images restent sur l'accueil et sur les fiches détail.
+- **Aucune image sur cette page, pour aucun projet**, tant que les 7 n'en ont pas une. Remplir
+  3 lignes sur 7 donnerait une page qui a l'air cassée. Les cadres vides de la maquette, qui
+  portaient « Capture FlowDiff », ont été supprimés le 24/12/2026 : ils n'affichaient rien.
+  **Quand les 7 projets ont un `cardImage`** : le rendre obligatoire dans `src/types/project.ts`,
+  pour qu'un projet sans image ne compile plus, puis l'afficher dans `ProjectRow.tsx` avec
+  `next/image`, en 16/10 et 200 px de large comme dans la maquette, en pleine largeur sous
+  768 px.
 - Chaque ligne porte **« En savoir plus », toujours**, précédé des liens propres au projet
   (`links`), de 0 à 3. Un projet sans lien n'affiche que « En savoir plus » : il n'y a pas
   2 emplacements fixes.
@@ -664,7 +677,7 @@ eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 | La **destination du lien « Voir la vidéo »** | `agentServiceClient.ts`, champ `links` | l'URL vaut `[À RÉDIGER]`, donc `pnpm check:publication` interrompt le build Vercel |
 | La **destination du lien « Voir le schéma »** | `automatisationQa.ts`, champ `links` | idem |
 | Un **portrait en plus grande définition** que le 400 × 400 actuel | `career.ts`, champ `portrait` | affiché à 260 px, le fichier de 400 px ne couvre pas un écran Retina, qui en demande 520. Le flou se verra sur la page Parcours |
-| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets, elle, n'affiche d'image pour personne (§1), donc elle n'est pas concernée |
+| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 projets n'apparaissent pas dans la bande de vignettes de l'accueil. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1 |
 
 Les libellés « Voir la vidéo » et « Voir le schéma » viennent de `maquettes/projets.html`, où
 les ancres sont des `href="#"` : la maquette donne le libellé, jamais la destination.
