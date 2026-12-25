@@ -176,12 +176,16 @@ test.each([
   ['react js', 'React.js', 'React'],
   ['expressjs', 'ExpressJS', 'Express'],
   ['express js', 'Express.js', 'Express'],
+  ['vitejs', 'ViteJS', 'Vite'],
+  ['vite js', 'Vite.js', 'Vite'],
   ['typescript js', 'TypeScript, JS', 'TypeScript'],
   ['nextjs', 'NextJS', 'Next.js'],
   ['nodejs', 'NodeJS', 'Node.js'],
   ['shadcnui', 'shadcnui', 'shadcn/ui'],
   ['fullstack', 'fullstack', 'Full stack'],
   ['no code', 'no code Zod', 'Make (no-code)'],
+  ['agents ia', 'Agents IA', 'Agent IA'],
+  ['po', 'PO', 'Product ownership'],
 ])('équivalence « %s » : « %s » trouve « %s »', (_equivalence, search, tool) => {
   const projectWithTool = makeProject('Outillé', ['B2B'], { stack: [tool, 'Zod'] })
   const otherProject = makeProject('Autre', ['B2B'], { stack: ['Trello', 'Zod'] })
@@ -202,12 +206,12 @@ test.each(['React', 'React.js', 'ReactJS', 'React js'])(
   },
 )
 
-test.each(['RAG, JS', 'IA, JS', 'DJ', 'ETL'])(
+test.each(['RAG, JS', 'IA, JS', 'DJ', 'ETL', 'PO'])(
   '« %s » ne trouve pas un projet qui ne le cite pas',
   (search) => {
     const agent = makeProject('Agent', ['Agent IA', 'RAG'], {
       stack: ['Drive', 'Express'],
-      tagline: 'Il répond et la transmet',
+      tagline: 'Il répond et la transmet pour vous',
     })
 
     expect(filterProjects([agent], { search, tag: null })).toEqual([])
