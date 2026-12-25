@@ -137,25 +137,18 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
   accents. Elle porte sur le nom, les 2 accroches, les tags, la stack et le résumé du rôle, jamais
   sur les longs textes, qui citent des mots pour dire leur absence. Elle compare des débuts de
   mots : « ci » ne trouve pas « spécialité ». L'espace, la virgule, la barre oblique et le
-  point-virgule séparent les mots cherchés, qui doivent tous être dans le projet. Un « js » collé
-  à la fin d'un mot (« React.js », « ReactJS ») est ignoré quand aucun projet ne contient ce mot.
-  Il faut au moins 3 lettres devant, sinon « DJ » chercherait « d ». « js » écrit à part se
-  rattache au mot qui le précède : « React js » et « React, JS » se lisent comme « React.js ».
-  « JS » n'est donc pas un critère quand il suit un autre mot : « RAG, JS » trouve les projets RAG.
-  C'est voulu : un résultat en trop se voit, puisque la stack est affichée, un résultat absent ne
-  se voit jamais. Les fautes de frappe ne sont pas tolérées.
-- **Règle d'arrêt sur la recherche**, décidée par Eden le 25/12/2026. `filter.ts` empile 3
-  heuristiques, c'est-à-dire des règles qui devinent ce que le visiteur a voulu écrire :
-  1. 2 mots voisins d'un projet sont aussi collés : « nextjs » trouve « Next.js » ;
-  2. « js » écrit à part se rattache au mot qui le précède ;
-  3. « js » final est ignoré quand aucun projet ne contient le mot.
-
-  **Si la PR 36 produit encore un tour de défauts causés par elles, ne pas les corriger : les
-  remplacer toutes les 3 par une liste d'équivalences explicite**, « reactjs » = « react »,
-  « nodejs » = « node.js ». Elle se lit, elle s'audite, et elle ne contient que ce qu'on y écrit.
-  Pour 7 projets, une 4e heuristique serait disproportionnée.
-- **Une techno s'écrit de la même façon dans toutes les fiches**, sinon la recherche en masque :
-  voir `.claude/rules/stack-projets.md`.
+  point-virgule séparent les mots cherchés, qui doivent tous être dans le projet. Les fautes
+  de frappe ne sont pas tolérées.
+- **Les écritures à confondre sont dans une liste explicite**, `EQUIVALENCES`, dans
+  `src/logic/projects/filter/filter.ts` : « reactjs » = « react », « nodejs » = « node js ». Elle
+  s'applique au texte cherché **et** aux fiches : une fiche qui écrit « React.js » et une autre
+  « React » se trouvent donc toutes les 2, quelle que soit la saisie.
+  - **Chaque ligne porte sa raison en commentaire et a son propre test.** Sinon, quelqu'un
+    supprimera « typescript js » en croyant nettoyer.
+  - **Une écriture qui manque s'ajoute à la liste, jamais par une règle qui devine.** Le
+    25/12/2026, 3 règles de ce genre ont été retirées : chaque correction créait de nouveaux
+    défauts. « ETL » trouvait 2 projets à cause de « et l… ».
+  - **« JS » est un critère comme un autre** : « RAG, JS » ne trouve rien, aucun projet n'a les 2.
 - **La stack s'affiche sur chaque ligne**, sous les tags : elle est cherchable, donc visible.
 - **Filtre par tag**, sélection unique, valeurs : Tous, puis **les seuls tags portés par un
   projet présent**, dans l'ordre de déclaration de `src/data/tags.ts` : Produit IA, Agent IA,

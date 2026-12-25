@@ -6,19 +6,43 @@ export type ProjectFilter = {
   tag: ProjectTag | null
 }
 
+/**
+ * Les écritures à confondre, appliquées au texte cherché ET aux fiches.
+ * Elles s'écrivent en minuscules, sans accent, une espace à la place de la ponctuation.
+ * Chaque ligne porte sa raison, et son test dans filter.test.ts.
+ */
+const EQUIVALENCES: readonly (readonly [written: string, meant: string])[] = [
+  // « ReactJS » est courant dans les annonces, les fiches écrivent « React ».
+  ['reactjs', 'react'],
+  // « React.js », « React js » et « React, JS » : sans elle, « js » ne garderait que les projets Node.js.
+  ['react js', 'react'],
+  // « ExpressJS » est courant dans les annonces, les fiches écrivent « Express ».
+  ['expressjs', 'express'],
+  // « Express.js » est le nom complet d'Express : même raison que « react js ».
+  ['express js', 'express'],
+  // « TypeScript, JS » dans une annonce : sans elle, les projets TypeScript sans outil en « .js » disparaissent.
+  ['typescript js', 'typescript'],
+  // Les fiches écrivent « Next.js », lu en 2 mots : « nextjs » collé ne le trouverait pas.
+  ['nextjs', 'next js'],
+  // Les fiches écrivent « Node.js », lu en 2 mots : « nodejs » collé ne le trouverait pas.
+  ['nodejs', 'node js'],
+  // Les fiches écrivent « shadcn/ui », lu en 2 mots.
+  ['shadcnui', 'shadcn ui'],
+  // Le tag s'écrit « Full stack », les annonces écrivent souvent « fullstack ».
+  ['fullstack', 'full stack'],
+  // Les fiches écrivent « no-code », lu « nocode » : « no code Make » ne le trouverait pas.
+  ['no code', 'nocode'],
+]
+
 export function filterProjects(
   projects: readonly Project[],
   { search, tag }: ProjectFilter,
 ): Project[] {
-  const wordsByProject = new Map(projects.map((project) => [project, getProjectWords(project)]))
-  const allProjectWords = [...wordsByProject.values()].flat()
-  const searchWords = getSearchWords(search).map((word) =>
-    dropUnknownJsSuffix(word, allProjectWords),
-  )
+  const searchWords = getWords(search)
 
   return projects.filter((project) => {
     const matchesSearch =
-      searchWords.length === 0 || matchesSearchWords(wordsByProject.get(project) ?? [], searchWords)
+      searchWords.length === 0 || matchesSearchWords(getProjectWords(project), searchWords)
     const matchesTag = tag === null || project.tags.includes(tag)
 
     return matchesSearch && matchesTag
@@ -43,32 +67,6 @@ function matchesSearchWords(
   })
 }
 
-function getSearchWords(search: string): string[] {
-  const words = normalizeText(search)
-    .split(/[\s/,;]+/)
-    .map((word) => word.replace(/[^\p{L}\p{N}]/gu, ''))
-    .filter((word) => word !== '')
-
-  return joinJsToPreviousWord(words)
-}
-
-/** « React js » se lit « React.js ». Le « j » seul couvre la saisie en cours. */
-function joinJsToPreviousWord(words: readonly string[]): string[] {
-  return words.reduce<string[]>((joined, word) => {
-    const previousWord = joined.at(-1)
-    if (previousWord === undefined || !/^js?$/.test(word)) return [...joined, word]
-
-    return [...joined.slice(0, -1), previousWord + word]
-  }, [])
-}
-
-/** « React.js » cherche « react » quand aucun projet n'écrit « React.js ». Sous 3 lettres, « DJ » deviendrait « d ». */
-function dropUnknownJsSuffix(searchWord: string, allProjectWords: readonly string[]): string {
-  const isKnown = allProjectWords.some((word) => word.startsWith(searchWord))
-
-  return isKnown ? searchWord : searchWord.replace(/^(.{3,})js?$/, '$1')
-}
-
 function getProjectWords({ name, cardTagline, tags, detail }: Project): string[] {
   // Les longs textes sont exclus : ils citent des mots pour dire leur absence.
   const searchableTexts = [
@@ -80,20 +78,22 @@ function getProjectWords({ name, cardTagline, tags, detail }: Project): string[]
     detail.meta.roleSummary,
   ]
 
-  return searchableTexts.flatMap(getTextWords)
+  return searchableTexts.flatMap(getWords)
 }
 
-function getTextWords(text: string): string[] {
-  const words = normalizeText(text)
-    .split(/[^\p{L}\p{N}-]+/u)
-    .map((word) => word.replaceAll('-', ''))
-    .filter((word) => word !== '')
-  // « next » + « js » donne « nextjs », pour trouver Next.js écrit sans le point.
-  const joinedPairs = words.slice(1).map((word, index) => words[index] + word)
+function getWords(text: string): string[] {
+  const plainText = text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replaceAll('-', '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
 
-  return [...words, ...joinedPairs]
-}
+  const unifiedText = EQUIVALENCES.reduce(
+    (current, [written, meant]) => current.replaceAll(` ${written} `, ` ${meant} `),
+    ` ${plainText} `,
+  )
 
-function normalizeText(text: string): string {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  return unifiedText.split(' ').filter((word) => word !== '')
 }
