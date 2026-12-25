@@ -6,7 +6,7 @@ Comment on écrit les tests dans ce projet. Impératifs, valables **partout**.
 
 Ce site est un portfolio dont le contenu vit dans des fichiers. Il n'a ni base de données, ni authentification, ni appel réseau sortant côté client. **Deux choses méritent un test, et deux seulement :**
 
-1. **Le filtre de la liste de projets** : `src/logic/projects/filter/`. Recherche par nom, filtre par tag, et leur combinaison.
+1. **Le filtre de la liste de projets** : `src/logic/projects/filter/`. Recherche par techno ou par sujet, filtre par tag, et leur combinaison.
 2. **La validation du formulaire de contact** : `src/logic/contact/validation/`. Champs obligatoires, format d'email, longueur minimale du message.
 
 Tout le reste du site est de l'affichage de contenu statique. **Ne pas inventer d'autres tests pour atteindre une couverture.**

@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import EmptyResults from '@/components/pages/Projects/EmptyResults'
 import ProjectRow from '@/components/pages/Projects/ProjectRow'
 import { PROJECTS_SCREEN } from '@/data/projectsScreen'
 import { PROJECT_TAGS } from '@/data/tags'
@@ -18,7 +19,21 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
   const [search, setSearch] = useState('')
   const [tag, setTag] = useState<ProjectTag | null>(null)
 
+  const resultsRef = useRef<HTMLDivElement>(null)
+
   const shown = filterProjects(projects, { search, tag })
+  const countWithoutTag = filterProjects(projects, { search, tag: null }).length
+
+  function removeTag() {
+    setTag(null)
+    // Le bouton cliqué disparaît : sans ça, le focus clavier repart en haut de la page.
+    resultsRef.current?.focus()
+  }
+
+  function resetFilters() {
+    setSearch('')
+    removeTag()
+  }
 
   // Une puce qui ne renverrait aucun projet n'a pas à s'afficher. PROJECT_TAGS garde
   // son rôle : il donne l'ordre, pas la liste. Les puces reviennent donc d'elles-mêmes
@@ -46,7 +61,7 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
             className="w-full border-0 border-b border-rule bg-transparent pb-[12px] text-[24px] text-ink outline-none focus-visible:border-accent"
           />
         </div>
-        <p className="mb-[14px] flex-[0_0_auto] text-meta text-subtle">
+        <p role="status" className="mb-[14px] flex-[0_0_auto] text-meta text-subtle">
           {PROJECTS_SCREEN.count(shown.length, projects.length)}
         </p>
       </div>
@@ -82,16 +97,22 @@ export default function ProjectFilters({ projects }: ProjectFiltersProps) {
         ))}
       </div>
 
-      <div className="pt-[10px]">
-        {shown.length === 0 ? (
-          <p className="border-t border-rule py-[40px] text-lead text-subtle">
-            {PROJECTS_SCREEN.emptyState}
-          </p>
-        ) : (
-          shown.map((project, index) => (
-            <ProjectRow key={project.slug} project={project} position={index + 1} />
-          ))
-        )}
+      <div ref={resultsRef} tabIndex={-1} className="pt-[10px]">
+        {/* Toujours monté : un lecteur d'écran n'annonce que ce qui change dans une zone déjà là. */}
+        <div role="status">
+          {shown.length === 0 && (
+            <EmptyResults
+              search={search.trim()}
+              tag={tag}
+              countWithoutTag={countWithoutTag}
+              onRemoveTag={removeTag}
+              onReset={resetFilters}
+            />
+          )}
+        </div>
+        {shown.map((project, index) => (
+          <ProjectRow key={project.slug} project={project} position={index + 1} />
+        ))}
       </div>
     </>
   )
