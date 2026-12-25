@@ -7,11 +7,18 @@ export type ProjectFilter = {
 }
 
 /**
- * Les écritures à confondre, appliquées au texte cherché ET aux fiches.
- * Elles s'écrivent en minuscules et sans accent. Le trait d'union disparaît (« front-end » s'écrit
- * « frontend »), toute autre ponctuation devient une espace (« Next.js » s'écrit « next js »).
- * Une ligne écrite autrement reste sans effet : seul son test le montre.
- * Chaque ligne porte sa raison, et son test dans filter.test.ts.
+ * Les écritures à confondre, appliquées au texte cherché ET aux fiches : [écriture, lue comme].
+ *
+ * Pour ajouter une ligne :
+ * 1. Écrire les 2 valeurs en minuscules, sans accent et sans trait d'union : « Front-end » s'écrit « frontend ».
+ * 2. Remplacer toute autre ponctuation par une espace, puis n'en garder qu'une entre 2 mots, aucune
+ *    au début ni à la fin : « Next.js » s'écrit « next js », « .NET » s'écrit « net ».
+ * 3. Placer une écriture longue avant la courte qu'elle contient : « react js native » avant « react js ».
+ * 4. Ne mettre à droite aucune écriture de la colonne de gauche : « react », pas « react js ».
+ * 5. Écrire sa raison ici et son test dans filter.test.ts. Une ligne mal écrite ou mal placée ne
+ *    produit aucune erreur, elle reste sans effet : seul son test le montre.
+ *
+ * Limite : « C++ » et « C# » se lisent tous les 2 « c », la liste ne peut pas les distinguer.
  */
 const EQUIVALENCES: readonly (readonly [written: string, meant: string])[] = [
   // « ReactJS » est courant dans les annonces, les fiches écrivent « React ».

@@ -686,8 +686,8 @@ Constaté le 25/12/2026 sur la recherche de `/projets`, pour 7 projets :
 
 | | Ce que la revue a trouvé ensuite |
 | --- | --- |
-| 3 heuristiques sur « js » et les mots collés | « DJ » affichait les 7 projets. Corrigé par « au moins 3 lettres », ce qui a fait perdre « IA, JS » |
-| Liste d'équivalences | « ViteJS » et « Agents IA » manquaient. 3 lignes ajoutées, aucun autre résultat modifié |
+| 3 heuristiques sur « js » et les mots collés | « ETL » trouvait 2 projets à cause de « et l… », et « DJ » affichait les 7 |
+| Liste d'équivalences | « ViteJS » et « Agents IA » manquaient. 4 lignes ajoutées avec « PO », et seules les saisies visées ont changé |
 
 **Ce qui a permis d'en sortir** : une règle d'arrêt écrite avant le tour suivant. « Si cette PR
 produit encore un tour de défauts, on remplace. » Sans elle, la correction suivante paraît toujours
