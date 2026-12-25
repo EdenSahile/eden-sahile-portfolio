@@ -137,8 +137,9 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
   accents. Elle porte sur le nom, les 2 accroches, les tags, la stack et le résumé du rôle, jamais
   sur les longs textes, qui citent des mots pour dire leur absence. Elle compare des débuts de
   mots : « ci » ne trouve pas « spécialité ». L'espace, la virgule, la barre oblique et le
-  point-virgule séparent les mots cherchés, qui doivent tous être dans le projet. Les fautes de
-  frappe ne sont pas tolérées.
+  point-virgule séparent les mots cherchés, qui doivent tous être dans le projet. Un « js » final
+  est ignoré quand il empêche de trouver : « React.js » trouve « React ». Les fautes de frappe ne
+  sont pas tolérées.
 - **La stack s'affiche sur chaque ligne**, sous les tags : elle est cherchable, donc visible.
 - **Filtre par tag**, sélection unique, valeurs : Tous, puis **les seuls tags portés par un
   projet présent**, dans l'ordre de déclaration de `src/data/tags.ts` : Produit IA, Agent IA,
