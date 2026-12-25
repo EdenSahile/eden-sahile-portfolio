@@ -10,11 +10,15 @@ export function filterProjects(
   projects: readonly Project[],
   { search, tag }: ProjectFilter,
 ): Project[] {
-  const searchWords = getSearchWords(search)
+  const wordsByProject = new Map(projects.map((project) => [project, getProjectWords(project)]))
+  const allProjectWords = [...wordsByProject.values()].flat()
+  const searchWords = getSearchWords(search).map((word) =>
+    dropUnknownJsSuffix(word, allProjectWords),
+  )
 
   return projects.filter((project) => {
     const matchesSearch =
-      searchWords.length === 0 || matchesSearchWords(getProjectWords(project), searchWords)
+      searchWords.length === 0 || matchesSearchWords(wordsByProject.get(project) ?? [], searchWords)
     const matchesTag = tag === null || project.tags.includes(tag)
 
     return matchesSearch && matchesTag
@@ -44,6 +48,13 @@ function getSearchWords(search: string): string[] {
     .split(/[\s/,;]+/)
     .map((word) => word.replace(/[^\p{L}\p{N}]/gu, ''))
     .filter((word) => word !== '')
+}
+
+/** « React.js » cherche « react » quand aucun projet n'écrit « React.js ». */
+function dropUnknownJsSuffix(searchWord: string, allProjectWords: readonly string[]): string {
+  const isKnown = allProjectWords.some((word) => word.startsWith(searchWord))
+
+  return isKnown ? searchWord : searchWord.replace(/^(.+)js$/, '$1')
 }
 
 function getProjectWords({ name, cardTagline, tags, detail }: Project): string[] {

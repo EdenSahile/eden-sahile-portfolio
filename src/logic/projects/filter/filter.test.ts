@@ -170,6 +170,25 @@ test.each([
   expect(filterProjects([projectWithTool], { search: tool, tag: null })).toEqual([projectWithTool])
 })
 
+test.each(['React.js', 'ReactJS', 'React.js/TypeScript'])(
+  '« %s » trouve un projet dont la stack cite « React »',
+  (search) => {
+    const kommit = makeProject('Kommit', ['Full stack'], { stack: ['React', 'TypeScript'] })
+    const flowdiff = makeProject('FlowDiff', ['B2B'], { stack: ['Next.js', 'TypeScript'] })
+
+    expect(filterProjects([kommit, flowdiff], { search, tag: null })).toEqual([kommit])
+  },
+)
+
+test("« Node.js » reste précis : son « js » n'est retiré que si rien ne correspond", () => {
+  const withNode = makeProject('Serveur', ['Full stack'], { stack: ['Node.js'] })
+  const withNodeRed = makeProject('Domotique', ['Automatisation'], { stack: ['Node-RED'] })
+
+  expect(filterProjects([withNode, withNodeRed], { search: 'Node.js', tag: null })).toEqual([
+    withNode,
+  ])
+})
+
 test('chaque techno des vrais projets retrouve son projet', () => {
   const projectTools = PROJECT_LIST.flatMap((project) =>
     project.detail.stack.map((tool) => ({ project, tool })),
