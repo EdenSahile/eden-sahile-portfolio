@@ -202,6 +202,12 @@ test('« js » cherché seul trouve les projets qui citent un outil en « .js »
   expect(filterProjects([flowdiff, kommit], { search: 'js', tag: null })).toEqual([flowdiff])
 })
 
+test.each(['DJ', 'EJS'])("« %s » n'affiche pas tous les projets", (search) => {
+  const drive = makeProject('Drive', ['Automatisation'], { stack: ['Express'] })
+
+  expect(filterProjects([drive], { search, tag: null })).toEqual([])
+})
+
 test('chaque techno des vrais projets retrouve son projet', () => {
   const projectTools = PROJECT_LIST.flatMap((project) =>
     project.detail.stack.map((tool) => ({ project, tool })),
@@ -216,4 +222,23 @@ test('chaque techno des vrais projets retrouve son projet', () => {
 
   expect(projectTools).not.toEqual([])
   expect(unfindableTools).toEqual([])
+})
+
+test("aucune techno des vrais projets n'est aussi écrite avec « js », ce qui masquerait des projets", () => {
+  const searchedTexts = PROJECT_LIST.flatMap(({ name, cardTagline, detail }) => [
+    name,
+    cardTagline,
+    ...detail.stack,
+    detail.tagline,
+    detail.meta.roleSummary,
+  ]).map((text) => text.toLowerCase())
+  const tools = PROJECT_LIST.flatMap((project) => project.detail.stack)
+
+  const toolsWrittenBothWays = tools.filter((tool) =>
+    ['.js', 'js', ' js'].some((suffix) =>
+      searchedTexts.some((text) => text.includes(tool.toLowerCase() + suffix)),
+    ),
+  )
+
+  expect(toolsWrittenBothWays).toEqual([])
 })

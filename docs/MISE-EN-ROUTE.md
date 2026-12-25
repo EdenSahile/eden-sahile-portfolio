@@ -139,8 +139,21 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
   mots : « ci » ne trouve pas « spécialité ». L'espace, la virgule, la barre oblique et le
   point-virgule séparent les mots cherchés, qui doivent tous être dans le projet. Un « js » collé
   à la fin d'un mot (« React.js », « ReactJS ») est ignoré quand aucun projet ne contient ce mot.
-  « React js », avec une espace, se lit comme « React.js ». Les fautes de frappe ne sont pas
-  tolérées.
+  Il faut au moins 3 lettres devant, sinon « DJ » chercherait « d ». « js » écrit à part se
+  rattache au mot qui le précède : « React js » et « React, JS » se lisent comme « React.js ».
+  « JS » n'est donc pas un critère quand il suit un autre mot : « RAG, JS » trouve les projets RAG.
+  C'est voulu : un résultat en trop se voit, puisque la stack est affichée, un résultat absent ne
+  se voit jamais. Les fautes de frappe ne sont pas tolérées.
+- **Règle d'arrêt sur la recherche**, décidée par Eden le 25/12/2026. `filter.ts` empile 3
+  heuristiques, c'est-à-dire des règles qui devinent ce que le visiteur a voulu écrire :
+  1. 2 mots voisins d'un projet sont aussi collés : « nextjs » trouve « Next.js » ;
+  2. « js » écrit à part se rattache au mot qui le précède ;
+  3. « js » final est ignoré quand aucun projet ne contient le mot.
+
+  **Si la PR 36 produit encore un tour de défauts causés par elles, ne pas les corriger : les
+  remplacer toutes les 3 par une liste d'équivalences explicite**, « reactjs » = « react »,
+  « nodejs » = « node.js ». Elle se lit, elle s'audite, et elle ne contient que ce qu'on y écrit.
+  Pour 7 projets, une 4e heuristique serait disproportionnée.
 - **Une techno s'écrit de la même façon dans toutes les fiches**, sinon la recherche en masque :
   voir `.claude/rules/stack-projets.md`.
 - **La stack s'affiche sur chaque ligne**, sous les tags : elle est cherchable, donc visible.
