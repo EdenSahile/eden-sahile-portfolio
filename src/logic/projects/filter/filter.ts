@@ -44,17 +44,29 @@ function matchesSearchWords(
 }
 
 function getSearchWords(search: string): string[] {
-  return normalizeText(search)
+  const words = normalizeText(search)
     .split(/[\s/,;]+/)
     .map((word) => word.replace(/[^\p{L}\p{N}]/gu, ''))
     .filter((word) => word !== '')
+
+  return joinJsToPreviousWord(words)
+}
+
+/** « React js » se lit « React.js ». Le « j » seul couvre la saisie en cours. */
+function joinJsToPreviousWord(words: readonly string[]): string[] {
+  return words.reduce<string[]>((joined, word) => {
+    const previousWord = joined.at(-1)
+    if (previousWord === undefined || !/^js?$/.test(word)) return [...joined, word]
+
+    return [...joined.slice(0, -1), previousWord + word]
+  }, [])
 }
 
 /** « React.js » cherche « react » quand aucun projet n'écrit « React.js ». */
 function dropUnknownJsSuffix(searchWord: string, allProjectWords: readonly string[]): string {
   const isKnown = allProjectWords.some((word) => word.startsWith(searchWord))
 
-  return isKnown ? searchWord : searchWord.replace(/^(.+)js$/, '$1')
+  return isKnown ? searchWord : searchWord.replace(/^(.+)js?$/, '$1')
 }
 
 function getProjectWords({ name, cardTagline, tags, detail }: Project): string[] {
