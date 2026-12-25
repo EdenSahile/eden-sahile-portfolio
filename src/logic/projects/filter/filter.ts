@@ -8,7 +8,9 @@ export type ProjectFilter = {
 
 /**
  * Les écritures à confondre, appliquées au texte cherché ET aux fiches.
- * Elles s'écrivent en minuscules, sans accent, une espace à la place de la ponctuation.
+ * Elles s'écrivent en minuscules et sans accent. Le trait d'union disparaît (« front-end » s'écrit
+ * « frontend »), toute autre ponctuation devient une espace (« Next.js » s'écrit « next js »).
+ * Une ligne écrite autrement reste sans effet : seul son test le montre.
  * Chaque ligne porte sa raison, et son test dans filter.test.ts.
  */
 const EQUIVALENCES: readonly (readonly [written: string, meant: string])[] = [
@@ -20,6 +22,10 @@ const EQUIVALENCES: readonly (readonly [written: string, meant: string])[] = [
   ['expressjs', 'express'],
   // « Express.js » est le nom complet d'Express : même raison que « react js ».
   ['express js', 'express'],
+  // « ViteJS » est courant dans les annonces, les fiches écrivent « Vite ».
+  ['vitejs', 'vite'],
+  // « Vite.js » : même raison que « react js ».
+  ['vite js', 'vite'],
   // « TypeScript, JS » dans une annonce : sans elle, les projets TypeScript sans outil en « .js » disparaissent.
   ['typescript js', 'typescript'],
   // Les fiches écrivent « Next.js », lu en 2 mots : « nextjs » collé ne le trouverait pas.
@@ -32,6 +38,10 @@ const EQUIVALENCES: readonly (readonly [written: string, meant: string])[] = [
   ['fullstack', 'full stack'],
   // Les fiches écrivent « no-code », lu « nocode » : « no code Make » ne le trouverait pas.
   ['no code', 'nocode'],
+  // Le tag s'écrit « Agent IA », au singulier : le pluriel ne le trouverait pas.
+  ['agents ia', 'agent ia'],
+  // Le métier d'Eden. Sans elle, « po » trouve « pour ». « product owner » trouve aussi « product ownership ».
+  ['po', 'product owner'],
 ]
 
 export function filterProjects(
@@ -90,6 +100,7 @@ function getWords(text: string): string[] {
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+  // Limite : dans « reactjs reactjs », les 2 occurrences partagent une espace, donc seule la 1re est remplacée.
   const unifiedText = EQUIVALENCES.reduce(
     (current, [written, meant]) => current.replaceAll(` ${written} `, ` ${meant} `),
     ` ${plainText} `,

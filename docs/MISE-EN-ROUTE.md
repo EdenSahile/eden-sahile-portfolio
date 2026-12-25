@@ -136,9 +136,9 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
 - **Recherche par techno ou par sujet**, champ contrôlé, sans tenir compte de la casse ni des
   accents. Elle porte sur le nom, les 2 accroches, les tags, la stack et le résumé du rôle, jamais
   sur les longs textes, qui citent des mots pour dire leur absence. Elle compare des débuts de
-  mots : « ci » ne trouve pas « spécialité ». L'espace, la virgule, la barre oblique et le
-  point-virgule séparent les mots cherchés, qui doivent tous être dans le projet. Les fautes
-  de frappe ne sont pas tolérées.
+  mots : « ci » ne trouve pas « spécialité ». Toute ponctuation sépare 2 mots, comme
+  l'espace, sauf le trait d'union, qui disparaît : « no-code » se lit « nocode ». Les mots cherchés
+  doivent tous être dans le projet. Les fautes de frappe ne sont pas tolérées.
 - **Les écritures à confondre sont dans une liste explicite**, `EQUIVALENCES`, dans
   `src/logic/projects/filter/filter.ts` : « reactjs » = « react », « nodejs » = « node js ». Elle
   s'applique au texte cherché **et** aux fiches : une fiche qui écrit « React.js » et une autre
@@ -676,6 +676,25 @@ Les 2 parades, à appliquer avant de conclure :
   muets dans les 2 cas. Pour un code de sortie, écrire la sortie dans un fichier avant de lire
   `$?`, jamais derrière un tube.
 
+### Quand chaque correction en produit 2 autres, changer d'outil
+
+**Une heuristique est une règle qui devine.** Elle s'applique à des cas que personne n'a listés, donc
+la corriger pour un cas change aussi les autres. **Une liste ne fait que ce qui y est écrit** : quand
+il manque un cas, c'est un trou, et le combler ne change rien ailleurs.
+
+Constaté le 25/12/2026 sur la recherche de `/projets`, pour 7 projets :
+
+| | Ce que la revue a trouvé ensuite |
+| --- | --- |
+| 3 heuristiques sur « js » et les mots collés | « DJ » affichait les 7 projets. Corrigé par « au moins 3 lettres », ce qui a fait perdre « IA, JS » |
+| Liste d'équivalences | « ViteJS » et « Agents IA » manquaient. 3 lignes ajoutées, aucun autre résultat modifié |
+
+**Ce qui a permis d'en sortir** : une règle d'arrêt écrite avant le tour suivant. « Si cette PR
+produit encore un tour de défauts, on remplace. » Sans elle, la correction suivante paraît toujours
+plus rapide que le remplacement.
+
+**Quand choisir la liste** : les cas se comptent, et chacun peut porter sa raison et son test.
+
 ### « Expected, waiting for status to be reported » : faire démarrer, jamais contourner
 
 Le check `ci` est **requis**. Quand GitHub l'affiche en « Expected — Waiting for status to be
@@ -943,6 +962,12 @@ Le compteur et les messages sans résultat portent `role="status"`, qui demande 
 - **VoiceOver** : taper « kubernetes », vérifier que le compteur et le message sont lus, et qu'ils ne se répètent pas à chaque lettre au point de gêner la saisie.
 - **VoiceOver** : activer « Retirer le filtre », et noter ce qui est lu quand le focus arrive sur la liste, qui ne porte pas de nom.
 - **Firefox** : refaire les 2 parcours au clavier.
+
+### L'état vide de `/projets` s'affiche pendant la frappe
+
+**Reporté le 25/12/2026, pas impossible.** Une équivalence ne s'applique qu'au mot complet. En tapant « fullstack », la recherche ne trouve rien de « fulls » à « fullstac », puis retrouve ses 2 projets. Même effet sur « nextj », « nodej » et « shadcnu ». L'écran vide apparaît, et un lecteur d'écran peut annoncer « 0 sur 7 » alors que le visiteur n'a pas fini d'écrire.
+
+**À faire** : attendre un court instant sans frappe avant d'afficher et d'annoncer le résultat. C'est un choix d'affichage, dans `ProjectFilters.tsx` : la recherche elle-même ne change pas. Il réglerait aussi « react.j », qui affiche 3 projets au lieu de 4 le temps d'une lettre.
 
 ### Le bouton de retour en haut recouvre la fin des pages
 
