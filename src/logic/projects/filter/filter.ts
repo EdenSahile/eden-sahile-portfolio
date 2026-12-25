@@ -62,11 +62,11 @@ function joinJsToPreviousWord(words: readonly string[]): string[] {
   }, [])
 }
 
-/** « React.js » cherche « react » quand aucun projet n'écrit « React.js ». */
+/** « React.js » cherche « react » quand aucun projet n'écrit « React.js ». Sous 3 lettres, « DJ » deviendrait « d ». */
 function dropUnknownJsSuffix(searchWord: string, allProjectWords: readonly string[]): string {
   const isKnown = allProjectWords.some((word) => word.startsWith(searchWord))
 
-  return isKnown ? searchWord : searchWord.replace(/^(.+)js?$/, '$1')
+  return isKnown ? searchWord : searchWord.replace(/^(.{3,})js?$/, '$1')
 }
 
 function getProjectWords({ name, cardTagline, tags, detail }: Project): string[] {
