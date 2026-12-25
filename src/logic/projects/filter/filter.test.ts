@@ -170,24 +170,53 @@ test.each([
   expect(filterProjects([projectWithTool], { search: tool, tag: null })).toEqual([projectWithTool])
 })
 
-test.each(['React.js', 'ReactJS', 'React.js/TypeScript'])(
-  '« %s » trouve un projet dont la stack cite « React »',
-  (search) => {
-    const kommit = makeProject('Kommit', ['Full stack'], { stack: ['React', 'TypeScript'] })
-    const flowdiff = makeProject('FlowDiff', ['B2B'], { stack: ['Next.js', 'TypeScript'] })
+// Une ligne par équivalence de filter.ts : retirer l'équivalence fait échouer sa ligne.
+test.each([
+  ['reactjs', 'ReactJS', 'React'],
+  ['react js', 'React.js', 'React'],
+  ['expressjs', 'ExpressJS', 'Express'],
+  ['express js', 'Express.js', 'Express'],
+  ['vitejs', 'ViteJS', 'Vite'],
+  ['vite js', 'Vite.js', 'Vite'],
+  ['typescript js', 'TypeScript, JS', 'TypeScript'],
+  ['nextjs', 'NextJS', 'Next.js'],
+  ['nodejs', 'NodeJS', 'Node.js'],
+  ['shadcnui', 'shadcnui', 'shadcn/ui'],
+  ['fullstack', 'fullstack', 'Full stack'],
+  ['no code', 'no code Zod', 'Make (no-code)'],
+  ['agents ia', 'Agents IA', 'Agent IA'],
+  ['po', 'PO', 'Product ownership'],
+])('équivalence « %s » : « %s » trouve « %s »', (_equivalence, search, tool) => {
+  const projectWithTool = makeProject('Outillé', ['B2B'], { stack: [tool, 'Zod'] })
+  const otherProject = makeProject('Autre', ['B2B'], { stack: ['Trello', 'Zod'] })
 
-    expect(filterProjects([kommit, flowdiff], { search, tag: null })).toEqual([kommit])
+  expect(filterProjects([projectWithTool, otherProject], { search, tag: null })).toEqual([
+    projectWithTool,
+  ])
+})
+
+test.each(['React', 'React.js', 'ReactJS', 'React js'])(
+  "« %s » trouve toutes les fiches, quelle que soit leur façon d'écrire React",
+  (search) => {
+    const projects = ['React', 'React.js', 'ReactJS', 'React-js'].map((tool) =>
+      makeProject(tool, ['B2B'], { stack: [tool] }),
+    )
+
+    expect(filterProjects(projects, { search, tag: null })).toEqual(projects)
   },
 )
 
-test("« Node.js » reste précis : son « js » n'est retiré que si rien ne correspond", () => {
-  const withNode = makeProject('Serveur', ['Full stack'], { stack: ['Node.js'] })
-  const withNodeRed = makeProject('Domotique', ['Automatisation'], { stack: ['Node-RED'] })
+test.each(['RAG, JS', 'IA, JS', 'DJ', 'ETL', 'PO'])(
+  '« %s » ne trouve pas un projet qui ne le cite pas',
+  (search) => {
+    const agent = makeProject('Agent', ['Agent IA', 'RAG'], {
+      stack: ['Drive', 'Express'],
+      tagline: 'Il répond et la transmet pour vous',
+    })
 
-  expect(filterProjects([withNode, withNodeRed], { search: 'Node.js', tag: null })).toEqual([
-    withNode,
-  ])
-})
+    expect(filterProjects([agent], { search, tag: null })).toEqual([])
+  },
+)
 
 test('chaque techno des vrais projets retrouve son projet', () => {
   const projectTools = PROJECT_LIST.flatMap((project) =>

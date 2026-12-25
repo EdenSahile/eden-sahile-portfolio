@@ -30,7 +30,7 @@ Assertions **par rôle et par texte** (`getByRole`, `getByText`), jamais par str
 
 - **Ce qu'une librairie garantit déjà** : les primitives Zod (`.email()`, `.min()`), le comportement de `next/image`, le routage de Next.js. Les tester, c'est tester la librairie.
 - **Le rendu statique** (« tel texte s'affiche ») et les constantes.
-- **Le contenu des projets.** Ce sont des données, pas du code.
+- **Le contenu des projets.** Ce sont des données, pas du code. **Exception** : le test de `filter.test.ts` qui parcourt les vrais projets, pour vérifier que chaque techno est trouvable. Il s'adapte aux données et ne cite aucun projet.
 
 ## Emplacement des fichiers
 
