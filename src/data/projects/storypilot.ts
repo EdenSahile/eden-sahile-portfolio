@@ -32,7 +32,7 @@ const storypilot: Project = {
     ],
     outcome:
       "L'outil est en ligne et a été adopté par deux collègues pour leur travail quotidien, le développeur alternant et la responsable catalogage, qui demandait régulièrement des améliorations.",
-    stack: ['React', 'Vite', 'API Claude', 'Pinecone', 'embeddings OpenAI', 'Vercel'],
+    stack: ['React', 'Vite', 'API Claude', 'Pinecone', 'Embeddings OpenAI', 'Vercel'],
     media: [],
   },
 }

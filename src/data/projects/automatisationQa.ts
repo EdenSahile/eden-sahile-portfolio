@@ -27,7 +27,7 @@ const automatisationQa: Project = {
     ],
     outcome:
       "Plus aucune double saisie manuelle. Les tests en échec passent du Sheet à Trello automatiquement, avec titre, description et étiquettes générés depuis les colonnes du tableur. Les bugs arrivent sur le board de l'équipe sans transcription humaine, donc sans perte ni doublon.",
-    stack: ['Google Sheets', 'Make', 'Trello'],
+    stack: ['Google Sheets', 'Make (no-code)', 'Trello'],
     media: [],
   },
 }

@@ -133,7 +133,14 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
 
 ### Projets (liste)
 
-- **Recherche par nom**, champ contrôlé, insensible à la casse.
+- **Recherche par techno ou par sujet**, champ contrôlé, sans tenir compte de la casse ni des
+  accents. Elle porte sur le nom, les 2 accroches, les tags, la stack et le résumé du rôle, jamais
+  sur les longs textes, qui citent des mots pour dire leur absence. Elle compare des débuts de
+  mots : « ci » ne trouve pas « spécialité ». L'espace, la virgule, la barre oblique et le
+  point-virgule séparent les mots cherchés, qui doivent tous être dans le projet. Un « js » final
+  est ignoré quand il empêche de trouver : « React.js » trouve « React ». Les fautes de frappe ne
+  sont pas tolérées.
+- **La stack s'affiche sur chaque ligne**, sous les tags : elle est cherchable, donc visible.
 - **Filtre par tag**, sélection unique, valeurs : Tous, puis **les seuls tags portés par un
   projet présent**, dans l'ordre de déclaration de `src/data/tags.ts` : Produit IA, Agent IA,
   RAG, Automatisation, Full stack, B2B, Mission client, Code manuel. `PROJECT_TAGS` donne
@@ -142,7 +149,9 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
   rien est un défaut** : c'est la raison même pour laquelle les puces se déduisent des projets.
   Avec les 7 projets en ligne, les 8 puces s'affichent, et aucune ne manque.
 - La recherche et le tag **se combinent**.
-- **État vide** quand aucun projet ne correspond.
+- **État vide, 2 cas.** Rien ne correspond nulle part : « Voir tous les projets » vide la recherche
+  et le tag. Seul le tag bloque : le message donne le nombre de projets trouvés sans lui, et
+  « Retirer le filtre » garde la recherche.
 - **Aucune image sur cette page, pour aucun projet**, tant que les 7 n'en ont pas une. Remplir
   3 lignes sur 7 donnerait une page qui a l'air cassée. Les cadres vides de la maquette, qui
   portaient « Capture FlowDiff », ont été supprimés le 24/12/2026 : ils n'affichaient rien.
@@ -915,6 +924,16 @@ Quand un bouton du hero est effacé par le scroll, l'atteindre au clavier le fai
 
 - **Firefox** : scroller l'accueil au-delà du hero, revenir en arrière avec Maj+Tab, et vérifier que les 2 boutons réapparaissent et que le contour des vignettes n'est pas coupé par la barre.
 - **VoiceOver** : refaire ce parcours en déplaçant le curseur VoiceOver au lieu de Tab. Il peut poser le focus lui-même, sans déclencher `:focus-visible` : les boutons resteraient alors invisibles.
+
+### La recherche de `/projets` n'a été entendue par aucun lecteur d'écran
+
+Le compteur et les messages sans résultat portent `role="status"`, qui demande au lecteur d'écran de les annoncer quand ils changent. Après « Retirer le filtre » ou « Voir tous les projets », le focus va sur la liste, car le bouton cliqué disparaît. Vérifié le 24/12/2026 dans Chrome, au clavier simulé : les zones changent bien de texte et le focus arrive au bon endroit. **Aucun lecteur d'écran n'a entendu ces annonces.**
+
+**À faire** :
+
+- **VoiceOver** : taper « kubernetes », vérifier que le compteur et le message sont lus, et qu'ils ne se répètent pas à chaque lettre au point de gêner la saisie.
+- **VoiceOver** : activer « Retirer le filtre », et noter ce qui est lu quand le focus arrive sur la liste, qui ne porte pas de nom.
+- **Firefox** : refaire les 2 parcours au clavier.
 
 ### Le bouton de retour en haut recouvre la fin des pages
 
