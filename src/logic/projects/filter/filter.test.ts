@@ -170,15 +170,21 @@ test.each([
   expect(filterProjects([projectWithTool], { search: tool, tag: null })).toEqual([projectWithTool])
 })
 
-test.each(['React.js', 'ReactJS', 'React.js/TypeScript'])(
-  '« %s » trouve un projet dont la stack cite « React »',
-  (search) => {
-    const kommit = makeProject('Kommit', ['Full stack'], { stack: ['React', 'TypeScript'] })
-    const flowdiff = makeProject('FlowDiff', ['B2B'], { stack: ['Next.js', 'TypeScript'] })
+test.each([
+  'React.js',
+  'ReactJS',
+  'React js',
+  'React, JS',
+  'React.js/TypeScript',
+  'React js TypeScript',
+  'React.j',
+  'React j',
+])('« %s » trouve un projet dont la stack cite « React »', (search) => {
+  const kommit = makeProject('Kommit', ['Full stack'], { stack: ['React', 'TypeScript'] })
+  const flowdiff = makeProject('FlowDiff', ['B2B'], { stack: ['Next.js', 'TypeScript'] })
 
-    expect(filterProjects([kommit, flowdiff], { search, tag: null })).toEqual([kommit])
-  },
-)
+  expect(filterProjects([kommit, flowdiff], { search, tag: null })).toEqual([kommit])
+})
 
 test("« Node.js » reste précis : son « js » n'est retiré que si rien ne correspond", () => {
   const withNode = makeProject('Serveur', ['Full stack'], { stack: ['Node.js'] })
@@ -187,6 +193,13 @@ test("« Node.js » reste précis : son « js » n'est retiré que si rien ne co
   expect(filterProjects([withNode, withNodeRed], { search: 'Node.js', tag: null })).toEqual([
     withNode,
   ])
+})
+
+test('« js » cherché seul trouve les projets qui citent un outil en « .js »', () => {
+  const flowdiff = makeProject('FlowDiff', ['B2B'], { stack: ['Next.js'] })
+  const kommit = makeProject('Kommit', ['Full stack'], { stack: ['React'] })
+
+  expect(filterProjects([flowdiff, kommit], { search: 'js', tag: null })).toEqual([flowdiff])
 })
 
 test('chaque techno des vrais projets retrouve son projet', () => {
