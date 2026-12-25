@@ -1,0 +1,60 @@
+# Ce qui attend Eden
+
+Liste de référence de ce qui dépend du travail d'Eden, et non de Claude. Remplace l'issue 35,
+fermée le 25/12/2026 : le dépôt est la seule source, pour qu'il n'y ait plus 2 endroits à tenir
+à jour. Les notes de session (`handoffs/`) restent locales et jetables, elles ne portent pas
+cette liste.
+
+Ce dépôt est public : ne rien écrire ici de privé (export n8n, adresses, noms d'employeur).
+
+---
+
+## Ordre de priorité, décidé le 25/12/2026
+
+Ce qui change ce qu'un recruteur voit passe d'abord, et les 2 premiers points dépendent du travail d'Eden :
+
+1. **Les 4 captures** : rien ne s'affiche sur `/projets` tant qu'elles ne sont pas déposées.
+2. **Les textes de la fiche Agent service client**, avec la liste du Drive qui les débloque.
+3. **Les correspondances partielles de la recherche (option B)** : reportée. C'est le moins utile de ce qui reste, une recherche sur 7 projets. À ne reprendre qu'une fois les 2 points ci-dessus faits.
+
+## Ce qui est en attente
+
+- [ ] **Liste du contenu du Drive** : les documents réels que l'agent n8n consulte. Débloque le texte de la fiche Agent service client.
+- [ ] **4 captures en 2560 x 1440 px**, en PNG, dans `public/images/`. Débloque l'affichage des images sur `/projets`. Le détail de chacune est dans la section « Brief des 4 captures » ci-dessous.
+  - `agent-service-client-workflow.png`
+  - `automatisation-qa-scenario.png`
+  - `kommit-pr-ci.png`
+  - `crazy-burger-menu.png`
+- [ ] **Automatisation QA** : choisir entre un schéma redessiné et une capture, et dire si la page 6 de `automatisation-qa-carrousel.pdf` reste en ligne.
+- [ ] **Export à jour du workflow n8n**, gardé hors du dépôt. Débloque la vérification de la stack de l'agent.
+- [x] **n8n Cloud ou auto-hébergé** : auto-hébergé, avec Docker. Répondu le 24/12/2026.
+- [ ] **Valider les textes de la fiche Agent service client** : statut, résultat et 5e décision produit, proposés par Claude. À faire après la liste du Drive.
+- [ ] **Les 2 tests n8n**, dans cet ordre :
+  1. **Prix modifié** : changer un prix dans le Drive, attendre 2 minutes, puis demander ce prix dans une nouvelle conversation. Noter le prix donné, et si l'ancien figure encore dans les passages renvoyés par la base.
+  2. **Redémarrage** : redémarrer n8n sans toucher au Drive, puis reposer une question dont la réponse n'est que dans le Drive. Noter si le bloc de recherche renvoie des passages. Ce test peut vider la base : il faudra ensuite modifier chaque document pour la remplir.
+
+
+## Brief des 4 captures
+
+Format commun : **PNG de 2560 x 1440 px**, soit le rapport 16/9, déposé dans `public/images/` sous le nom exact indiqué.
+
+**Ce que chaque image doit montrer**
+
+| Fichier | Contenu attendu |
+|---|---|
+| `agent-service-client-workflow.png` | Le workflow n8n en entier, tous les blocs visibles. |
+| `automatisation-qa-scenario.png` | Au choix d'Eden : la capture du scénario Make, ou un schéma qu'elle redessine. Si c'est un schéma : 260 px de marge à droite, et des textes d'au moins 100 px de haut pour rester lisibles une fois l'image réduite. |
+| `kommit-pr-ci.png` | Cadrage serré sur les contrôles GitHub repassés au vert et le message de commit de l'agent. **Capturer une zone de 640 x 360 px à un DPR de 4** : c'est ce qui donne 2560 x 1440 px nets sans avoir à zoomer dans la page. |
+| `crazy-burger-menu.png` | Le menu avec un panier rempli, ou le panel admin. |
+
+**Confidentialité, à vérifier sur chaque image avant de la déposer**
+
+Ces images seront publiques, et le dépôt l'est aussi : une fois commitées, elles restent dans l'historique Git même supprimées ensuite.
+
+- Aucun nom d'employeur, ni logo, ni nom de client.
+- Aucune adresse email, aucun nom de personne.
+- Aucune URL d'instance n8n, aucune clé, aucun jeton, aucun identifiant de connexion.
+- Attention aux éléments périphériques de l'écran : onglets du navigateur, barre de favoris, notifications, nom de session, barre latérale d'un outil interne.
+- Cas particulier d'`automatisation-qa-scenario.png` : Make est un outil interne d'un poste précédent, c'est la raison du choix à trancher entre capture et schéma redessiné. Même question pour la page 6 de `automatisation-qa-carrousel.pdf`, déjà en ligne, où seuls des noms de colonnes génériques sont visibles.
+
+**Ce que Claude fera ensuite, une fois les 4 images déposées** (PR séparée, §1 de `docs/MISE-EN-ROUTE.md`) : ajouter `cardImage` aux 4 projets puis le rendre obligatoire dans `src/types/project.ts`, afficher l'image dans `ProjectRow.tsx` en 16/10 sur 200 px de large et pleine largeur sous 768 px, écrire une description propre à chaque image, et mettre à jour les §1 et §7 de la doc.
