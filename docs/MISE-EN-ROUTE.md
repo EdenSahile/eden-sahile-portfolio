@@ -2,7 +2,11 @@
 
 Document de travail, à poser dans `docs/` du dépôt. Claude Code doit le lire au démarrage.
 
-Dernière mise à jour : 24 décembre 2026. Il décrit la maquette **telle qu'elle est aujourd'hui**,
+**Ce qui attend Eden est dans `docs/CE-QUI-ATTEND-EDEN.md`** : l'ordre de priorité et le brief
+détaillé des 4 captures. Ce fichier-là est la seule source sur le sujet, à lire aussi au
+démarrage.
+
+Dernière mise à jour : 25 décembre 2026. Il décrit la maquette **telle qu'elle est aujourd'hui**,
 après les ajouts du 18 et du 20 décembre (formulaire de contact, accordéons, navigation de
 sections, bouton de retour en haut) et l'adaptation mobile du 24 décembre.
 
@@ -738,7 +742,7 @@ eux, ne sont pas dans cette liste : ils portent le marqueur `[À RÉDIGER]`, et
 |---|---|---|
 | L'**identifiant YouTube** de la démo de l'agent de service client, et son **image d'affiche** | `agentServiceClient.ts`, champ `detail.media` | la fiche n'a pas de bloc vidéo. `detail.media` reste un tableau **vide**, volontairement : un identifiant marqué `[À RÉDIGER]` afficherait une iframe en erreur au milieu de la fiche, et l'affiche n'existe pas non plus |
 | Un **portrait en plus grande définition** que le 400 × 400 actuel | `career.ts`, champ `portrait` | affiché à 260 px, le fichier de 400 px ne couvre pas un écran Retina, qui en demande 520. Le flou se verra sur la page Parcours |
-| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger | champ `cardImage` des 4 fichiers | ces 4 fiches n'ont pas de bandeau. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre à 2 470 px de large au moins**, ce que demande une fiche projet en Retina |
+| Les **images de carte** d'Agent service client, Automatisation QA, Kommit et Crazy Burger, **briefées une par une dans `CE-QUI-ATTEND-EDEN.md`** | champ `cardImage` des 4 fichiers | ces 4 fiches n'ont pas de bandeau. La page Projets n'affiche aucune image tant que les 7 ne sont pas là : la marche à suivre est en §1. **Les prendre à 2 470 px de large au moins**, ce que demande une fiche projet en Retina |
 
 ---
 
