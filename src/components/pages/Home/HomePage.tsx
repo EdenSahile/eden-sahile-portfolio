@@ -13,6 +13,8 @@ import { PROJECT_LIST } from '@/data/projectList'
 export default function HomePage() {
   const [featured] = PROJECT_LIST
   const thumbnails = PROJECT_LIST.filter((project) => project.cardImage).slice(0, 3)
+  // Cette coupe sépare les 2 blocs « 04 » : ils encadrent l'indice 2, donc ils tombent en
+  // diagonale à l'écran. Changer la coupe ou l'ordre de HOME.stats les remet côte à côte.
   const [leftStats, rightStats] = [HOME.stats.slice(0, 2), HOME.stats.slice(2)]
 
   return (

@@ -96,8 +96,8 @@ porte afficherait un bouton qui ne renvoie rien.
 
 ### Accueil
 
-1. **Bandeau de chiffres** : quatre blocs autour du titre, deux à gauche, deux à droite.
-   2022 / 07 / 04 / 02, chiffre en Instrument Serif 46 px, légende en 11 px capitales
+1. **Bandeau de chiffres** : 4 blocs autour du titre, 2 à gauche, 2 à droite.
+   50+ / 04 / 04 / 07, dans cet ordre, chiffre en Instrument Serif 46 px, légende en 11 px capitales
    espacées, couleur `#85857C`. Dans le HTML, ils viennent **après** les boutons, pour qu'un
    lecteur d'écran annonce le titre d'abord. Ils n'encadrent le titre qu'à partir de 1024 px ;
    en dessous, ils s'affichent sous les boutons, sur 2 colonnes.
