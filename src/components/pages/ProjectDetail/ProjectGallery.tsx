@@ -13,6 +13,10 @@ type ProjectGalleryProps = {
 const PAIR_SIZES =
   '(min-width: 1200px) 807px, (min-width: 768px) calc(73.5vw - 75px), calc(147vw - 118px)'
 const FULL_WIDTH_SIZES = '(min-width: 1200px) 1235px, calc(110vw - 88px)'
+// Les 700 px sont écrits en toutes lettres : Tailwind ne lit que le texte source, une classe
+// construite à l'exécution ne serait jamais générée.
+const UNCROPPED_WIDTH = 'max-w-[700px]'
+const UNCROPPED_SIZES = '(min-width: 768px) 700px, calc(100vw - 80px)'
 
 export default function ProjectGallery({ media }: ProjectGalleryProps) {
   const images = media.filter((item) => item.kind === 'image')
@@ -29,8 +33,13 @@ export default function ProjectGallery({ media }: ProjectGalleryProps) {
             // Seule sur sa ligne, une capture la prend en entier, au format du bandeau.
             const spansRow = image.isUncropped === true || image === lastCroppedAlone
             const shape = image.isUncropped
-              ? 'h-auto'
+              ? `h-auto ${UNCROPPED_WIDTH}`
               : `object-cover object-left-top ${spansRow ? 'aspect-16/9' : 'aspect-4/3'}`
+            const sizes = image.isUncropped
+              ? UNCROPPED_SIZES
+              : spansRow
+                ? FULL_WIDTH_SIZES
+                : PAIR_SIZES
 
             return (
               <figure
@@ -40,9 +49,9 @@ export default function ProjectGallery({ media }: ProjectGalleryProps) {
                 <Image
                   src={image.src}
                   alt={image.alt}
-                  width={1175}
-                  height={spansRow ? 661 : 881}
-                  sizes={spansRow ? FULL_WIDTH_SIZES : PAIR_SIZES}
+                  width={image.width ?? 1175}
+                  height={image.height ?? (spansRow ? 661 : 881)}
+                  sizes={sizes}
                   className={`w-full border border-rule ${shape}`}
                 />
                 {image.caption ? (
