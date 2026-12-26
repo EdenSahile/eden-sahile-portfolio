@@ -29,6 +29,11 @@ Ce qui change ce qu'un recruteur voit passe d'abord, et les 2 premiers points d�
 - [ ] **Export à jour du workflow n8n**, gardé hors du dépôt. Débloque la vérification de la stack de l'agent.
 - [x] **n8n Cloud ou auto-hébergé** : auto-hébergé, avec Docker. Répondu le 24/12/2026.
 - [ ] **Valider les textes de la fiche Agent service client** : statut, résultat et 5e décision produit, proposés par Claude. À faire après la liste du Drive.
+- [ ] **Les projets sans lien de démo**, à traiter avec les captures. 4 projets sur 7 ont un lien
+  « Voir la démo » : FlowDiff, StoryPilot, Maison Buna et Crazy Burger. Les 3 autres n'en ont pas.
+  - **Kommit** et **Agent service client** : `links: []`, aucun lien du tout.
+  - **Automatisation QA** : un seul lien, « Voir le schéma », qui pointe le PDF du carrousel.
+  - À décider pour chacun : un lien de démo, un lien de dépôt, ou rien et on l'assume.
 - [ ] **Les 2 tests n8n**, dans cet ordre :
   1. **Prix modifié** : changer un prix dans le Drive, attendre 2 minutes, puis demander ce prix dans une nouvelle conversation. Noter le prix donné, et si l'ancien figure encore dans les passages renvoyés par la base.
   2. **Redémarrage** : redémarrer n8n sans toucher au Drive, puis reposer une question dont la réponse n'est que dans le Drive. Noter si le bloc de recherche renvoie des passages. Ce test peut vider la base : il faudra ensuite modifier chaque document pour la remplir.
