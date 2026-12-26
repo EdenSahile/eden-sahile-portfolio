@@ -66,6 +66,30 @@ Ces images seront publiques, et le dépôt l'est aussi : une fois commitées, el
 
 ---
 
+## Contenu à vérifier
+
+4 points de contenu qui dépendent de ce qu'Eden sait et que le dépôt ne dit pas. Ajoutés le
+26/12/2026, avec la PR 40.
+
+- [ ] **Maison Buna, règles de tarification.** Est-ce que le générateur de devis applique de
+  vraies règles, paliers de quantité, remises, frais de port ? Si oui, **les écrire dans la fiche
+  avant** de poser le tag « Règles métier ». Le tag n'est pas posé en attendant : les données de
+  `src/data/projects/maisonBuna.ts` ne documentent aujourd'hui aucune règle, ses 4 décisions
+  produit portent sur la séparation des dépôts, le déploiement manuel, le maintien en éveil de
+  l'hébergement et la génération du PDF.
+- [ ] **StoryPilot, ce que la fiche dit de l'ancien employeur.** Elle porte aujourd'hui « Utilisé
+  dans mon poste de Product Owner », sans nommer l'entreprise. À trancher.
+- [ ] **Tous les projets, passe sur les tags.** La règle à appliquer : **un tag doit être justifié
+  par le texte de sa propre fiche.** C'est ce raisonnement qui a fait écarter « Règles métier » sur
+  Maison Buna, alors que FlowDiff le porte, son accroche citant les remises croisées, la TVA du
+  livre et l'éligibilité à la commande.
+- [ ] **StoryPilot, page projet : l'enquête sur l'index Pinecone désynchronisé.** Index construit
+  par un découpeur supprimé depuis, 21 vecteurs au lieu de 52, et 2 calibrations de seuil
+  invalidées par cet écart. C'est la meilleure histoire technique du portfolio, et elle n'existe
+  nulle part côté public.
+
+---
+
 ## Dette connue, laissée telle quelle
 
 Points repérés et volontairement non corrigés. Ne pas les « réparer » au passage : chacun a été
