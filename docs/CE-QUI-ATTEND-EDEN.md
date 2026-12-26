@@ -90,6 +90,30 @@ Ces images seront publiques, et le dépôt l'est aussi : une fois commitées, el
 
 ---
 
+## Apostrophes des fiches, PR séparée et plus tard
+
+5 fiches de `src/data/projects/` écrivent l'apostrophe droite, 104 au total : 25 dans
+`agentServiceClient.ts`, 23 dans `crazyBurger.ts`, 23 dans `kommit.ts`, 20 dans
+`automatisationQa.ts`, 13 dans `maisonBuna.ts`. `flowdiff.ts` et `storypilot.ts` sont en courbe.
+
+**Priorité : après les captures manquantes de `/projets`**, qui passent bien avant.
+
+3 conditions, décidées par Eden le 26/12/2026.
+
+1. **On convertit les 5 fichiers vers la courbe**, on ne ramène pas les 2 autres vers la droite.
+   La courbe est la forme correcte en typographie française. La droite est majoritaire parce que
+   personne ne l'a reprise, ce n'est pas une convention choisie.
+2. **La recherche de `/projets` normalise déjà les apostrophes, la conversion ne la cassera pas.**
+   Vérifié le 26 décembre 2026 par un test jetable sur `getWords` : un projet dont le texte porte
+   l'apostrophe courbe est bien trouvé par une recherche tapée avec l'apostrophe droite. La raison
+   est le `.replace(/[^\p{L}\p{N}]+/gu, ' ')` de `src/logic/projects/filter/filter.ts:107`, qui
+   remplace par une espace tout ce qui n'est ni lettre ni chiffre, dans la saisie comme dans le
+   texte des fiches. **À revérifier si cette ligne change.**
+3. **Cette PR ne touche que la forme des apostrophes.** Aucun autre changement de texte dans les
+   fiches.
+
+---
+
 ## Dette connue, laissée telle quelle
 
 Points repérés et volontairement non corrigés. Ne pas les « réparer » au passage : chacun a été
