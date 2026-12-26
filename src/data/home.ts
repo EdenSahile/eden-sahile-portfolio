@@ -1,11 +1,16 @@
 /** Textes de l'écran d'accueil, repris au mot près de maquettes/index.html. */
 export const HOME = {
-  /** Les 4 blocs autour du titre. La valeur reste une chaîne : les zéros de tête comptent. */
+  /**
+   * Les 4 blocs autour du titre. La valeur reste une chaîne : les zéros de tête comptent.
+   * L'ordre est celui de l'écran, HomePage coupe le tableau en 2 à l'indice 2. Les 2 « 04 »
+   * sont voisins ici pour tomber en diagonale à l'écran, jamais côte à côte : ne pas les
+   * séparer dans le tableau.
+   */
   stats: [
-    { value: '2022', caption: "Première à introduire l'IA dans mon entreprise" },
-    { value: '07', caption: 'Projets conçus et construits' },
+    { value: '50+', caption: 'Règles métier modélisées' },
     { value: '04', caption: 'Démos en ligne, testables tout de suite' },
-    { value: '02', caption: "Collègues ont adopté mon outil d'eux-mêmes" },
+    { value: '04', caption: "Ans d'IA dans mon travail quotidien" },
+    { value: '07', caption: 'Projets conçus et construits' },
   ],
   /** Le titre est coupé en 3 : la partie en italique et le point final sont en accent. */
   title: {
