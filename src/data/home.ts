@@ -9,7 +9,7 @@ export const HOME = {
    */
   stats: [
     { value: '50+', caption: 'Règles métier modélisées dans un seul de mes produits' },
-    { value: '06', caption: 'Développeurs répartis sur 4 équipes et 4 modules' },
+    { value: '06', caption: 'Développeurs répartis sur 4 équipes et 4 périmètres' },
     { value: '07', caption: 'Projets conçus et construits' },
     { value: '04', caption: 'Démos en ligne, testables tout de suite' },
   ],
