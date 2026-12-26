@@ -49,9 +49,9 @@ puces de filtre issues d'un vocabulaire de tags abandonné. La maquette garde la
 **l'apparence**, elle ne l'a plus sur **ce contenu-là**. Un écart entre les 2 sur ces 2 points
 précis n'est pas une dérive d'intégration, c'est la mise à jour attendue.
 
-**Les 7 projets en ligne**, dans l'ordre d'affichage : FlowDiff, StoryPilot AI, Maison Buna,
-Agent service client, Automatisation QA, Kommit et Crazy Burger. Les 3 premiers sont ceux de la
-bande de vignettes de l'accueil.
+**Les 7 projets en ligne**, dans l'ordre d'affichage : StoryPilot AI, FlowDiff, Maison Buna,
+Agent service client, Automatisation QA, Kommit et Crazy Burger. Cet ordre est celui de
+`PROJECT_LIST` : il pilote l'accueil, `/projets` et la navigation « projet suivant ».
 
 **Les puces de filtre se déduisent des projets réellement présents**, et non de
 `PROJECT_TAGS`, qui ne donne plus que l'ordre d'affichage. Sans ça, un tag qu'aucun projet ne
@@ -111,8 +111,10 @@ porte afficherait un bouton qui ne renvoie rien.
    `object-position: left top`, filet `#2A2A27` qui passe au citron au survol. La bande est
    volontairement rognée à 270 px de haut. Sous 1024 px, les vignettes s'empilent en pleine
    largeur : en 3 colonnes, elles seraient illisibles.
-6. **Travaux récents** : un projet mis en avant, titre serif 32 px, description, deux liens
-   « Voir la démo » et « En savoir plus », et les tags alignés à droite.
+6. **Travaux récents** : 2 projets, chacun avec titre serif 32 px, description, les 2 liens
+   « Voir la démo » et « En savoir plus », et les tags alignés à droite. **Seul le premier porte
+   son image**, en 1175 × 600 pleine largeur : le second est rendu en version compacte, son
+   visuel restant visible dans la bande de vignettes. Un filet d'un pixel sépare les 2.
 7. **Formulaire de contact**, ancre `#contact`. Voir §2.
 
 **Tailles sous 768 px** : titre 48 px, « Parlons de votre produit » 36 px, chiffres 36 px, projet

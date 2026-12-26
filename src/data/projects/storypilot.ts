@@ -5,6 +5,8 @@ const storypilot: Project = {
   name: 'StoryPilot AI',
   cardTagline:
     'Générateur de user stories en Gherkin, sortie en streaming. Adopté par deux collègues pour leur travail quotidien.',
+  featuredTagline:
+    'Générateur de user stories qui transforme un brief métier en stories au format Gherkin, par l’API Claude en streaming, avec un RAG sur les documents de l’entreprise. Utilisé dans mon poste de Product Owner.',
   tags: ['Produit IA', 'RAG'],
   buildApproach: 'Conçu et piloté avec Claude Code.',
   links: [
@@ -14,7 +16,7 @@ const storypilot: Project = {
   cardImage: '/images/storypilot-redaction-brief.png',
   detail: {
     tagline:
-      "Un générateur de user stories en Gherkin, né d'un besoin que je rencontrais chaque semaine dans mon propre travail de Product Owner.",
+      'Un générateur de user stories en Gherkin, né d’un besoin que je rencontrais chaque semaine dans mon propre travail de Product Owner.',
     meta: {
       kind: 'Projet personnel',
       status: 'En ligne, développement terminé',
@@ -22,16 +24,16 @@ const storypilot: Project = {
       roleSummary: 'Conception, product ownership, pilotage de Claude Code',
     },
     problem:
-      "Écrire des user stories en Gherkin prend du temps, et ce temps se répète à chaque ticket. Dans l'équipe, ce n'était pas le métier de tout le monde : le développeur alternant devait en rédiger sans que ce soit sa spécialité, et la qualité dépendait de qui tenait le clavier ce jour-là.",
-    role: "J'ai conçu l'outil, défini son modèle de sortie et son comportement, puis piloté Claude Code pour le construire. Je l'ai utilisé dans mon propre travail de Product Owner avant de le proposer à mes collègues.",
+      'Écrire des user stories en Gherkin prend du temps, et ce temps se répète à chaque ticket. Dans l’équipe, ce n’était pas le métier de tout le monde : le développeur alternant devait en rédiger sans que ce soit sa spécialité, et la qualité dépendait de qui tenait le clavier ce jour-là.',
+    role: 'J’ai conçu l’outil, défini son modèle de sortie et son comportement, puis piloté Claude Code pour le construire. Je l’ai utilisé dans mon propre travail de Product Owner avant de le proposer à mes collègues.',
     decisions: [
-      "L'utiliser sans son RAG chez mon employeur. La recherche documentaire existe dans l'outil, mais l'activer aurait envoyé des informations confidentielles vers un service tiers. J'ai préféré me priver de la fonction que j'avais construite plutôt que d'exposer ces données : le RAG n'a servi que sur mes propres données de test et dans la version portfolio.",
-      "Sortir le texte en streaming plutôt que d'attendre la génération complète. Une attente silencieuse sur une génération longue donne l'impression que l'outil est bloqué.",
-      "Adapter le nombre de stories à la longueur du brief, au lieu d'un nombre fixe. Un brief court qui produit huit stories en invente, un brief riche qui en produit trois en perd.",
-      "Verrouiller la démonstration publique : import et suppression désactivés. Un visiteur peut essayer l'outil sans pouvoir l'abîmer pour le suivant.",
+      'L’utiliser sans son RAG chez mon employeur. La recherche documentaire existe dans l’outil, mais l’activer aurait envoyé des informations confidentielles vers un service tiers. J’ai préféré me priver de la fonction que j’avais construite plutôt que d’exposer ces données : le RAG n’a servi que sur mes propres données de test et dans la version portfolio.',
+      'Sortir le texte en streaming plutôt que d’attendre la génération complète. Une attente silencieuse sur une génération longue donne l’impression que l’outil est bloqué.',
+      'Adapter le nombre de stories à la longueur du brief, au lieu d’un nombre fixe. Un brief court qui produit huit stories en invente, un brief riche qui en produit trois en perd.',
+      'Verrouiller la démonstration publique : import et suppression désactivés. Un visiteur peut essayer l’outil sans pouvoir l’abîmer pour le suivant.',
     ],
     outcome:
-      "L'outil est en ligne et a été adopté par deux collègues pour leur travail quotidien, le développeur alternant et la responsable catalogage, qui demandait régulièrement des améliorations.",
+      'L’outil est en ligne et a été adopté par deux collègues pour leur travail quotidien, le développeur alternant et la responsable catalogage, qui demandait régulièrement des améliorations.',
     stack: ['React', 'Vite', 'API Claude', 'Pinecone', 'Embeddings OpenAI', 'Vercel'],
     media: [],
   },
