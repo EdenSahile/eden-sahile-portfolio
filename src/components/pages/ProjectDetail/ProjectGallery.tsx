@@ -17,27 +17,40 @@ const FULL_WIDTH_SIZES = '(min-width: 1200px) 1235px, calc(110vw - 88px)'
 export default function ProjectGallery({ media }: ProjectGalleryProps) {
   const images = media.filter((item) => item.kind === 'image')
   const videos = media.filter((item) => item.kind === 'video')
+  const croppedImages = images.filter((image) => !image.isUncropped)
+  const lastCroppedAlone =
+    croppedImages.length % 2 === 1 ? croppedImages[croppedImages.length - 1] : null
 
   return (
     <>
       {images.length > 0 ? (
         <div className="grid grid-cols-1 gap-[22px] md:grid-cols-2">
-          {images.map((image, index) => {
+          {images.map((image) => {
             // Seule sur sa ligne, une capture la prend en entier, au format du bandeau.
-            const isFullWidth = index === images.length - 1 && images.length % 2 === 1
+            const spansRow = image.isUncropped === true || image === lastCroppedAlone
+            const shape = image.isUncropped
+              ? 'h-auto'
+              : `object-cover object-left-top ${spansRow ? 'aspect-16/9' : 'aspect-4/3'}`
 
             return (
-              <Image
+              <figure
                 key={image.src}
-                src={image.src}
-                alt={image.alt}
-                width={1175}
-                height={isFullWidth ? 661 : 881}
-                sizes={isFullWidth ? FULL_WIDTH_SIZES : PAIR_SIZES}
-                className={`w-full border border-rule object-cover object-left-top ${
-                  isFullWidth ? 'aspect-16/9 md:col-span-2' : 'aspect-4/3'
-                }`}
-              />
+                className={`m-0 flex flex-col gap-[10px] ${spansRow ? 'md:col-span-2' : ''}`}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={1175}
+                  height={spansRow ? 661 : 881}
+                  sizes={spansRow ? FULL_WIDTH_SIZES : PAIR_SIZES}
+                  className={`w-full border border-rule ${shape}`}
+                />
+                {image.caption ? (
+                  <figcaption className="text-meta leading-[1.6] text-subtle">
+                    {image.caption}
+                  </figcaption>
+                ) : null}
+              </figure>
             )
           })}
         </div>
