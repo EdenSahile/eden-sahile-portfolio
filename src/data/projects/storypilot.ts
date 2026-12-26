@@ -5,6 +5,8 @@ const storypilot: Project = {
   name: 'StoryPilot AI',
   cardTagline:
     'Générateur de user stories en Gherkin, sortie en streaming. Adopté par deux collègues pour leur travail quotidien.',
+  featuredTagline:
+    "Générateur de user stories qui transforme un brief métier en stories au format Gherkin, par l'API Claude en streaming, avec un RAG sur les documents de l'entreprise. Utilisé dans mon poste de Product Owner.",
   tags: ['Produit IA', 'RAG'],
   buildApproach: 'Conçu et piloté avec Claude Code.',
   links: [
