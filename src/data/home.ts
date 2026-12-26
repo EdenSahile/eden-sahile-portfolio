@@ -1,13 +1,15 @@
-/** Textes de l'écran d'accueil, repris au mot près de maquettes/index.html. */
+/**
+ * Textes de l'écran d'accueil. Repris de maquettes/index.html, sauf les chiffres du
+ * bandeau, réécrits par Eden le 26/12/2026.
+ */
 export const HOME = {
   /**
-   * Les 4 blocs autour du titre. La valeur reste une chaîne : les zéros de tête comptent.
-   * L'ordre est celui de l'écran, HomePage coupe le tableau en 2 à l'indice 2. Les 2 « 04 »
-   * sont voisins ici pour tomber en diagonale à l'écran, jamais côte à côte : ne pas les
-   * séparer dans le tableau.
+   * Les 4 blocs autour du titre, dans l'ordre de l'écran. La valeur reste une chaîne : les
+   * zéros de tête comptent, et « 50+ » s'affiche tel quel. Ne pas réordonner sans lire la
+   * coupe de HomePage.tsx, qui s'appuie sur cet ordre pour séparer les 2 « 04 ».
    */
   stats: [
-    { value: '50+', caption: 'Règles métier modélisées' },
+    { value: '50+', caption: 'Règles métier modélisées sur un seul produit' },
     { value: '04', caption: 'Démos en ligne, testables tout de suite' },
     { value: '04', caption: "Ans d'IA dans mon travail quotidien" },
     { value: '07', caption: 'Projets conçus et construits' },
