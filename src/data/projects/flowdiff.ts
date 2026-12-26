@@ -4,10 +4,8 @@ const flowdiff: Project = {
   slug: 'flowdiff',
   name: 'FlowDiff',
   cardTagline:
-    'Plateforme B2B de commande de livres pour libraires. Remises croisées, TVA du livre, règles de commandabilité, messages EDI EDIFACT.',
-  featuredTagline:
-    'Plateforme B2B de commande de livres pour libraires. Remises croisées, TVA du livre, règles de commandabilité, messages EDI EDIFACT. Assistant RAG en cours d’intégration.',
-  tags: ['B2B', 'Full stack'],
+    'Plateforme B2B de commande de livres pour libraires. Remises croisées, TVA du livre, règles d’éligibilité à la commande, messages EDI EDIFACT.',
+  tags: ['B2B', 'Règles métier'],
   buildApproach: 'Conçu et piloté avec Claude Code.',
   links: [
     { kind: 'demo', label: 'Voir la démo', url: 'https://flowdiff-demo-app.vercel.app' },
@@ -24,7 +22,7 @@ const flowdiff: Project = {
       roleSummary: 'Cadrage, product ownership, pilotage de Claude Code',
     },
     problem:
-      'Un diffuseur vend des livres aux librairies avec des conditions qui ne se résument pas à un prix. Chaque librairie a ses remises, qui varient encore selon la thématique de l’ouvrage. S’y ajoutent la TVA réduite du livre, des règles de commandabilité liées au statut de l’ouvrage, et des échanges normalisés avec les systèmes des libraires. Dans les faits, beaucoup de commandes passent encore par téléphone ou par mail, sans que le libraire voie jamais ses propres conditions.',
+      'Un diffuseur vend des livres aux librairies avec des conditions qui ne se résument pas à un prix. Chaque librairie a ses remises, qui varient encore selon la thématique de l’ouvrage. S’y ajoutent la TVA réduite du livre, des règles d’éligibilité à la commande liées au statut de l’ouvrage, et des échanges normalisés avec les systèmes des libraires. Dans les faits, beaucoup de commandes passent encore par téléphone ou par mail, sans que le libraire voie jamais ses propres conditions.',
     role: 'J’ai mené le cadrage de bout en bout : modélisation du domaine métier, découpage en lots, rédaction des user stories et des règles de gestion, puis pilotage de Claude Code pour la réalisation. Le travail de discovery reprend une étude que j’avais menée en 2018 pendant mon bachelor UX, actualisée depuis.',
     decisions: [
       'Modéliser les vraies règles plutôt que les simplifier. Les remises croisées par librairie et par thématique alourdissent le modèle, mais sans elles l’outil ne sert à rien en production.',
