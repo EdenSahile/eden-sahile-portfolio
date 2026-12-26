@@ -26,7 +26,15 @@ export type ProjectLink = {
 }
 
 export type ProjectMedia =
-  | { kind: 'image'; src: string; alt: string }
+  | {
+      kind: 'image'
+      src: string
+      alt: string
+      /** Affichée sous l'image. L'alt reste le texte alternatif, lui ne s'affiche pas. */
+      caption?: string
+      /** Prend la ligne entière, à son propre format. Pour une capture large, qu'un recadrage amputerait. */
+      isUncropped?: boolean
+    }
   | { kind: 'video'; videoId: string; poster: string; title: string }
 
 export type ProjectDetail = {
@@ -44,6 +52,8 @@ export type ProjectDetail = {
   stack: readonly string[]
   /** Note libre sous l'encart Stack, pour ce qu'un nom de techno ne dit pas. */
   stackNote?: string
+  /** Le point du projet, en une phrase, mis en avant au-dessus des décisions. */
+  keyPoint?: string
   media: readonly ProjectMedia[]
 }
 
