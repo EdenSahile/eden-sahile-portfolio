@@ -11,7 +11,7 @@ import { HOME } from '@/data/home'
 import { PROJECT_LIST } from '@/data/projectList'
 
 export default function HomePage() {
-  const [featured] = PROJECT_LIST
+  const featured = PROJECT_LIST.slice(0, 2)
   const thumbnails = PROJECT_LIST.filter((project) => project.cardImage).slice(0, 3)
   const [leftStats, rightStats] = [HOME.stats.slice(0, 2), HOME.stats.slice(2)]
 
@@ -59,7 +59,7 @@ export default function HomePage() {
 
       <ProjectThumbnails projects={thumbnails} />
 
-      <FeaturedProject project={featured} />
+      <FeaturedProject projects={featured} />
 
       <section id="contact" className="mx-auto max-w-[1200px] px-gutter pb-section md:pb-[96px]">
         <div className="flex flex-wrap items-start gap-[48px] border-t border-rule pt-[40px] md:gap-[72px] md:pt-[56px]">
