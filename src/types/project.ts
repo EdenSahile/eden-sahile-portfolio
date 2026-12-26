@@ -34,6 +34,9 @@ export type ProjectMedia =
       caption?: string
       /** Prend la ligne entière, à son propre format. Pour une capture large, qu'un recadrage amputerait. */
       isUncropped?: boolean
+      /** Dimensions réelles du fichier. À donner avec isUncropped, sinon la place réservée est fausse et la page saute au chargement. */
+      width?: number
+      height?: number
     }
   | { kind: 'video'; videoId: string; poster: string; title: string }
 

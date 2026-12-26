@@ -92,7 +92,11 @@ if (markedOutsideData.length > 0) {
   )
 }
 
-// --- 2. Chaque image référencée existe sur le disque ------------------------
+// --- 2. Chaque fichier référencé existe sur le disque -----------------------
+//
+// Images et PDF : tout chemin absolu portant une extension. Un PDF manquant ne
+// casse pas le build, il donne un lien mort en production sans que rien ne le
+// signale, ce qui est exactement ce que ce verrou existe pour empêcher.
 
 const PROJECTS = join(SRC, 'data', 'projects')
 const missing = []
@@ -101,7 +105,7 @@ const found = []
 if (existsSync(PROJECTS)) {
   for (const file of walk(PROJECTS)) {
     const content = readFileSync(file, 'utf8')
-    for (const match of content.matchAll(/['"`](\/images\/[^'"`]+)['"`]/g)) {
+    for (const match of content.matchAll(/['"`](\/[^'"`\s]+\.[a-z0-9]{2,4})['"`]/g)) {
       const ref = match[1]
       const onDisk = join(PUBLIC, ref)
       const exists = existsSync(onDisk) && statSync(onDisk).isFile()
@@ -113,7 +117,7 @@ if (existsSync(PROJECTS)) {
 const missingUnique = [...new Set(missing)]
 if (missingUnique.length > 0) {
   failures.push(
-    `${missingUnique.length} image(s) référencée(s) absente(s) de public/ :\n` +
+    `${missingUnique.length} fichier(s) référencé(s) absent(s) de public/ :\n` +
       missingUnique.map((m) => `      ${m}`).join('\n'),
   )
 }
@@ -123,7 +127,7 @@ if (missingUnique.length > 0) {
 if (failures.length === 0) {
   console.log(`✓ Verrou de publication : rien à signaler.`)
   console.log(
-    `  0 marqueur « ${MARKER} », ${new Set(found).size} image(s) référencée(s) présente(s).`,
+    `  0 marqueur « ${MARKER} », ${new Set(found).size} fichier(s) référencé(s) présent(s).`,
   )
   process.exit(0)
 }
