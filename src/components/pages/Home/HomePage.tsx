@@ -13,6 +13,9 @@ import { PROJECT_LIST } from '@/data/projectList'
 export default function HomePage() {
   const [featured] = PROJECT_LIST
   const thumbnails = PROJECT_LIST.filter((project) => project.cardImage).slice(0, 3)
+  // Les 2 blocs « 04 » doivent tomber en diagonale, jamais sur une même ligne ni une même
+  // colonne : avec « 50+ » en tête, le seul ordre qui le permet les met de part et d'autre
+  // de cette coupe, dernier de leftStats et premier de rightStats.
   const [leftStats, rightStats] = [HOME.stats.slice(0, 2), HOME.stats.slice(2)]
 
   return (

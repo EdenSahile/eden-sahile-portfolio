@@ -29,6 +29,11 @@ Ce qui change ce qu'un recruteur voit passe d'abord, et les 2 premiers points d�
 - [ ] **Export à jour du workflow n8n**, gardé hors du dépôt. Débloque la vérification de la stack de l'agent.
 - [x] **n8n Cloud ou auto-hébergé** : auto-hébergé, avec Docker. Répondu le 24/12/2026.
 - [ ] **Valider les textes de la fiche Agent service client** : statut, résultat et 5e décision produit, proposés par Claude. À faire après la liste du Drive.
+- [ ] **Les projets sans lien de démo**, à traiter avec les captures. 4 projets sur 7 ont un lien
+  « Voir la démo » : FlowDiff, StoryPilot, Maison Buna et Crazy Burger. Les 3 autres n'en ont pas.
+  - **Kommit** et **Agent service client** : `links: []`, aucun lien du tout.
+  - **Automatisation QA** : un seul lien, « Voir le schéma », qui pointe le PDF du carrousel.
+  - À décider pour chacun : un lien de démo, un lien de dépôt, ou rien et on l'assume.
 - [ ] **Les 2 tests n8n**, dans cet ordre :
   1. **Prix modifié** : changer un prix dans le Drive, attendre 2 minutes, puis demander ce prix dans une nouvelle conversation. Noter le prix donné, et si l'ancien figure encore dans les passages renvoyés par la base.
   2. **Redémarrage** : redémarrer n8n sans toucher au Drive, puis reposer une question dont la réponse n'est que dans le Drive. Noter si le bloc de recherche renvoie des passages. Ce test peut vider la base : il faudra ensuite modifier chaque document pour la remplir.
@@ -58,3 +63,15 @@ Ces images seront publiques, et le dépôt l'est aussi : une fois commitées, el
 - Cas particulier d'`automatisation-qa-scenario.png` : Make est un outil interne d'un poste précédent, c'est la raison du choix à trancher entre capture et schéma redessiné. Même question pour la page 6 de `automatisation-qa-carrousel.pdf`, déjà en ligne, où seuls des noms de colonnes génériques sont visibles.
 
 **Ce que Claude fera ensuite, une fois les 4 images déposées** (PR séparée, §1 de `docs/MISE-EN-ROUTE.md`) : ajouter `cardImage` aux 4 projets puis le rendre obligatoire dans `src/types/project.ts`, afficher l'image dans `ProjectRow.tsx` en 16/10 sur 200 px de large et pleine largeur sous 768 px, écrire une description propre à chaque image, et mettre à jour les §1 et §7 de la doc.
+
+---
+
+## Dette connue, laissée telle quelle
+
+Points repérés et volontairement non corrigés. Ne pas les « réparer » au passage : chacun a été
+tranché par Eden.
+
+- **Avertissement Next.js sur `/images/flowdiff-tableau-de-bord.png`.** En développement, la
+  console signale que cette image est la plus grande affichée au chargement (LCP) et suggère
+  `loading="eager"`. Décision d'Eden le 26/12/2026 : on ne la corrige pas, son Lighthouse mobile
+  est à 100 et l'avertissement ne coûte rien de mesurable. Il n'apparaît qu'en développement.
