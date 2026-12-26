@@ -20,8 +20,10 @@ Ce qui change ce qu'un recruteur voit passe d'abord, et les 2 premiers points d�
 ## Ce qui est en attente
 
 - [ ] **Liste du contenu du Drive** : les documents réels que l'agent n8n consulte. Débloque le texte de la fiche Agent service client.
-- [ ] **4 captures en 2560 x 1440 px**, en PNG, dans `public/images/`. Débloque l'affichage des images sur `/projets`. Le détail de chacune est dans la section « Brief des 4 captures » ci-dessous.
-  - `agent-service-client-workflow.png`
+- [ ] **6 captures en PNG**, dans `public/images/`. Débloquent l'affichage des images sur `/projets` et la galerie de la fiche Agent service client. Le détail de chacune est dans la section « Brief des captures » ci-dessous.
+  - `agent-service-client-conversation.png`, pour la carte
+  - `agent-service-client-agent.png`, pour la galerie
+  - `agent-service-client-transmission.png`, pour la galerie
   - `automatisation-qa-scenario.png`
   - `kommit-pr-ci.png`
   - `crazy-burger-menu.png`
@@ -39,15 +41,24 @@ Ce qui change ce qu'un recruteur voit passe d'abord, et les 2 premiers points d�
   2. **Redémarrage** : redémarrer n8n sans toucher au Drive, puis reposer une question dont la réponse n'est que dans le Drive. Noter si le bloc de recherche renvoie des passages. Ce test peut vider la base : il faudra ensuite modifier chaque document pour la remplir.
 
 
-## Brief des 4 captures
+## Brief des captures
 
-Format commun : **PNG de 2560 x 1440 px**, soit le rapport 16/9, déposé dans `public/images/` sous le nom exact indiqué.
+Les captures de **carte** sont en **PNG de 2560 x 1440 px**, soit le rapport 16/9 : c'est le format
+du bandeau en haut d'une fiche et de la vignette de l'accueil, qui recadrent tout le reste.
+
+Les captures de **galerie** de la fiche Agent service client gardent **le format de leur fichier**,
+sans recadrage : elles s'affichent en pleine largeur l'une sous l'autre. Les cadrer en 16/9 n'est
+donc pas nécessaire.
+
+Toutes se déposent dans `public/images/` sous le nom exact indiqué.
 
 **Ce que chaque image doit montrer**
 
 | Fichier | Contenu attendu |
 |---|---|
-| `agent-service-client-workflow.png` | Le workflow n8n en entier, tous les blocs visibles. |
+| `agent-service-client-conversation.png` | **Carte, donc 2560 x 1440 px.** Une conversation avec l'agent. Un canvas n8n réduit en vignette devient un amas d'icônes gris ; une conversation reste lisible, et elle montre ce que l'agent répond, ce qu'aucune capture de workflow ne fait. |
+| `agent-service-client-agent.png` | **Galerie, format libre.** Le workflow de l'agent et de l'indexation, en entier. C'est la 1re des 2, elle se lit avant l'autre. |
+| `agent-service-client-transmission.png` | **Galerie, format libre.** Le sous-workflow « Transmettre la demande », en entier. Elle commence par « When Executed by Another Workflow » et n'a pas de sens sans la précédente : les 2 se publient ensemble. |
 | `automatisation-qa-scenario.png` | Au choix d'Eden : la capture du scénario Make, ou un schéma qu'elle redessine. Si c'est un schéma : 260 px de marge à droite, et des textes d'au moins 100 px de haut pour rester lisibles une fois l'image réduite. |
 | `kommit-pr-ci.png` | Cadrage serré sur les contrôles GitHub repassés au vert et le message de commit de l'agent. **Capturer une zone de 640 x 360 px à un DPR de 4** : c'est ce qui donne 2560 x 1440 px nets sans avoir à zoomer dans la page. |
 | `crazy-burger-menu.png` | Le menu avec un panier rempli, ou le panel admin. |
@@ -83,10 +94,39 @@ Ces images seront publiques, et le dépôt l'est aussi : une fois commitées, el
   par le texte de sa propre fiche.** C'est ce raisonnement qui a fait écarter « Règles métier » sur
   Maison Buna, alors que FlowDiff le porte, son accroche citant les remises croisées, la TVA du
   livre et l'éligibilité à la commande.
+- [ ] **Décisions produit : passer les 7 fiches de chaînes à objets titre + texte.** Aujourd'hui
+  `decisions` est un tableau de chaînes, et `ProductDecisions.tsx` les rend toutes à l'identique,
+  numéro et filet compris. Un intitulé court par décision les rendrait lisibles d'un coup d'œil.
+  Écarté de la PR de la fiche Agent service client parce qu'il faut réécrire une trentaine
+  d'entrées sur les 7 fiches.
 - [ ] **StoryPilot, page projet : l'enquête sur l'index Pinecone désynchronisé.** Index construit
   par un découpeur supprimé depuis, 21 vecteurs au lieu de 52, et 2 calibrations de seuil
   invalidées par cet écart. C'est la meilleure histoire technique du portfolio, et elle n'existe
   nulle part côté public.
+
+---
+
+## Apostrophes des fiches, PR séparée et plus tard
+
+5 fiches de `src/data/projects/` écrivent l'apostrophe droite, 104 au total : 25 dans
+`agentServiceClient.ts`, 23 dans `crazyBurger.ts`, 23 dans `kommit.ts`, 20 dans
+`automatisationQa.ts`, 13 dans `maisonBuna.ts`. `flowdiff.ts` et `storypilot.ts` sont en courbe.
+
+**Priorité : après les captures manquantes de `/projets`**, qui passent bien avant.
+
+3 conditions, décidées par Eden le 26/12/2026.
+
+1. **On convertit les 5 fichiers vers la courbe**, on ne ramène pas les 2 autres vers la droite.
+   La courbe est la forme correcte en typographie française. La droite est majoritaire parce que
+   personne ne l'a reprise, ce n'est pas une convention choisie.
+2. **La recherche de `/projets` normalise déjà les apostrophes, la conversion ne la cassera pas.**
+   Vérifié le 26 décembre 2026 par un test jetable sur `getWords` : un projet dont le texte porte
+   l'apostrophe courbe est bien trouvé par une recherche tapée avec l'apostrophe droite. La raison
+   est le `.replace(/[^\p{L}\p{N}]+/gu, ' ')` de `src/logic/projects/filter/filter.ts:107`, qui
+   remplace par une espace tout ce qui n'est ni lettre ni chiffre, dans la saisie comme dans le
+   texte des fiches. **À revérifier si cette ligne change.**
+3. **Cette PR ne touche que la forme des apostrophes.** Aucun autre changement de texte dans les
+   fiches.
 
 ---
 

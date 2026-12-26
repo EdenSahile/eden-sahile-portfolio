@@ -98,6 +98,12 @@ export default function ProjectDetailPage({ project, next }: ProjectDetailPagePr
             <p className="text-lead leading-[1.65] text-prose">{detail.role}</p>
           </div>
 
+          {detail.keyPoint ? (
+            <p className="border-t border-rule pt-[18px] font-display text-[24px] leading-[1.35] text-ink md:text-[28px]">
+              {detail.keyPoint}
+            </p>
+          ) : null}
+
           <div className="flex flex-col gap-[22px]">
             <h2 className={SECTION_HEADING}>{sections.decisions}</h2>
             <ProductDecisions decisions={detail.decisions} />
