@@ -92,28 +92,34 @@ if (markedOutsideData.length > 0) {
   )
 }
 
-// --- 2. Chaque image référencée existe sur le disque ------------------------
+// --- 2. Chaque fichier référencé existe sur le disque -----------------------
+//
+// Tout chemin absolu portant une extension, images et PDF confondus. Un fichier
+// manquant ne casse pas le build : il donne un lien mort ou une image absente en
+// production, sans que rien ne le signale.
+//
+// La recherche porte sur tout src/, et pas seulement sur les fiches projet :
+// src/data/career.ts cite le portrait de la page Parcours, et il échappait au
+// verrou. L'extension est lue sans tenir compte de la casse et jusqu'à
+// 6 caractères, sinon « .PNG » et « .webmanifest » passeraient au travers.
 
-const PROJECTS = join(SRC, 'data', 'projects')
 const missing = []
 const found = []
 
-if (existsSync(PROJECTS)) {
-  for (const file of walk(PROJECTS)) {
-    const content = readFileSync(file, 'utf8')
-    for (const match of content.matchAll(/['"`](\/images\/[^'"`]+)['"`]/g)) {
-      const ref = match[1]
-      const onDisk = join(PUBLIC, ref)
-      const exists = existsSync(onDisk) && statSync(onDisk).isFile()
-      ;(exists ? found : missing).push(`${ref}  (${relative(ROOT, file)})`)
-    }
+for (const file of walk(SRC)) {
+  const content = readFileSync(file, 'utf8')
+  for (const match of content.matchAll(/['"`](\/[^'"`\s]+\.[A-Za-z0-9]{2,6})['"`]/g)) {
+    const ref = match[1]
+    const onDisk = join(PUBLIC, ref)
+    const exists = existsSync(onDisk) && statSync(onDisk).isFile()
+    ;(exists ? found : missing).push(`${ref}  (${relative(ROOT, file)})`)
   }
 }
 
 const missingUnique = [...new Set(missing)]
 if (missingUnique.length > 0) {
   failures.push(
-    `${missingUnique.length} image(s) référencée(s) absente(s) de public/ :\n` +
+    `${missingUnique.length} fichier(s) référencé(s) absent(s) de public/ :\n` +
       missingUnique.map((m) => `      ${m}`).join('\n'),
   )
 }
@@ -123,7 +129,7 @@ if (missingUnique.length > 0) {
 if (failures.length === 0) {
   console.log(`✓ Verrou de publication : rien à signaler.`)
   console.log(
-    `  0 marqueur « ${MARKER} », ${new Set(found).size} image(s) référencée(s) présente(s).`,
+    `  0 marqueur « ${MARKER} », ${new Set(found).size} fichier(s) référencé(s) présent(s).`,
   )
   process.exit(0)
 }
