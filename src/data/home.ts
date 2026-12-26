@@ -5,14 +5,13 @@
 export const HOME = {
   /**
    * Les 4 blocs autour du titre, dans l'ordre de l'écran. La valeur reste une chaîne : les
-   * zéros de tête comptent, et « 50+ » s'affiche tel quel. Ne pas réordonner sans lire la
-   * coupe de HomePage.tsx, qui s'appuie sur cet ordre pour séparer les 2 « 04 ».
+   * zéros de tête comptent, et « 50+ » s'affiche tel quel.
    */
   stats: [
-    { value: '50+', caption: 'Règles métier modélisées sur un seul produit' },
-    { value: '04', caption: 'Démos en ligne, testables tout de suite' },
-    { value: '04', caption: "Ans d'IA dans mon travail quotidien" },
+    { value: '50+', caption: 'Règles métier modélisées dans un seul de mes produits' },
+    { value: '06', caption: 'Développeurs répartis sur 4 équipes et 4 périmètres' },
     { value: '07', caption: 'Projets conçus et construits' },
+    { value: '04', caption: 'Démos en ligne, testables tout de suite' },
   ],
   /** Le titre est coupé en 3 : la partie en italique et le point final sont en accent. */
   title: {
