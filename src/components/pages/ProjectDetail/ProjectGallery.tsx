@@ -13,14 +13,10 @@ type ProjectGalleryProps = {
 const PAIR_SIZES =
   '(min-width: 1200px) 807px, (min-width: 768px) calc(73.5vw - 75px), calc(147vw - 118px)'
 const FULL_WIDTH_SIZES = '(min-width: 1200px) 1235px, calc(110vw - 88px)'
-/**
- * Une image non recadrée est souvent en portrait. Au-delà de 700 px de large, elle dépasse la
- * hauteur d'un écran ; en dessous de 700, le texte qu'elle contient cesse d'être lisible.
- */
-// Les 700 px s'écrivent en toutes lettres des 2 côtés : Tailwind ne lit que le texte source,
-// une classe construite à l'exécution ne serait jamais générée.
+// Les 700 px sont écrits en toutes lettres : Tailwind ne lit que le texte source, une classe
+// construite à l'exécution ne serait jamais générée.
 const UNCROPPED_WIDTH = 'max-w-[700px]'
-const UNCROPPED_SIZES = '(min-width: 768px) 700px, 100vw'
+const UNCROPPED_SIZES = '(min-width: 768px) 700px, calc(100vw - 80px)'
 
 export default function ProjectGallery({ media }: ProjectGalleryProps) {
   const images = media.filter((item) => item.kind === 'image')

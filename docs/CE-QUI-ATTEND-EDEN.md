@@ -20,14 +20,12 @@ Ce qui change ce qu'un recruteur voit passe d'abord, et les 2 premiers points d�
 ## Ce qui est en attente
 
 - [ ] **Liste du contenu du Drive** : les documents réels que l'agent n8n consulte. Débloque le texte de la fiche Agent service client.
-- [ ] **6 fichiers à déposer.** Ils débloquent l'affichage des images sur `/projets`, et la galerie et le lien de la fiche Agent service client. Le détail de chacun est dans la section « Brief des captures » ci-dessous.
-  - `public/agent-service-client-carrousel.pdf`, **à la racine de `public/`**, pas dans `images/`
+- [ ] **4 fichiers à déposer.** Ils débloquent l'affichage des images sur `/projets` et la carte de la fiche Agent service client. Le détail de chacun est dans la section « Brief des captures » ci-dessous.
   - `public/images/agent-service-client-conversation.png`, pour la carte
-  - `public/images/agent-service-client-reponses.png`, pour la galerie
-  - `public/images/agent-service-client-statuts.png`, pour la galerie
   - `public/images/automatisation-qa-scenario.png`
   - `public/images/kommit-pr-ci.png`
   - `public/images/crazy-burger-menu.png`
+- [x] **Carrousel de l'agent et sa galerie, déposés le 26/12/2026** : `public/agent-service-client-carrousel.pdf`, plus `agent-service-client-reponses.png` et `agent-service-client-statuts.png`, exportées du PDF et affichées dans la galerie de la fiche.
 - [ ] **Automatisation QA** : choisir entre un schéma redessiné et une capture, et dire si la page 6 de `automatisation-qa-carrousel.pdf` reste en ligne.
 - [ ] **Export à jour du workflow n8n**, gardé hors du dépôt. Débloque la vérification de la stack de l'agent.
 - [x] **n8n Cloud ou auto-hébergé** : auto-hébergé, avec Docker. Répondu le 24/12/2026.
@@ -48,9 +46,9 @@ Les captures de **carte** sont en **PNG de 2560 x 1440 px**, soit le rapport 16/
 du bandeau en haut d'une fiche et de la vignette de l'accueil, qui recadrent tout le reste.
 
 Les 2 images de **galerie** de la fiche Agent service client sont des **pages exportées du
-carrousel**, donc en portrait. Elles gardent le format de leur fichier, sans recadrage. Leur
-largeur d'affichage reste à décider : elle dépend de la taille à laquelle le texte des réponses
-et du log redevient lisible.
+carrousel**, donc en portrait. Elles gardent le format de leur fichier, sans recadrage, et
+s'affichent à 700 px de large au-delà de 768 px : mesuré le 26/12/2026, c'est la largeur à
+partir de laquelle la bande de log se lit.
 
 Les captures brutes du canvas n8n sont abandonnées : les schémas du carrousel sont redessinés et
 légendés, donc plus lisibles.
@@ -61,10 +59,10 @@ Toutes se déposent dans `public/images/` sous le nom exact indiqué.
 
 | Fichier | Contenu attendu |
 |---|---|
-| `agent-service-client-carrousel.pdf` | Le carrousel LinkedIn de 13 pages, déposé **à la racine de `public/`**, comme `automatisation-qa-carrousel.pdf`. Il sert de lien « Voir le carrousel » sur la fiche, qui n'a ni démo ni dépôt publiables. |
+| ~~`agent-service-client-carrousel.pdf`~~ | **Déposé le 26/12/2026**, à la racine de `public/`. Il sert de lien « Voir le carrousel » sur la fiche, qui n'a ni démo ni dépôt publiables. |
 | `agent-service-client-conversation.png` | **Carte, donc 2560 x 1440 px.** Une conversation avec l'agent. Un canvas n8n réduit en vignette devient un amas d'icônes gris ; une conversation reste lisible, et elle montre ce que l'agent répond, ce qu'aucune capture de workflow ne fait. |
-| `agent-service-client-reponses.png` | **Galerie.** La page du carrousel qui compare la réponse normale et la réponse en cas d'échec, avec le log n8n de l'erreur en dessous. C'est elle qui prouve ce qu'affirme l'encart de la fiche, elle passe en premier. |
-| `agent-service-client-statuts.png` | **Galerie.** La page du carrousel qui schématise le sous-workflow et se termine sur les 4 statuts renvoyés à l'agent. Elle explique d'où vient la contrainte montrée par la précédente. |
+| ~~`agent-service-client-reponses.png`~~ | **Déposée le 26/12/2026**, exportée de la page 4 du PDF en 1400 x 1750 px. Elle compare la réponse normale et la réponse en cas d'échec, avec le log n8n en dessous. |
+| ~~`agent-service-client-statuts.png`~~ | **Déposée le 26/12/2026**, exportée de la page 10 du PDF en 1400 x 1750 px. Elle schématise le sous-workflow et se termine sur les 4 statuts renvoyés à l'agent. |
 | `automatisation-qa-scenario.png` | Au choix d'Eden : la capture du scénario Make, ou un schéma qu'elle redessine. Si c'est un schéma : 260 px de marge à droite, et des textes d'au moins 100 px de haut pour rester lisibles une fois l'image réduite. |
 | `kommit-pr-ci.png` | Cadrage serré sur les contrôles GitHub repassés au vert et le message de commit de l'agent. **Capturer une zone de 640 x 360 px à un DPR de 4** : c'est ce qui donne 2560 x 1440 px nets sans avoir à zoomer dans la page. |
 | `crazy-burger-menu.png` | Le menu avec un panier rempli, ou le panel admin. |

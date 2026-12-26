@@ -25,19 +25,14 @@ export type ProjectLink = {
   url: string
 }
 
+/** Affichée sous l'image. L'alt reste le texte alternatif, lui ne s'affiche pas. */
+type ProjectImageBase = { kind: 'image'; src: string; alt: string; caption?: string }
+
 export type ProjectMedia =
-  | {
-      kind: 'image'
-      src: string
-      alt: string
-      /** Affichée sous l'image. L'alt reste le texte alternatif, lui ne s'affiche pas. */
-      caption?: string
-      /** Prend la ligne entière, à son propre format. Pour une capture large, qu'un recadrage amputerait. */
-      isUncropped?: boolean
-      /** Dimensions réelles du fichier. À donner avec isUncropped, sinon la place réservée est fausse et la page saute au chargement. */
-      width?: number
-      height?: number
-    }
+  | (ProjectImageBase & { isUncropped?: false; width?: never; height?: never })
+  // Une image non recadrée garde son format, donc elle doit donner ses dimensions réelles :
+  // sans elles, la place réservée est fausse et la page saute au chargement.
+  | (ProjectImageBase & { isUncropped: true; width: number; height: number })
   | { kind: 'video'; videoId: string; poster: string; title: string }
 
 export type ProjectDetail = {
