@@ -13,18 +13,18 @@ Ce dépôt est public : ne rien écrire ici de privé (export n8n, adresses, nom
 
 Ce qui change ce qu'un recruteur voit passe d'abord, et les 2 premiers points dépendent du travail d'Eden :
 
-1. **Les 4 captures** : rien ne s'affiche sur `/projets` tant qu'elles ne sont pas déposées.
+1. **Les captures de carte** : rien ne s'affiche sur `/projets` tant qu'elles ne sont pas déposées. Crazy Burger est faite le 27/12/2026, il en reste 3.
 2. **Les textes de la fiche Agent service client**, avec la liste du Drive qui les débloque.
 3. **Les correspondances partielles de la recherche (option B)** : reportée. C'est le moins utile de ce qui reste, une recherche sur 7 projets. À ne reprendre qu'une fois les 2 points ci-dessus faits.
 
 ## Ce qui est en attente
 
 - [ ] **Liste du contenu du Drive** : les documents réels que l'agent n8n consulte. Débloque le texte de la fiche Agent service client.
-- [ ] **4 fichiers à déposer.** Ils débloquent l'affichage des images sur `/projets` et la carte de la fiche Agent service client. Le détail de chacun est dans la section « Brief des captures » ci-dessous.
+- [ ] **3 fichiers à déposer.** Ils débloquent l'affichage des images sur `/projets` et la carte de la fiche Agent service client. Le détail de chacun est dans la section « Brief des captures » ci-dessous.
   - `public/images/agent-service-client-conversation.png`, pour la carte
   - `public/images/automatisation-qa-scenario.png`
-  - `public/images/kommit-pr-ci.png`
-  - `public/images/crazy-burger-menu.png`
+  - `public/images/kommit-accueil.png`
+- [x] **`public/images/crazy-burger-menu.png`, déposée le 27/12/2026** en 2576 x 1435 px, et posée en `cardImage` sur la fiche Crazy Burger.
 - [x] **Carrousel de l'agent et sa galerie, déposés le 26/12/2026** : `public/agent-service-client-carrousel.pdf`, plus `agent-service-client-reponses.png` et `agent-service-client-statuts.png`, exportées du PDF et affichées dans la galerie de la fiche.
 - [ ] **Automatisation QA** : choisir entre un schéma redessiné et une capture, et dire si la page 6 de `automatisation-qa-carrousel.pdf` reste en ligne.
 - [ ] **Export à jour du workflow n8n**, gardé hors du dépôt. Débloque la vérification de la stack de l'agent.
@@ -64,8 +64,8 @@ Toutes se déposent dans `public/images/` sous le nom exact indiqué.
 | ~~`agent-service-client-reponses.png`~~ | **Déposée le 26/12/2026**, exportée de la page 4 du PDF en 1400 x 1750 px. Elle compare la réponse normale et la réponse en cas d'échec, avec le log n8n en dessous. |
 | ~~`agent-service-client-statuts.png`~~ | **Déposée le 26/12/2026**, exportée de la page 10 du PDF en 1400 x 1750 px. Elle schématise le sous-workflow et se termine sur les 4 statuts renvoyés à l'agent. |
 | `automatisation-qa-scenario.png` | Au choix d'Eden : la capture du scénario Make, ou un schéma qu'elle redessine. Si c'est un schéma : 260 px de marge à droite, et des textes d'au moins 100 px de haut pour rester lisibles une fois l'image réduite. |
-| `kommit-pr-ci.png` | Cadrage serré sur les contrôles GitHub repassés au vert et le message de commit de l'agent. **Capturer une zone de 640 x 360 px à un DPR de 4** : c'est ce qui donne 2560 x 1440 px nets sans avoir à zoomer dans la page. |
-| `crazy-burger-menu.png` | Le menu avec un panier rempli, ou le panel admin. |
+| `kommit-accueil.png` | **Carte, donc 2560 x 1440 px.** La page d'accueil du produit, fenêtre redimensionnée en 16/9 pour que le contenu remplisse le cadre. **Remplace `kommit-pr-ci.png`, décidé le 27/12/2026** : l'ancienne entrée demandait les contrôles verts de la CI, donc la chaîne d'agents, configurée par le formateur d'Eden et qu'elle ne revendique pas. La page du produit est plus honnête et plus lisible pour un recruteur. |
+| ~~`crazy-burger-menu.png`~~ | **Déposée le 27/12/2026** en 2576 x 1435 px, le menu en mode connecté. Les 2 états demandés à l'origine, panier rempli ou panel admin, sont abandonnés : à la taille d'une vignette l'état du panier est invisible, et le menu représente bien l'application. |
 
 **Confidentialité, à vérifier sur chaque image avant de la déposer**
 
@@ -77,7 +77,7 @@ Ces images seront publiques, et le dépôt l'est aussi : une fois commitées, el
 - Attention aux éléments périphériques de l'écran : onglets du navigateur, barre de favoris, notifications, nom de session, barre latérale d'un outil interne.
 - Cas particulier d'`automatisation-qa-scenario.png` : Make est un outil interne d'un poste précédent, c'est la raison du choix à trancher entre capture et schéma redessiné. Même question pour la page 6 de `automatisation-qa-carrousel.pdf`, déjà en ligne, où seuls des noms de colonnes génériques sont visibles.
 
-**Ce que Claude fera ensuite, une fois les 4 images déposées** (PR séparée, §1 de `docs/MISE-EN-ROUTE.md`) : ajouter `cardImage` aux 4 projets puis le rendre obligatoire dans `src/types/project.ts`, afficher l'image dans `ProjectRow.tsx` en 16/10 sur 200 px de large et pleine largeur sous 768 px, écrire une description propre à chaque image, et mettre à jour les §1 et §7 de la doc.
+**Ce que Claude fera ensuite, une fois les images restantes déposées** (PR séparée, §1 de `docs/MISE-EN-ROUTE.md`) : ajouter `cardImage` aux 4 projets puis le rendre obligatoire dans `src/types/project.ts`, afficher l'image dans `ProjectRow.tsx` en 16/10 sur 200 px de large et pleine largeur sous 768 px, écrire une description propre à chaque image, et mettre à jour les §1 et §7 de la doc.
 
 ---
 
@@ -143,3 +143,13 @@ tranché par Eden.
   console signale que cette image est la plus grande affichée au chargement (LCP) et suggère
   `loading="eager"`. Décision d'Eden le 26/12/2026 : on ne la corrige pas, son Lighthouse mobile
   est à 100 et l'avertissement ne coûte rien de mesurable. Il n'apparaît qu'en développement.
+
+---
+
+## Chantier à part, pas dans la PR des captures
+
+- [ ] **`pnpm typecheck` n'existe pas.** `.claude/rules/pnpm.md:8` le donne en exemple de script à
+  lancer, mais le `package.json` n'a que `dev`, `build`, `start`, `lint`, `check:publication`,
+  `format`, `format:check` et `test`. Relevé le 27/12/2026 en passant les contrôles de la PR de la
+  capture Crazy Burger. 2 issues possibles : ajouter le script (`tsc --noEmit`), ou retirer
+  l'exemple de la règle. À trancher dans sa propre PR.
