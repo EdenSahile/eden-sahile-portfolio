@@ -8,6 +8,7 @@ const automatisationQa: Project = {
   tags: ['Automatisation'],
   buildApproach: 'Construit moi-même en no-code avec Make.',
   links: [{ kind: 'other', label: 'Voir le schéma', url: '/automatisation-qa-carrousel.pdf' }],
+  cardImage: '/images/automatisation-qa-scenario.png',
   detail: {
     tagline:
       "Une automatisation qui fait franchir aux bugs la frontière entre mon tableur de test et le board de l'équipe de développement, sans ressaisie.",
@@ -28,7 +29,28 @@ const automatisationQa: Project = {
     outcome:
       "Plus aucune double saisie manuelle. Les tests en échec passent du Sheet à Trello automatiquement, avec titre, description et étiquettes générés depuis les colonnes du tableur. Les bugs arrivent sur le board de l'équipe sans transcription humaine, donc sans perte ni doublon.",
     stack: ['Google Sheets', 'Make (no-code)', 'Trello'],
-    media: [],
+    media: [
+      {
+        kind: 'image',
+        src: '/images/automatisation-qa-filtre.png',
+        alt: 'Le filtre « Seulement KO » du scénario Make et ses 3 conditions',
+        caption:
+          "Trois conditions pour qu'une carte soit créée : le test est en échec, aucune carte ne lui est encore rattachée, et la ligne n'a pas déjà été traitée. C'est ce qui rend le scénario rejouable sans produire de doublon.",
+        isUncropped: true,
+        width: 1436,
+        height: 1420,
+      },
+      {
+        kind: 'image',
+        src: '/images/automatisation-qa-description.png',
+        alt: 'Le corps de la carte Trello, composé à partir des colonnes du tableur',
+        caption:
+          'Les colonnes du tableur sont réinjectées dans le corps de la carte : identifiant, zone, catégorie et titre en en-tête, puis le comportement attendu face au comportement observé.',
+        isUncropped: true,
+        width: 1330,
+        height: 1366,
+      },
+    ],
   },
 }
 
