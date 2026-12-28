@@ -43,6 +43,10 @@ yarn-error.log*
 # Notes de session : lues une fois puis périmées, rien à versionner
 handoffs/
 
+# Ce qui attend Eden : liste de travail purgée de l'historique le 28/12/2026.
+# Le fichier reste en local, il ne revient pas dans le dépôt public.
+docs/CE-QUI-ATTEND-EDEN.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
