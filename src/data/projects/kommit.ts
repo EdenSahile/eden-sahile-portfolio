@@ -8,6 +8,7 @@ const kommit: Project = {
   tags: ['Full stack'],
   buildApproach: 'Conçu et piloté avec Claude Code.',
   links: [],
+  cardImage: '/images/kommit-accueil.png',
   detail: {
     tagline:
       "Une application de daily standup développée avec Claude Code, dont le vrai sujet est la chaîne d'agents, de règles et de garde-fous qui la construit.",
@@ -45,7 +46,18 @@ const kommit: Project = {
     ],
     stackNote:
       'Deux dépôts distincts, déployés séparément : React et shadcn/ui sur Vercel, Express et Prisma sur Render.',
-    media: [],
+    media: [
+      {
+        kind: 'image',
+        src: '/images/kommit-resume.png',
+        alt: "Le résumé d'un daily produit par l'assistant, en 3 parties : hier, blocages, à venir",
+        caption:
+          "Le daily écrit au fil de l'eau ressort en résumé structuré : ce qui a été fait, ce qui bloque, ce qui vient. Au second plan, le calendrier de l'année marque le jour renseigné.",
+        isUncropped: true,
+        width: 1400,
+        height: 1132,
+      },
+    ],
   },
 }
 
