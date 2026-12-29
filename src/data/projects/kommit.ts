@@ -50,9 +50,9 @@ const kommit: Project = {
       {
         kind: 'image',
         src: '/images/kommit-resume.png',
-        alt: "Le résumé d'un daily produit par l'assistant, en 3 parties : hier, blocages, à venir",
+        alt: "Maquette de l'écran de daily de Kommit, avec un résumé structuré et un calendrier de l'année",
         caption:
-          "Le daily écrit au fil de l'eau ressort en résumé structuré : ce qui a été fait, ce qui bloque, ce qui vient. Au second plan, le calendrier de l'année marque le jour renseigné.",
+          "Maquette de l'écran de daily : le texte écrit au fil de l'eau ressortirait en résumé structuré, ce qui a été fait, ce qui bloque, ce qui vient.",
         isUncropped: true,
         width: 1400,
         height: 1132,
