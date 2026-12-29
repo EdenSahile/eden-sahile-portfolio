@@ -27,7 +27,7 @@ const maisonBuna: Project = {
     decisions: [
       'Séparer le dépôt de démonstration du dépôt de production. La version publique ne contient que des données fictives et affiche une bannière DÉMO, pendant que les données réelles de la cliente restent dans un dépôt privé et figé. Montrer mon travail ne devait pas exposer le sien.',
       "Couper le déploiement automatique sur l'hébergement. Une fusion ne part pas en ligne toute seule : sur un service qu'une cliente utilise, la mise en production est une décision, pas une conséquence.",
-      "Maintenir la démonstration éveillée par un appel régulier. L'hébergement gratuit met le service en veille après une période d'inactivité, et un visiteur qui attend cinquante secondes devant une page blanche en conclut que l'outil ne marche pas.",
+      "Réveiller la démonstration pour épargner au visiteur l'attente de démarrage coûte des heures prises sur une allocation mensuelle partagée, dont l'épuisement suspend tous les services du compte. Je suis passée d'une surveillance continue à un réveil limité aux heures de visite.",
       "Générer le PDF côté serveur plutôt que dans le navigateur, pour que le devis reçu soit identique quel que soit le poste qui l'a demandé.",
     ],
     outcome:
