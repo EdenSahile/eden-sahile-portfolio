@@ -7,7 +7,19 @@ const kommit: Project = {
     'Un outil de daily standup, prétexte à construire une chaîne de développement agentique.',
   tags: ['Full stack'],
   buildApproach: 'Conçu et piloté avec Claude Code.',
-  links: [],
+  links: [
+    { kind: 'demo', label: 'Voir la démo', url: 'https://kommit-frontend-eden-dev.vercel.app/' },
+    {
+      kind: 'repo',
+      label: 'Dépôt frontend',
+      url: 'https://github.com/EdenSahile/kommit-frontend-solo',
+    },
+    {
+      kind: 'repo',
+      label: 'Dépôt backend',
+      url: 'https://github.com/EdenSahile/kommit-backend-solo',
+    },
+  ],
   cardImage: '/images/kommit-accueil.png',
   detail: {
     tagline:
