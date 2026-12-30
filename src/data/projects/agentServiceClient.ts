@@ -10,6 +10,7 @@ const agentServiceClient: Project = {
   links: [
     { kind: 'other', label: 'Voir le carrousel', url: '/agent-service-client-carrousel.pdf' },
   ],
+  cardImage: '/images/agent-service-client-conversation.png',
   detail: {
     tagline:
       "Un agent de service client construit dans n8n pour une entreprise fictive, La Petite Échappée : il répond aux clients, comprend leur demande et la transmet à l'équipe.",
