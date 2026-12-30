@@ -37,7 +37,7 @@ export const HOME = {
   contact: {
     heading: 'Parlons de votre produit.',
     intro:
-      'Un besoin à cadrer, un prototype à construire, un poste à pourvoir : écrivez-moi, je réponds sous 48 heures.',
+      'Un besoin à cadrer, un prototype à construire, un poste à pourvoir : écrivez-moi, je réponds sous 24 heures maximum.',
     linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/edensahile' },
     fields: {
       // Prénom et nom n'ont pas d'indication : le libellé au-dessus dit déjà quoi saisir,
@@ -53,7 +53,7 @@ export const HOME = {
     },
     submitLabel: 'Envoyer',
     sendingLabel: 'Envoi en cours…',
-    successMessage: 'Message envoyé. Je réponds sous 48 heures.',
+    successMessage: 'Message envoyé. Je vous réponds sous 24 heures maximum.',
     errorMessage: "L'envoi a échoué. Réessaie plus tard.",
   },
 } as const
