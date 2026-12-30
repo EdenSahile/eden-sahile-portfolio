@@ -144,7 +144,16 @@ export default function ContactForm() {
         </button>
         {status === 'failed' ? (
           <p role="alert" className="text-meta text-accent">
-            {HOME.contact.errorMessage}
+            {HOME.contact.errorMessage.lead}
+            <a
+              href={HOME.contact.linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              {HOME.contact.errorMessage.linkLabel}
+            </a>
+            {HOME.contact.errorMessage.tail}
           </p>
         ) : null}
       </div>

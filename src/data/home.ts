@@ -54,6 +54,11 @@ export const HOME = {
     submitLabel: 'Envoyer',
     sendingLabel: 'Envoi en cours…',
     successMessage: 'Message envoyé. Je vous réponds sous 24 heures maximum.',
-    errorMessage: "L'envoi a échoué. Réessaie plus tard.",
+    /** Coupé en 3 : « LinkedIn » est un lien, et le site ne publie pas d'adresse email. */
+    errorMessage: {
+      lead: "L'envoi a échoué. Réessayez plus tard, ou écrivez-moi sur ",
+      linkLabel: 'LinkedIn',
+      tail: '.',
+    },
   },
 } as const
