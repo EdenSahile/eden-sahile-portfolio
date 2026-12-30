@@ -43,14 +43,6 @@ export const EXPERIENCES: readonly Experience[] = [
       "Chef de projet pour la création et diffusion d'un catalogue éditorial de 400 pages destiné aux libraires France et international.\n\nPILOTAGE STRATÉGIQUE\n• Mise en place des opérations commerciales en collaboration avec le PDG et les Directeurs Commerciaux\n\nRESPONSABLE DU RESPECT DES ÉCHÉANCES\n• Coordination interservices : travailler en collaboration avec les différents départements pour s'assurer que toutes les informations et éléments requis sont préparés et envoyés aux distributeurs dans les délais impartis\n• Suivre le calendrier des échéances et mettre en place des rappels pour garantir le respect des délais\n\nPRÉPARATION DES RÉUNIONS DE REPRÉSENTANTS\n• Élaboration des bons de commande : créer et suivre les bons de commande pour les produits à présenter lors des réunions\n• S'assurer que les informations sont précises et à jour\n• Gestion du matériel commercial : préparer et organiser le matériel promotionnel nécessaire pour les réunions, y compris les plaquettes, les PLV et autres supports\n• Vérifier que tout le matériel est disponible et en bon état avant les réunions\n\nMANAGEMENT\n• Gestion du chargé de référencement web et de l'affiliation FNAC : superviser et encadrer le chargé de référencement web pour optimiser la visibilité en ligne des produits\n• Évaluer les performances des campagnes d'affiliation FNAC et proposer des améliorations\n\nÉCHANGES AVEC LES PRESTATAIRES\n• Collaboration avec les graphistes : entretenir des échanges réguliers pour discuter de la création de supports de communication tels que les bons de commande, la PLV et les catalogues\n• S'assurer que les créations graphiques répondent aux besoins de l'entreprise et respectent l'identité visuelle de la marque\n• Participer aux réunions de suivi pour discuter des avancements et des ajustements nécessaires",
   },
   {
-    period: 'Avr. → nov. 2019',
-    company: 'Pause professionnelle',
-    title: 'Réalisation de projet personnel',
-    contractAndPlace: 'Morsang-sur-Orge',
-    description:
-      "Formation à l'entrepreneuriat (Activ'Créa) et apprentissage du développement web.",
-  },
-  {
     period: 'Mars 2018 → mars 2019',
     company: 'Média-Participations',
     title: 'Chargée de Marketing Digital & UX Design',
