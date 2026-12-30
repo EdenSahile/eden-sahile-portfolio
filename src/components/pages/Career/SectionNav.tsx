@@ -62,7 +62,7 @@ export default function SectionNav() {
   }, [])
 
   return (
-    <div ref={navRef} className="sticky top-0 z-40 border-b border-rule bg-canvas">
+    <div ref={navRef} className="sticky top-0 z-40 bg-canvas">
       <nav
         aria-label="Sections de la page"
         className="mx-auto flex max-w-[1200px] flex-wrap gap-[12px] px-gutter pt-[14px] pb-[13px]"
