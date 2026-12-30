@@ -11,7 +11,7 @@ export const HOME = {
     { value: '50+', caption: 'Règles métier modélisées dans un seul de mes produits' },
     { value: '06', caption: 'Développeurs répartis sur 4 équipes et 4 périmètres' },
     { value: '07', caption: 'Projets conçus et construits' },
-    { value: '04', caption: 'Démos en ligne, testables tout de suite' },
+    { value: '05', caption: 'Démos en ligne, testables tout de suite' },
   ],
   /** Le titre est coupé en 3 : la partie en italique et le point final sont en accent. */
   title: {
@@ -19,8 +19,11 @@ export const HOME = {
     emphasis: 'en produit IA qui tourne',
     period: '.',
   },
-  subtitle:
-    "AI Product Builder et Product Owner. Plus d'allers-retours entre la personne qui définit et celle qui construit.",
+  /** Les 2 phrases sont séparées : la seconde passe à la ligne, quelle que soit la largeur. */
+  subtitle: {
+    role: 'AI Product Builder et Product Owner.',
+    claim: "Plus d'allers-retours entre la personne qui définit et celle qui construit.",
+  },
   ctas: [
     { label: 'Voir mes projets', href: '/projets', variant: 'solid' },
     { label: 'Mon parcours', href: '/parcours', variant: 'outline' },

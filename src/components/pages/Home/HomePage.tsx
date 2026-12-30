@@ -35,7 +35,9 @@ export default function HomePage() {
               as="p"
               className="max-w-[50ch] text-lead leading-[1.65] text-muted"
             >
-              {HOME.subtitle}
+              {HOME.subtitle.role}
+              <br />
+              {HOME.subtitle.claim}
             </HeroLayer>
             <HeroLayer layer="ctas" className="flex flex-wrap justify-center gap-[14px] pt-[4px]">
               {HOME.ctas.map((cta) => (
