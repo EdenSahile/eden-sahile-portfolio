@@ -94,7 +94,7 @@ export const EXPERIENCES: readonly Experience[] = [
     period: 'Mars 2010 → nov. 2011',
     company: 'Dilisco',
     title: 'Chargée Relations Libraires',
-    contractAndPlace: 'Ivry-sur-Seine',
+    contractAndPlace: 'CDI · Ivry-sur-Seine',
     description:
       "• Accueil des libraires et des coursiers au comptoir de vente\n• Transmission d'informations sur les ouvrages (reports de parution, départ d'un éditeur, prix, auteur, etc.)\n• Préparation, saisie, facturation et encaissement des commandes\n• Gestion des stocks\n• Réalisation d'inventaires",
   },
@@ -102,7 +102,7 @@ export const EXPERIENCES: readonly Experience[] = [
     period: 'Juin 2007 → févr. 2010',
     company: 'Dilisco',
     title: 'Chargée Relations Éditeurs',
-    contractAndPlace: 'Ivry-sur-Seine',
+    contractAndPlace: 'CDI · Ivry-sur-Seine',
     description:
       '• Réception des matrices par éditeur et création des nouveautés (AS400)\n• Mise à jour des titres (prix, date de parution, changement de titre, etc.)\n• Saisie des commandes et suivi des livraisons',
   },
