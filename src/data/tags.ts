@@ -7,7 +7,6 @@ export const PROJECT_TAGS: readonly ProjectTag[] = [
   'RAG',
   'Automatisation',
   'Règles métier',
-  'Full stack',
   'B2B',
   'Mission client',
   'Code manuel',

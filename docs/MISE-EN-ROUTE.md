@@ -154,7 +154,7 @@ qu'il sépare. Sinon l'œil découpe le bloc au lieu de voir la séparation.
 - **La stack s'affiche sur chaque ligne**, sous les tags : elle est cherchable, donc visible.
 - **Filtre par tag**, sélection unique, valeurs : Tous, puis **les seuls tags portés par un
   projet présent**, dans l'ordre de déclaration de `src/data/tags.ts` : Produit IA, Agent IA,
-  RAG, Automatisation, Full stack, B2B, Mission client, Code manuel. `PROJECT_TAGS` donne
+  RAG, Automatisation, B2B, Mission client, Code manuel. `PROJECT_TAGS` donne
   l'ordre, pas la liste. Le tag actif est en aplat citron, les autres en contour. **Hauteur
   minimale 44 px** sur chaque puce. Aucun projet n'est sans tag, et **une puce qui ne renvoie
   rien est un défaut** : c'est la raison même pour laquelle les puces se déduisent des projets.

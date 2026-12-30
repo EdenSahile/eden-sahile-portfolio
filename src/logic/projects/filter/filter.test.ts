@@ -127,7 +127,7 @@ test.each([
 
 // « no » est le début de « Node » et « code » celui de « Code » : sans l'exception sur les mots de 1 ou 2 lettres, chercher le no-code afficherait des projets codés.
 test('« no code » ne trouve pas un projet qui cite Node.js et Claude Code', () => {
-  const codedProject = makeProject('Codé', ['Full stack'], { stack: ['Node.js', 'Claude Code'] })
+  const codedProject = makeProject('Codé', ['Code manuel'], { stack: ['Node.js', 'Claude Code'] })
 
   expect(filterProjects([codedProject], { search: 'no code', tag: null })).toEqual([])
 })
@@ -150,7 +150,9 @@ test('plusieurs mots doivent tous être présents, dans des champs différents o
 test.each(['React/TypeScript', 'react,typescript', 'React, TypeScript', 'react;typescript'])(
   '« %s » cherche les 2 mots, comme avec une espace',
   (search) => {
-    const kommit = makeProject('Kommit', ['Full stack'], { stack: ['React', 'Vite', 'TypeScript'] })
+    const kommit = makeProject('Kommit', ['Automatisation'], {
+      stack: ['React', 'Vite', 'TypeScript'],
+    })
     const maisonBuna = makeProject('Maison Buna', ['B2B'], { stack: ['React', 'Vite'] })
 
     expect(filterProjects([kommit, maisonBuna], { search, tag: null })).toEqual([kommit])
@@ -165,7 +167,7 @@ test.each([
   'n8n (no-code)',
   'RAG alimenté depuis Google Drive',
 ])('un projet est trouvé par « %s », écrit comme dans sa stack', (tool) => {
-  const projectWithTool = makeProject('Outillé', ['Full stack'], { stack: ['Vite', tool] })
+  const projectWithTool = makeProject('Outillé', ['Code manuel'], { stack: ['Vite', tool] })
 
   expect(filterProjects([projectWithTool], { search: tool, tag: null })).toEqual([projectWithTool])
 })
@@ -182,7 +184,6 @@ test.each([
   ['nextjs', 'NextJS', 'Next.js'],
   ['nodejs', 'NodeJS', 'Node.js'],
   ['shadcnui', 'shadcnui', 'shadcn/ui'],
-  ['fullstack', 'fullstack', 'Full stack'],
   ['no code', 'no code Zod', 'Make (no-code)'],
   ['agents ia', 'Agents IA', 'Agent IA'],
   ['po', 'PO', 'Product ownership'],
