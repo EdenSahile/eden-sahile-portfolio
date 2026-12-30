@@ -967,7 +967,7 @@ Le compteur et les messages sans résultat portent `role="status"`, qui demande 
 
 ### L'état vide de `/projets` s'affiche pendant la frappe
 
-**Reporté le 25/12/2026, pas impossible.** Une équivalence ne s'applique qu'au mot complet. En tapant « fullstack », la recherche ne trouve rien de « fulls » à « fullstac », puis retrouve ses 2 projets. Même effet sur « nextj », « nodej » et « shadcnu ». L'écran vide apparaît, et un lecteur d'écran peut annoncer « 0 sur 7 » alors que le visiteur n'a pas fini d'écrire.
+**Reporté le 25/12/2026, pas impossible.** Une équivalence ne s'applique qu'au mot complet. En tapant « reactjs », la recherche affiche 5 projets jusqu'à « react », n'en trouve plus aucun à « reactj », puis retrouve ses 5 projets. Même effet sur « vitej », « nodej » et « shadcnu ». L'écran vide apparaît, et un lecteur d'écran peut annoncer « 0 sur 7 » alors que le visiteur n'a pas fini d'écrire.
 
 **À faire** : attendre un court instant sans frappe avant d'afficher et d'annoncer le résultat. C'est un choix d'affichage, dans `ProjectFilters.tsx` : la recherche elle-même ne change pas. Il réglerait aussi « react.j », qui affiche 3 projets au lieu de 4 le temps d'une lettre.
 
