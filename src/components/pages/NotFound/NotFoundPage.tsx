@@ -1,4 +1,5 @@
 import ButtonLink from '@/components/ui/ButtonLink'
+import ContactCall from '@/components/ui/ContactCall'
 import { NOT_FOUND } from '@/data/notFound'
 
 export default function NotFoundPage() {
@@ -17,6 +18,8 @@ export default function NotFoundPage() {
           ))}
         </div>
       </section>
+
+      <ContactCall />
     </main>
   )
 }
