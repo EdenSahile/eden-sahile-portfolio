@@ -41,8 +41,6 @@ const EQUIVALENCES: readonly (readonly [written: string, meant: string])[] = [
   ['nodejs', 'node js'],
   // Les fiches écrivent « shadcn/ui », lu en 2 mots.
   ['shadcnui', 'shadcn ui'],
-  // Le tag s'écrit « Full stack », les annonces écrivent souvent « fullstack ».
-  ['fullstack', 'full stack'],
   // Les fiches écrivent « no-code », lu « nocode » : « no code Make » ne le trouverait pas.
   ['no code', 'nocode'],
   // Le tag s'écrit « Agent IA », au singulier : le pluriel ne le trouverait pas.

@@ -5,7 +5,7 @@ const kommit: Project = {
   name: 'Kommit',
   cardTagline:
     'Un outil de daily standup, prétexte à construire une chaîne de développement agentique.',
-  tags: ['Full stack'],
+  tags: ['Agent IA', 'Automatisation'],
   buildApproach: 'Conçu et piloté avec Claude Code.',
   links: [
     { kind: 'demo', label: 'Voir la démo', url: 'https://kommit-frontend-eden-dev.vercel.app/' },
