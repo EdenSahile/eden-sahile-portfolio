@@ -98,20 +98,4 @@ export const EXPERIENCES: readonly Experience[] = [
     description:
       '• Réception des matrices par éditeur et création des nouveautés (AS400)\n• Mise à jour des titres (prix, date de parution, changement de titre, etc.)\n• Saisie des commandes et suivi des livraisons',
   },
-  {
-    period: 'Mars 2006 → avr. 2007',
-    company: 'Mobilier de France',
-    title: 'Assistante Achat',
-    contractAndPlace: 'CDD · Créteil',
-    description:
-      '• Création des produits et changement de prix dans le logiciel interne\n• Préparation des réunions (fiches de présentation des produits, statistiques, etc.)\n• Mise à jour des documentations\n• Relations avec les fournisseurs (demandes de chiffres, dimensions, prix, descriptifs, etc.)\n• Travaux divers pour mon responsable (graphique, publipostages, tableaux croisés dynamiques)',
-  },
-  {
-    period: 'Janv. 2002 → déc. 2005',
-    company: 'Laboratoire G GAM',
-    title: 'Attachée Service Clients',
-    contractAndPlace: 'CDI · Créteil',
-    description:
-      'Vente de médicaments génériques aux pharmaciens.\n\n• Maîtrise du traitement des litiges reçus par téléphone ou par fax\n• Inscription des clients sur notre intranet\n• Saisie des commandes et suivi des livraisons\n• Organisation des déplacements, réunions et séminaires (15 délégués pharmaceutiques)\n• Gestion de certains dossiers délégués par mon responsable, tels que des documents comptables et la régularisation des avoirs non payés\n• Gestion des avoirs sur commandes (relance des clients, confirmation de paiement)\n• Réservation des taxis, hôtels et salles de réunion',
-  },
 ]
