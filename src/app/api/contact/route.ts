@@ -18,6 +18,11 @@ function readFields(body: Record<string, unknown>): ContactFields {
   }
 }
 
+/**
+ * Les messages d'erreur renvoyés ici ne sont jamais affichés : ContactForm ne lit que le
+ * statut HTTP et montre son propre texte. Ils disent donc ce que le serveur a constaté, et
+ * ne recopient pas celui du site, qui se désynchroniserait au premier changement de ton.
+ */
 export async function POST(request: Request) {
   let body: Record<string, unknown>
   try {
@@ -52,10 +57,7 @@ export async function POST(request: Request) {
 
     // Les noms manquants, jamais les valeurs présentes.
     console.error(`[contact] Envoi impossible, variables absentes : ${missing.join(', ')}`)
-    return Response.json(
-      { error: "L'envoi est momentanément indisponible. Réessaie plus tard." },
-      { status: 503 },
-    )
+    return Response.json({ error: "Configuration incomplète du service d'envoi." }, { status: 503 })
   }
 
   let response: Response
@@ -77,12 +79,12 @@ export async function POST(request: Request) {
     })
   } catch {
     console.error('[contact] Brevo injoignable.')
-    return Response.json({ error: "L'envoi a échoué. Réessaie plus tard." }, { status: 502 })
+    return Response.json({ error: "Service d'envoi injoignable." }, { status: 502 })
   }
 
   if (!response.ok) {
     console.error(`[contact] Brevo a refusé l'envoi, statut ${response.status}.`)
-    return Response.json({ error: "L'envoi a échoué. Réessaie plus tard." }, { status: 502 })
+    return Response.json({ error: "Service d'envoi en erreur." }, { status: 502 })
   }
 
   return Response.json({ ok: true })
