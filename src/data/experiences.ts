@@ -78,7 +78,7 @@ export const EXPERIENCES: readonly Experience[] = [
     period: 'Juil. 2015 → mai 2016',
     company: 'CGI Immobilier',
     title: 'Chargée de Communication Web et Print',
-    contractAndPlace: "Stage · CDD, 1ʳᵉ reprise d'études · Paris",
+    contractAndPlace: "CDD · Stage, 1ʳᵉ reprise d'études · Paris",
     description:
       "BTS Assistant de Manager, reprise d'études (Fongecif).\n\n• Création de supports de communication (brochures, plaquettes, etc.)\n• Création et animation de la page Facebook de l'agence\n• Mise à jour du site web\n• Traduction de documents en anglais\n• Mise en conformité de l'entreprise avec les affichages obligatoires\n• Veille informationnelle\n• Accueil physique et téléphonique des locataires, acheteurs et vendeurs (français et étrangers)\n• Prospection sur le web (PAP, Le Bon Coin, etc.)",
   },
