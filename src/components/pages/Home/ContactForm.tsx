@@ -66,7 +66,6 @@ export default function ContactForm() {
           id="prenom"
           className="flex-[1_1_200px]"
           label={labels.firstName.label}
-          placeholder={labels.firstName.placeholder}
           value={fields.firstName}
           error={errors.firstName}
           onChange={update('firstName')}
@@ -75,7 +74,6 @@ export default function ContactForm() {
           id="nom"
           className="flex-[1_1_200px]"
           label={labels.lastName.label}
-          placeholder={labels.lastName.placeholder}
           value={fields.lastName}
           error={errors.lastName}
           onChange={update('lastName')}

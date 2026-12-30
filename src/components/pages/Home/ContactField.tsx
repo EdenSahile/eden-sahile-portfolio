@@ -6,7 +6,8 @@ export const LABEL_CLASS = 'text-field font-medium tracking-[0.09em] text-subtle
 type ContactFieldProps = {
   id: string
   label: string
-  placeholder: string
+  /** Absente quand le libellé suffit : un champ vide n'a pas toujours besoin d'une indication. */
+  placeholder?: string
   value: string
   error?: string
   onChange: (value: string) => void

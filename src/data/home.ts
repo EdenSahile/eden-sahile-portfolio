@@ -40,9 +40,11 @@ export const HOME = {
       'Un besoin à cadrer, un prototype à construire, un poste à pourvoir : écrivez-moi, je réponds sous 48 heures.',
     linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/edensahile' },
     fields: {
-      firstName: { label: 'Prénom', placeholder: 'Camille' },
-      lastName: { label: 'Nom', placeholder: 'Dupont' },
-      email: { label: 'Email', placeholder: 'camille.dupont@exemple.fr' },
+      // Prénom et nom n'ont pas d'indication : le libellé au-dessus dit déjà quoi saisir,
+      // et un exemple de nom propre fait lire le champ comme déjà rempli.
+      firstName: { label: 'Prénom' },
+      lastName: { label: 'Nom' },
+      email: { label: 'Email', placeholder: 'prenom.nom@entreprise.fr' },
       subject: { label: 'Objet', placeholder: 'Opportunité de CDI, mission, question' },
       message: {
         label: 'Message',
