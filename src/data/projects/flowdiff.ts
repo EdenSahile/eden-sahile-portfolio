@@ -12,6 +12,7 @@ const flowdiff: Project = {
     { kind: 'repo', label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/FlowDiff' },
   ],
   cardImage: '/images/flowdiff-tableau-de-bord.png',
+  thumbnailCaption: 'FlowDiff : e-commerce B2B',
   detail: {
     tagline:
       'Plateforme B2B de commande de livres pour libraires, avec les vraies règles du métier modélisées plutôt que simplifiées.',

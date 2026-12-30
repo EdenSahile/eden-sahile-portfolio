@@ -9,6 +9,7 @@ const automatisationQa: Project = {
   buildApproach: 'Construit moi-même en no-code avec Make.',
   links: [{ kind: 'other', label: 'Voir le schéma', url: '/automatisation-qa-carrousel.pdf' }],
   cardImage: '/images/automatisation-qa-scenario.png',
+  thumbnailCaption: 'Automatisation QA : bugs en cartes Trello',
   detail: {
     tagline:
       "Une automatisation qui fait franchir aux bugs la frontière entre mon tableur de test et le board de l'équipe de développement, sans ressaisie.",

@@ -12,6 +12,7 @@ const maisonBuna: Project = {
     { kind: 'repo', label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/maison-buna-demo' },
   ],
   cardImage: '/images/maison-buna-devis.png',
+  thumbnailCaption: 'Maison Buna : envoi devis automatique',
   detail: {
     tagline:
       'Un générateur de devis livré de bout en bout pour une jeune entreprise de café de spécialité, de la prise de besoin à la mise en ligne.',

@@ -13,6 +13,7 @@ const storypilot: Project = {
     { kind: 'repo', label: 'Dépôt GitHub', url: 'https://github.com/EdenSahile/StoryPilot-ai' },
   ],
   cardImage: '/images/storypilot-redaction-brief.png',
+  thumbnailCaption: 'StoryPilot : générateur de user stories',
   detail: {
     tagline:
       'Un générateur de user stories en Gherkin, né d’un besoin que je rencontrais chaque semaine dans mon propre travail de Product Owner.',

@@ -21,6 +21,7 @@ const kommit: Project = {
     },
   ],
   cardImage: '/images/kommit-accueil.png',
+  thumbnailCaption: "Kommit : daily standup d'équipe",
   detail: {
     tagline:
       "Une application de daily standup développée avec Claude Code, dont le vrai sujet est la chaîne d'agents, de règles et de garde-fous qui la construit.",

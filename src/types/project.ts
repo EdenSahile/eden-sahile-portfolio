@@ -65,5 +65,8 @@ export type Project = {
   /** De 0 à 3 liens. Un projet sans lien a un tableau vide. */
   links: readonly ProjectLink[]
   cardImage?: string
+  /** La légende sous la vignette, dans la bande de l'accueil. Les captures seules ne disent
+      pas quel produit elles montrent. */
+  thumbnailCaption?: string
   detail: ProjectDetail
 }

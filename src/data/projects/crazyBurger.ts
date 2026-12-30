@@ -8,6 +8,7 @@ const crazyBurger: Project = {
   buildApproach: 'Codé manuellement.',
   links: [{ kind: 'demo', label: 'Voir la démo', url: 'https://crazy-burger-plum.vercel.app/' }],
   cardImage: '/images/crazy-burger-menu.png',
+  thumbnailCaption: 'Crazy Burger : React codé à la main',
   detail: {
     tagline:
       "Une application de commande de burgers et son panel d'administration, écrite à la main pour comprendre de l'intérieur le code que je pilote ailleurs.",

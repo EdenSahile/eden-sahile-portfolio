@@ -47,17 +47,24 @@ export default function ProjectThumbnails({ projects }: ProjectThumbnailsProps) 
           <Link
             key={project.slug}
             href={`/projets/${project.slug}`}
-            className="group block max-h-[270px] overflow-hidden rounded-[8px] border border-rule outline-1 outline-offset-2 outline-transparent transition-[outline-color] hover:outline-accent focus-visible:outline-accent"
+            className="group flex flex-col gap-[10px]"
             aria-label={project.name}
           >
-            <Image
-              src={project.cardImage}
-              alt={project.name}
-              width={400}
-              height={300}
-              sizes={THUMBNAIL_SIZES}
-              className="block aspect-4/3 w-full object-cover object-left-top"
-            />
+            {/* Le cadre et son rognage descendent sur ce bloc : la légende, posée en dessous,
+                reste hors du rectangle visible et de son arrondi. */}
+            <div className="max-h-[270px] overflow-hidden rounded-[8px] border border-rule outline-1 outline-offset-2 outline-transparent transition-[outline-color] group-hover:outline-accent group-focus-visible:outline-accent">
+              <Image
+                src={project.cardImage}
+                alt={project.name}
+                width={400}
+                height={300}
+                sizes={THUMBNAIL_SIZES}
+                className="block aspect-4/3 w-full object-cover object-left-top"
+              />
+            </div>
+            {project.thumbnailCaption ? (
+              <span className="text-meta leading-[1.5] text-muted">{project.thumbnailCaption}</span>
+            ) : null}
           </Link>
         ))}
       </div>
