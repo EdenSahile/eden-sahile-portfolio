@@ -10,8 +10,8 @@ const BLANK_LINE_SPACING = 'mt-[1.7em]'
 /**
  * Le contenu d'un panneau d'expérience ou de formation, en listes et titres de section.
  *
- * Les titres sont en `h3` : l'intitulé du poste, au-dessus, n'est pas un titre, donc le niveau
- * disponible sous le `h2` de la section est le 3.
+ * Les titres de section sont en `h4` : ils viennent sous le `h3` de l'entrée, qui enveloppe le
+ * bouton de l'accordéon.
  */
 export default function DescriptionBody({ description }: DescriptionBodyProps) {
   return (
@@ -21,9 +21,9 @@ export default function DescriptionBody({ description }: DescriptionBodyProps) {
 
         if (block.kind === 'heading') {
           return (
-            <h3 key={index} className={spacing}>
+            <h4 key={index} className={spacing}>
               {block.text}
-            </h3>
+            </h4>
           )
         }
 

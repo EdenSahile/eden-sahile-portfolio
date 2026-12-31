@@ -47,19 +47,22 @@ export default function AccordionRow({
 
   return (
     <div className="border-t border-rule-strong md:border-rule">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        aria-controls={panelId}
-        className="-mx-[14px] grid w-[calc(100%+28px)] grid-cols-[minmax(0,1fr)_auto] items-start gap-x-[16px] gap-y-[12px] bg-transparent px-[14px] py-[28px] text-left md:flex md:w-full md:gap-[40px] md:py-[22px]"
-      >
-        <span className="block md:w-[220px] md:flex-[0_0_220px]">{aside}</span>
-        <span className="col-start-1 row-start-2 block min-w-0 md:flex-1">{main}</span>
-        <span aria-hidden="true" className="col-start-2 row-start-1 block shrink-0 text-accent">
-          {isOpen ? <MinusIcon className="size-5" /> : <PlusIcon className="size-5" />}
-        </span>
-      </button>
+      {/* Le h3 enveloppe le bouton : l'entrée devient un titre, atteignable au lecteur d'écran. */}
+      <h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          className="-mx-[14px] grid w-[calc(100%+28px)] grid-cols-[minmax(0,1fr)_auto] items-start gap-x-[16px] gap-y-[12px] bg-transparent px-[14px] py-[28px] text-left md:flex md:w-full md:gap-[40px] md:py-[22px]"
+        >
+          <span className="block md:w-[220px] md:flex-[0_0_220px]">{aside}</span>
+          <span className="col-start-1 row-start-2 block min-w-0 md:flex-1">{main}</span>
+          <span aria-hidden="true" className="col-start-2 row-start-1 block shrink-0 text-accent">
+            {isOpen ? <MinusIcon className="size-5" /> : <PlusIcon className="size-5" />}
+          </span>
+        </button>
+      </h3>
 
       {/*
         Le panneau reste dans le DOM même replié : l'id visé par aria-controls existe
