@@ -22,7 +22,7 @@ export const EXPERIENCES: readonly Experience[] = [
     period: 'Sept. 2022 → mai 2023',
     company: 'Amalivre',
     title: 'Chargée de diffusion numérique / Cheffe de projet web',
-    contractAndPlace: 'Paris',
+    contractAndPlace: 'CDI · Paris',
     description:
       "Gestion des ebooks et du catalogue numérique.\n\nGESTION DU CATALOGUE NUMÉRIQUE\n• Réception et intégration des fichiers éditeurs (Excel) via FTP\n• Contrôle qualité des données (Excel) avant intégration\n• Vérification de la conformité et qualité des PDF ebooks avant mise en ligne\n• Coordination avec éditeurs et distributeurs pour garantir la disponibilité des contenus\n• Traitement des commandes numériques : ouverture des droits d'accès et facturation\n• Service client numérique : transmission des accès ebooks et factures PDF\n• Reporting commercial : création et transmission des fichiers de chiffre d'affaires éditeurs\n\nGESTION DE PROJETS ET DÉVELOPPEMENT WEB\n• Pilotage de la refonte complète du site ebooks avec changement de prestataire (OpenEdition)\n• Rédaction des spécifications fonctionnelles et pilotage des tests\n• Supervision des évolutions du site e-commerce principal\n• Suivi et résolution des bugs en collaboration avec les développeurs\n• Coordination projet et suivi d'avancement via Trello\n• Livraison dans les délais malgré contraintes et imprévus\n\nMARKETING DIGITAL ET COMMUNICATION\n• Mise en place et gestion de campagnes emailing via Mailjet\n• Création de contenus et segmentation des contacts\n• Campagnes à destination d'universités internationales (Harvard, Princeton, Columbia, Yale…)\n\nSUPPORT TECHNIQUE ET ADMINISTRATION\n• Analyse et traitement des erreurs utilisateurs\n• Manipulation de fichiers techniques : MARC, XML, JSON, EDI\n• Gestion des comptes clients (paramétrage des flux EDI, accès)\n• Support technique aux équipes internes",
   },
@@ -30,7 +30,7 @@ export const EXPERIENCES: readonly Experience[] = [
     period: 'Janv. → sept. 2021',
     company: 'Nathan',
     title: 'Chargée de communication digitale et support commercial',
-    contractAndPlace: 'CDD · Nathan Diffusion',
+    contractAndPlace: 'CDD · Paris',
     description:
       "COMMUNICATION DIGITALE ET DÉVELOPPEMENT WEB\n• Intégration de newsletters en HTML et CSS\n\nÉQUIPE DE VENTE\n• Réalisation des outils d'aide à la vente pour les représentants (définition des objectifs, promotions, campagnes, élaboration d'outils de réassort, rédaction des lettres hebdomadaires)\n• Suivi des objectifs (élaboration et mise à jour des outils de pilotage pour transmission à la Direction Commerciale, bilan et analyse des promotions et campagnes)\n\nÉVÉNEMENTS\n• Organisation et gestion des animations T'Choupi (librairies, Cultura, Espaces Culturels Leclerc)",
   },
@@ -38,7 +38,7 @@ export const EXPERIENCES: readonly Experience[] = [
     period: 'Nov. 2019 → déc. 2020',
     company: 'Éditions Leduc',
     title: 'Responsable coordination commerciale et marketing',
-    contractAndPlace: 'CDI · Région de Paris',
+    contractAndPlace: 'CDI · Paris',
     description:
       "Chef de projet pour la création et diffusion d'un catalogue éditorial de 400 pages destiné aux libraires France et international.\n\nPILOTAGE STRATÉGIQUE\n• Mise en place des opérations commerciales en collaboration avec le PDG et les Directeurs Commerciaux\n\nRESPONSABLE DU RESPECT DES ÉCHÉANCES\n• Coordination interservices : travailler en collaboration avec les différents départements pour s'assurer que toutes les informations et éléments requis sont préparés et envoyés aux distributeurs dans les délais impartis\n• Suivre le calendrier des échéances et mettre en place des rappels pour garantir le respect des délais\n\nPRÉPARATION DES RÉUNIONS DE REPRÉSENTANTS\n• Élaboration des bons de commande : créer et suivre les bons de commande pour les produits à présenter lors des réunions\n• S'assurer que les informations sont précises et à jour\n• Gestion du matériel commercial : préparer et organiser le matériel promotionnel nécessaire pour les réunions, y compris les plaquettes, les PLV et autres supports\n• Vérifier que tout le matériel est disponible et en bon état avant les réunions\n\nMANAGEMENT\n• Gestion du chargé de référencement web et de l'affiliation FNAC : superviser et encadrer le chargé de référencement web pour optimiser la visibilité en ligne des produits\n• Évaluer les performances des campagnes d'affiliation FNAC et proposer des améliorations\n\nÉCHANGES AVEC LES PRESTATAIRES\n• Collaboration avec les graphistes : entretenir des échanges réguliers pour discuter de la création de supports de communication tels que les bons de commande, la PLV et les catalogues\n• S'assurer que les créations graphiques répondent aux besoins de l'entreprise et respectent l'identité visuelle de la marque\n• Participer aux réunions de suivi pour discuter des avancements et des ajustements nécessaires",
   },
@@ -54,7 +54,7 @@ export const EXPERIENCES: readonly Experience[] = [
     period: 'Mai → oct. 2017',
     company: 'Média-Participations',
     title: 'Responsable clientèle',
-    contractAndPlace: 'CDD · Paris et périphérie',
+    contractAndPlace: 'CDD · Paris',
     description:
       "Livre : BD et manga (Dargaud, Le Lombard, Dupuis, Urban Comics, Blake et Mortimer, Kana, etc.)\n\nGESTION D'UN PORTEFEUILLE CLIENTS HORS LIVRE\n• Musées, concessionnaires, sites internet, boutiques, escape games, châteaux, parcs d'attractions, aquariums, apiculteurs (environ 400 clients)\n• Développement du chiffre d'affaires via la mise en œuvre de plans d'actions\n• Promotion des nouveautés par mailing/emailing pour certains clients\n• Présentation des nouveautés et des enjeux de fin d'année au groupe Arteum\n• Prospection (téléphone, mail, réseaux sociaux)\n• Relations quotidiennes avec les éditeurs (dédicaces, expositions, salons)\n• Gestion des ouvertures de comptes\n• Négociation des remises\n• Établissement des devis\n• Saisie des commandes et suivi des livraisons\n• Réservation et suivi des stocks pour les expositions, salons\n\nPRODUITS DE DIVERSIFICATION (ACCESSOIRES, JOUETS)\n• Communication en anglais avec le fournisseur allemand\n• Gestion des réservations de stock\n• Planification des livraisons\n• Suivi des reliquats\n• Vérification des prix\n• Gestion des litiges de prix\n\nSHOWROOM CARREFOUR BELGIQUE ET COMMANDE FNAC BELGIQUE (EN ANGLAIS)\n• Négociation des achats pour obtenir les meilleurs prix tout en garantissant la qualité\n• Recherche de produits alternatifs pour maintenir des prix compétitifs\n• Envoi d'échantillons en Belgique (suivi des livraisons)\n• Transmission et suivi des commandes\n\nCATALOGUE SAISONNIER\n• Préparation et envoi des échantillons et catalogues aux représentants\n• Transmission des commandes aux fournisseurs\n• Préparation des éléments pour la création du catalogue de fin d'année (visuels, descriptifs)\n• Envoi du chiffre d'affaires aux représentants (TCD)\n• Suivi des livraisons et gestion des réclamations",
   },
