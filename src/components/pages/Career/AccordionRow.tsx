@@ -72,9 +72,7 @@ export default function AccordionRow({
       <div ref={panelRef} id={panelId} hidden={!isOpen}>
         <div className="pb-[32px] md:flex md:gap-[40px] md:pb-[26px]">
           <span aria-hidden="true" className="hidden w-[220px] flex-[0_0_220px] md:block" />
-          <div className="min-w-0 text-body leading-[1.7] whitespace-pre-line text-prose md:flex-1">
-            {children}
-          </div>
+          <div className="min-w-0 text-body leading-[1.7] text-prose md:flex-1">{children}</div>
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import AccordionRow from '@/components/pages/Career/AccordionRow'
+import DescriptionBody from '@/components/pages/Career/DescriptionBody'
 import { CAREER } from '@/data/career'
 import { EXPERIENCES } from '@/data/experiences'
 
@@ -60,7 +61,7 @@ export default function ExperienceList() {
               </>
             }
           >
-            {experience.description}
+            <DescriptionBody description={experience.description} />
           </AccordionRow>
         ))}
       </div>

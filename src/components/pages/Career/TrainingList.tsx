@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import AccordionRow from '@/components/pages/Career/AccordionRow'
+import DescriptionBody from '@/components/pages/Career/DescriptionBody'
 import { TRAININGS } from '@/data/trainings'
 
 /** Les 7 formations sont toutes fermées au chargement (runbook §1). */
@@ -36,7 +37,7 @@ export default function TrainingList() {
             </span>
           }
         >
-          {training.description}
+          <DescriptionBody description={training.description} />
         </AccordionRow>
       ))}
     </div>
